@@ -1,0 +1,307 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "v1",
+ "n": 50,
+ "relevance_mix": {
+  "uc_customer_experience": 18,
+  "not_relevant": 19,
+  "service_need_or_choice": 7,
+  "provider_or_investor": 5,
+  "uc_product_experience": 1
+ },
+ "coverage": {
+  "target_brand": {
+   "denominator": "all",
+   "known": 34,
+   "n": 50,
+   "share": 0.68,
+   "by_source": {
+    "appstore": "8/8",
+    "play": "12/12",
+    "play_alt": "3/3",
+    "reddit": "6/20",
+    "youtube": "5/7"
+   }
+  },
+  "topic": {
+   "denominator": "all",
+   "known": 50,
+   "n": 50,
+   "share": 1.0,
+   "by_source": {
+    "appstore": "8/8",
+    "play": "12/12",
+    "play_alt": "3/3",
+    "reddit": "20/20",
+    "youtube": "7/7"
+   }
+  },
+  "post_type": {
+   "denominator": "all",
+   "known": 50,
+   "n": 50,
+   "share": 1.0,
+   "by_source": {
+    "appstore": "8/8",
+    "play": "12/12",
+    "play_alt": "3/3",
+    "reddit": "20/20",
+    "youtube": "7/7"
+   }
+  },
+  "category": {
+   "denominator": "all",
+   "known": 22,
+   "n": 50,
+   "share": 0.44,
+   "by_source": {
+    "appstore": "7/8",
+    "play": "6/12",
+    "play_alt": "2/3",
+    "reddit": "6/20",
+    "youtube": "1/7"
+   }
+  },
+  "city": {
+   "denominator": "relevant",
+   "known": 4,
+   "n": 31,
+   "share": 0.129,
+   "by_source": {
+    "appstore": "0/8",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "3/4",
+    "youtube": "1/5"
+   }
+  },
+  "need_trigger": {
+   "denominator": "need",
+   "known": 3,
+   "n": 25,
+   "share": 0.12,
+   "by_source": {
+    "appstore": "1/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "2/3",
+    "youtube": "0/1"
+   }
+  },
+  "planned_vs_reactive": {
+   "denominator": "need",
+   "known": 3,
+   "n": 25,
+   "share": 0.12,
+   "by_source": {
+    "appstore": "1/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "2/3",
+    "youtube": "0/1"
+   }
+  },
+  "first_option_stated": {
+   "denominator": "need",
+   "known": 2,
+   "n": 25,
+   "share": 0.08,
+   "by_source": {
+    "appstore": "1/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "1/3",
+    "youtube": "0/1"
+   }
+  },
+  "next_will_use": {
+   "denominator": "need",
+   "known": 4,
+   "n": 25,
+   "share": 0.16,
+   "by_source": {
+    "appstore": "1/7",
+    "play": "1/12",
+    "play_alt": "1/2",
+    "reddit": "1/3",
+    "youtube": "0/1"
+   }
+  },
+  "recommends": {
+   "denominator": "need",
+   "known": 0,
+   "n": 25,
+   "share": 0.0,
+   "by_source": {
+    "appstore": "0/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "0/3",
+    "youtube": "0/1"
+   }
+  },
+  "off_app_alternatives": {
+   "denominator": "need",
+   "known": 1,
+   "n": 25,
+   "share": 0.04,
+   "by_source": {
+    "appstore": "1/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "0/3",
+    "youtube": "0/1"
+   }
+  },
+  "household_type": {
+   "denominator": "need",
+   "known": 0,
+   "n": 25,
+   "share": 0.0,
+   "by_source": {
+    "appstore": "0/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "0/3",
+    "youtube": "0/1"
+   }
+  },
+  "acquisition_channel": {
+   "denominator": "need",
+   "known": 0,
+   "n": 25,
+   "share": 0.0,
+   "by_source": {
+    "appstore": "0/7",
+    "play": "0/12",
+    "play_alt": "0/2",
+    "reddit": "0/3",
+    "youtube": "0/1"
+   }
+  },
+  "uc_tenure": {
+   "denominator": "uc",
+   "known": 6,
+   "n": 18,
+   "share": 0.333,
+   "by_source": {
+    "appstore": "2/7",
+    "play": "3/8",
+    "reddit": "1/2",
+    "youtube": "0/1"
+   }
+  },
+  "booking_episodes": {
+   "denominator": "uc",
+   "known": 11,
+   "n": 18,
+   "share": 0.611,
+   "by_source": {
+    "appstore": "4/7",
+    "play": "5/8",
+    "reddit": "1/2",
+    "youtube": "1/1"
+   }
+  },
+  "gap_between_bookings": {
+   "denominator": "uc",
+   "known": 1,
+   "n": 18,
+   "share": 0.056,
+   "by_source": {
+    "appstore": "0/7",
+    "play": "0/8",
+    "reddit": "1/2",
+    "youtube": "0/1"
+   }
+  },
+  "rebook_status": {
+   "denominator": "uc",
+   "known": 8,
+   "n": 18,
+   "share": 0.444,
+   "by_source": {
+    "appstore": "4/7",
+    "play": "3/8",
+    "reddit": "1/2",
+    "youtube": "0/1"
+   }
+  },
+  "rebook_reason": {
+   "denominator": "uc",
+   "known": 1,
+   "n": 18,
+   "share": 0.056,
+   "by_source": {
+    "appstore": "0/7",
+    "play": "1/8",
+    "reddit": "0/2",
+    "youtube": "0/1"
+   }
+  },
+  "no_rebook_reason": {
+   "denominator": "uc",
+   "known": 7,
+   "n": 18,
+   "share": 0.389,
+   "by_source": {
+    "appstore": "4/7",
+    "play": "2/8",
+    "reddit": "1/2",
+    "youtube": "0/1"
+   }
+  },
+  "dissatisfaction_driver": {
+   "denominator": "uc",
+   "known": 13,
+   "n": 18,
+   "share": 0.722,
+   "by_source": {
+    "appstore": "6/7",
+    "play": "5/8",
+    "reddit": "2/2",
+    "youtube": "0/1"
+   }
+  }
+ },
+ "coverage_before_validation": {
+  "target_brand": 0.68,
+  "topic": 1.0,
+  "post_type": 1.0,
+  "category": 0.44,
+  "city": 0.129,
+  "need_trigger": 0.12,
+  "planned_vs_reactive": 0.12,
+  "first_option_stated": 0.12,
+  "next_will_use": 0.16,
+  "recommends": 0.0,
+  "off_app_alternatives": 0.08,
+  "household_type": 0.0,
+  "acquisition_channel": 0.0,
+  "uc_tenure": 0.333,
+  "booking_episodes": 0.833,
+  "gap_between_bookings": 0.056,
+  "rebook_status": 0.556,
+  "rebook_reason": 0.056,
+  "no_rebook_reason": 0.444,
+  "dissatisfaction_driver": 0.778
+ },
+ "validation_issues": {
+  "booking_episodes: gate": 4,
+  "household_type: gate": 2,
+  "off_app_alternatives: gate": 1,
+  "rebook_status: gate": 2,
+  "no_rebook_reason: gate": 1,
+  "dissatisfaction_driver: gate": 1,
+  "first_option_stated: gate": 1,
+  "post_type: enum": 1
+ },
+ "boolean_true_counts": {
+  "need_without_uc": 0,
+  "same_pro_preference": 1,
+  "redo_warranty_refund": 2
+ },
+ "calls_uncached": 0,
+ "in_tok": 83769,
+ "out_tok": 19174
+}

@@ -1,0 +1,7 @@
+# local-only files: never uploaded to Vercel
+dev.py
+DEPLOY.md
+**/__pycache__
+*.pyc
+.env
+.env.*

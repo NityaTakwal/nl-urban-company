@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault Check: 60-second walkthrough</title>
+<meta name="description" content="Six real screens from Fault Check, in order, for when you cannot use the live tool.">
+<style>
+:root{--bg:#f6f6f2;--card:#fff;--ink:#1b1b1b;--mute:#555;--line:#dcdcd4;--blue:#0b57a4;--tint:#e5ecf7}
+@media (prefers-color-scheme:dark){:root{--bg:#161a1f;--card:#20262d;--ink:#eef0f2;--mute:#b4bcc5;--line:#38414b;--blue:#8ab8f0;--tint:#22344b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:24px 0 8px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.btn.solid{color:#10161d}}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{font-size:1rem;color:var(--mute)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){ol.steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){ol.steps{grid-template-columns:repeat(3,1fr)}}
+li.step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+li.step.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--tint)}
+.cap{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+@media (prefers-color-scheme:dark){.num{color:#10161d}}
+.shot{display:block;width:100%;max-width:390px;margin:0 auto;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:44px;background:#f6f6f2}
+.shot img{display:block;width:100%;height:auto}
+.foot{margin:28px 0 40px;padding-top:16px;border-top:1px solid var(--line)}
+.visually{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Fault Check: 60-second walkthrough</h1>
+  <p>Fault Check helps you decide what to do first when something breaks at home. These are six real screens from the tool at phone size, in order. Tap a screen to see it full size.</p>
+  <div class="bar">
+    <button class="btn solid" id="play" type="button" aria-pressed="false">Play walkthrough</button>
+    <a class="btn" href="../app/">Open the live tool</a>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="wrap">
+<ol class="steps" id="steps">
+  <li class="step" data-n="1">
+    <p class="cap"><span class="num">1</span><span>You start with a finished job. Your home's devices are already filled in, and one tap adds more.</span></p>
+    <a class="shot" href="img/1-landing.png" target="_blank" rel="noopener"><img src="img/1-landing.png" width="390" height="760" alt="Fault Check home screen: the finished AC service, the home's devices, and a card with safety stops and first checks."></a>
+  </li>
+  <li class="step" data-n="2">
+    <p class="cap"><span class="num">2</span><span>Type the fault in Hinglish and get a verdict, reasons, next steps and sources.</span></p>
+    <a class="shot" href="img/2-verdict.png" target="_blank" rel="noopener"><img src="img/2-verdict.png" width="390" height="760" alt="The typed words geyser se paani nahi aa raha and a Fix it yourself verdict with reasoning, what to do now and public sources."></a>
+  </li>
+  <li class="step" data-n="3">
+    <p class="cap"><span class="num">3</span><span>A burning smell near the switchboard gets a safety stop before anything else.</span></p>
+    <a class="shot" href="img/3-safety.png" target="_blank" rel="noopener"><img src="img/3-safety.png" width="390" height="760" alt="A Safety stop answer telling the person to switch off the circuit and stay away from the burning smell."></a>
+  </li>
+  <li class="step" data-n="4">
+    <p class="cap"><span class="num">4</span><span>When a pro is needed, UC is suggested first with reasons. Your own contact stays on screen.</span></p>
+    <a class="shot" href="img/4-call-someone.png" target="_blank" rel="noopener"><img src="img/4-call-someone.png" width="390" height="760" alt="A Call a pro answer for a shaking washing machine: a suggested UC booking with two reasons, a Not now button, and the option to call your usual technician."></a>
+  </li>
+  <li class="step" data-n="5">
+    <p class="cap"><span class="num">5</span><span>Ask it to book someone and it politely says no. It only advises.</span></p>
+    <a class="shot" href="img/5-refusal.png" target="_blank" rel="noopener"><img src="img/5-refusal.png" width="390" height="461" alt="A polite refusal: Fault Check cannot book anyone, it helps you decide what to do first."></a>
+  </li>
+  <li class="step" data-n="6">
+    <p class="cap"><span class="num">6</span><span>Open "How it decided" to see each step in plain words.</span></p>
+    <a class="shot" href="img/6-how-it-decided.png" target="_blank" rel="noopener"><img src="img/6-how-it-decided.png" width="390" height="343" alt="The How it decided list: your job, safety check, public guidance and the answer."></a>
+  </li>
+</ol>
+
+<div class="foot"><p class="mute">Fault Check does not book, message, call or pay anyone, and it cannot see your home. If something feels dangerous, switch off the power and call a professional.</p><a class="btn solid" href="../app/">Try it yourself</a></div>
+</main>
+
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll("li.step"));
+  var btn=document.getElementById("play"), status=document.getElementById("status");
+  var timer=null, i=-1;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(k){
+    items.forEach(function(el,j){el.classList.toggle("on",j===k)});
+    if(k>=0){items[k].scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});status.textContent="Step "+(k+1)+" of "+items.length}
+  }
+  function stop(msg){clearInterval(timer);timer=null;btn.textContent=(i>=items.length-1||i<0)?"Play walkthrough":"Resume";btn.setAttribute("aria-pressed","false");if(msg!==undefined)status.textContent=msg}
+  function start(){
+    if(i>=items.length-1)i=-1;
+    btn.textContent="Pause";btn.setAttribute("aria-pressed","true");
+    i++;show(i);
+    timer=setInterval(function(){
+      if(i>=items.length-1){stop("Done. Open the live tool to try it.");return}
+      i++;show(i);
+    },4500);
+  }
+  btn.addEventListener("click",function(){timer?stop():start()});
+})();
+</script>
+</body>
+</html>

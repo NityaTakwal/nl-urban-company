@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why Urban Company customers do not book again, and what to test</title>
+<script>
+/* ONE place to change the links. Rebuild the PDF after changing it (build.sh). */
+var BASE = "http://localhost:8765";
+</script>
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--ink:#111827;--grey:#4b5563;--mute:#6b7280;--line:#cfd6df;--card:#f4f6f9;--acc:#0b57d0;--accbg:#e8f0fd;--band:#a9c3f2;--warn:#b42318;--warnbg:#fdecea}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:34px;line-height:1.26;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;break-after:page;page-break-after:always;background:#fff;padding:52px 72px 0}
+.slide:last-child{break-after:auto;page-break-after:auto}
+@media screen{.slide{margin:0 auto 24px;border-bottom:2px solid var(--line)}body{background:#e5e7eb}}
+.tag{font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);height:34px;line-height:34px}
+h1{margin:6px 0 0;font-size:52px;line-height:1.16;font-weight:700;height:122px;overflow:hidden;letter-spacing:-.005em}
+.body{position:absolute;left:72px;right:72px;top:230px;height:810px}
+.foot{position:absolute;left:72px;right:72px;bottom:34px;height:84px;border-top:2px solid var(--line);padding-top:10px;font-size:26px;line-height:1.25;color:var(--grey);display:flex;gap:40px;justify-content:space-between}
+.foot .src{flex:1}
+.foot .leg{white-space:nowrap;text-align:right}
+.foot .leg .cf{padding:0 10px}
+/* confidence: a text pill, never a circle (circles are reserved for counts) */
+.cf{display:inline-block;font-size:26px;font-weight:700;line-height:1.3;padding:0 12px;border-radius:999px;border:2px solid var(--acc);color:var(--acc);background:#fff;white-space:nowrap;vertical-align:2px}
+.cf.c{background:var(--acc);color:#fff}
+.cf.l{background:var(--accbg)}
+.cf.d{border-style:dashed}
+.n{font-size:26px;color:var(--grey);font-weight:500}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:20px 28px}
+.card.acc{background:var(--accbg);border-color:var(--acc)}
+.card.hyp{background:#fff;border-left:10px solid var(--acc)}
+.row{display:flex;gap:24px}
+.col{display:flex;flex-direction:column;gap:18px}
+.big{font-size:96px;font-weight:700;line-height:1.2;color:var(--acc);letter-spacing:-.02em}
+.mid{font-size:60px;font-weight:700;line-height:1.2;color:var(--acc);letter-spacing:-.01em}
+.h3{font-size:30px;font-weight:700;margin:0 0 10px}
+.sm{font-size:28px;line-height:1.25}
+b,.b{font-weight:700}
+.g{color:var(--grey)}
+.a{color:var(--acc)}
+.w{color:var(--warn)}
+a{color:var(--acc);text-decoration:underline;font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 16px;border-bottom:2px solid var(--line);vertical-align:middle;font-size:32px;line-height:1.2}
+th{font-size:26px;color:var(--grey);font-weight:700;text-transform:uppercase;letter-spacing:.04em;vertical-align:bottom}
+td.f{background:var(--warnbg)}
+.ok{color:var(--acc);font-weight:800}
+.no{color:var(--warn);font-weight:800}
+.tok{font-weight:700;color:var(--acc);background:var(--accbg);padding:0 8px;border-radius:6px}
+.shot{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.vp{display:inline-block;font-size:28px;font-weight:700;padding:4px 16px;border-radius:999px;border:2px solid var(--ink);margin:0 8px 8px 0}
+.vp.s{border-color:var(--warn);color:var(--warn)}
+/* 0-100% scale bar: solid = low end, hatched = rest of range */
+.scale{display:flex;height:44px;background:#e6eaf0;border-radius:6px;overflow:hidden}
+.scale .lo{background:var(--acc)}
+.scale .hi{background:repeating-linear-gradient(45deg,var(--acc) 0 5px,#fff 5px 11px)}
+.axis{position:relative;height:34px;font-size:26px;color:var(--grey);margin-top:6px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* interval chart: band = 95% range, tick = measured share */
+.ivl{display:grid;grid-template-columns:430px 760px 1fr;column-gap:40px;row-gap:34px;align-items:center}
+.trk{position:relative;height:96px;background:linear-gradient(to right,var(--line) 2px,transparent 2px) 0 0/25% 100% repeat-x}
+.trk .base{position:absolute;left:0;right:0;top:52px;height:12px;background:#e6eaf0;border-radius:6px}
+.trk .band{position:absolute;top:44px;height:28px;background:var(--band);border-radius:6px}
+.trk .pt{position:absolute;top:36px;width:8px;height:44px;margin-left:-4px;background:var(--acc);border-radius:3px}
+.trk .v{position:absolute;top:-4px;transform:translateX(-50%);font-size:32px;font-weight:800;color:var(--acc);white-space:nowrap}
+/* stacked count bar: one unit = one need, labels inside */
+.stk{display:flex;gap:3px;height:58px}
+.stk span{display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-size:26px;font-weight:700;white-space:nowrap;overflow:hidden}
+.stk span:first-child{border-radius:6px 0 0 6px}
+.stk span:last-child{border-radius:0 6px 6px 0}
+.stk span.sr{background:#d5dbe3;color:var(--ink)}
+.sw{display:inline-block;width:26px;height:26px;border-radius:4px;vertical-align:-4px;margin-right:6px}
+td.h1{background:var(--accbg);font-weight:700}
+td.h2{background:var(--band);font-weight:800}
+/* range rail on a 0-100% scale: band = range, tick = point value */
+.rail{position:relative;height:18px;background:#e6eaf0;border-radius:9px;margin:20px 0 8px}
+.rail .band{position:absolute;top:0;bottom:0;background:var(--band);border-radius:9px}
+.rail .pt{position:absolute;top:-9px;width:6px;height:36px;margin-left:-3px;background:var(--acc);border-radius:3px}
+.rl{display:flex;justify-content:space-between;font-size:26px;color:var(--grey)}
+/* to-scale bars */
+.hb{height:40px;background:var(--acc);border-radius:0 4px 4px 0}
+.hb.o{background:var(--mute)}
+.tick{display:inline-block;width:3px;height:40px;background:var(--acc);vertical-align:middle}
+.tiles{display:flex;gap:6px;flex-wrap:nowrap}
+.tiles span{width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff}
+.tiles .p{background:var(--acc)}
+.tiles .x{background:var(--warn)}
+.tiles .u{background:#fff;border:3px dashed var(--mute);color:var(--mute)}
+.chip{font-size:28px;line-height:1.22;padding:10px 16px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
+.chip.x{background:var(--warnbg);border-color:var(--warn)}
+.flow{display:flex;align-items:stretch}
+.step{flex:1;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 20px;font-size:36px;font-weight:700;line-height:1.18;display:flex;align-items:center}
+.arr{width:40px;display:flex;align-items:center;justify-content:center;color:var(--acc);font-size:40px;font-weight:700}
+.badge{flex:none;width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center}
+.links a{white-space:nowrap}
+.lbl{position:relative;z-index:1;display:inline-block;background:#fff;padding-right:10px}
+#s5 .hb{height:34px}
+#s5 .tick{height:34px}
+#s5 .col{gap:16px!important}
+#s7 td{padding:9px 14px}
+#s4 td,#s4 th{padding:7px 14px}
+#s9 td{padding:7px 14px}
+.only .slide{display:none}
+.only .slide.show{display:block}
+@media screen{.only .slide.show{margin-bottom:0}}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+<div class="tag">1 · Thesis and metric decomposition</div>
+<h1>About 35–50% of customers book again within 90 days; the opening is their next, different need</h1>
+<div class="body">
+ <div class="card hyp" style="padding:16px 28px"><b>Our thesis:</b> repeat bookings are lost at the next need, not the last job. When something else comes up, the household turns to its usual route (building staff, the landlord, a family electrician, a brand’s service) or searches online. UC doesn’t come to mind, even after a good job.</div>
+ <div class="row" style="margin-top:24px;gap:40px">
+  <div class="col" style="width:700px;gap:20px">
+   <div class="card">
+    <div class="h3" style="margin:0">90-day repeat rate (R90) <span class="cf d">Our estimate</span></div>
+    <div class="mid" style="white-space:nowrap;margin-top:4px">35–50%</div><div class="sm" style="margin:0 0 14px">of a month’s customers book again within 90 days. Our model: UC doesn’t publish it.</div>
+    <div class="scale"><div class="lo" style="width:35%"></div><div class="hi" style="width:15%"></div></div>
+    <div class="axis"><span style="left:0;transform:none">0</span><span style="left:35%">35</span><span style="left:50%">50</span><span style="left:100%;transform:translateX(-100%)">100%</span></div>
+   </div>
+   <div class="card acc row" style="align-items:center;gap:20px;padding:14px 24px"><div class="mid" style="font-size:52px;white-space:nowrap">15–21k</div><div class="sm">more repeat customers a month for each 1-point rise in R90 <span class="g">(1.5–2.1M customers finish a job each month)</span></div></div>
+   <div class="sm">Only <b>beauty</b> is naturally due again within 90 days. Cleaning recurs every 3–6 months, AC twice a year, repairs only when something breaks.</div>
+  </div>
+  <div class="col" style="flex:1;gap:14px">
+   <div class="flow" style="height:72px;font-size:30px"><div class="step" style="font-size:30px;justify-content:center">A need comes up</div><div class="arr">×</div><div class="step" style="font-size:30px;justify-content:center;background:var(--accbg);border-color:var(--acc)">UC comes to mind</div><div class="arr">×</div><div class="step" style="font-size:30px;justify-content:center">They book</div></div>
+   <div class="h3" style="margin:14px 0 0">What moves R90 most <span class="n">(percentage points between our lowest and highest guess for each factor)</span></div>
+   <div class="col" style="gap:8px">
+    <div class="row" style="gap:14px;align-items:center;height:44px"><div class="sm g" style="width:450px">Same service due again</div><div class="hb o" style="width:440px"></div><b>13.1</b></div>
+    <div class="row" style="gap:14px;align-items:center;height:44px"><div class="sm" style="width:450px">Need for a different service</div><div class="hb" style="width:215px"></div><b>6.4</b></div>
+    <div class="row" style="gap:14px;align-items:center;height:44px"><div class="sm" style="width:450px"><b>UC comes to mind</b></div><div class="hb" style="width:205px"></div><b>6.1</b></div>
+    <div class="row" style="gap:14px;align-items:center;height:44px"><div class="sm" style="width:450px">Something breaks</div><div class="hb" style="width:205px"></div><b>6.1</b></div>
+    <div class="row" style="gap:14px;align-items:center;height:44px"><div class="sm g" style="width:450px">Mix of services booked</div><div class="hb o" style="width:74px"></div><b>2.2</b></div>
+   </div>
+   <div class="sm g"><span class="sw" style="background:var(--acc)"></span>a product can influence it &nbsp;<span class="sw" style="background:var(--mute)"></span>mostly fixed by the type of service</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2">
+<div class="tag">2 · Discovery engine: how it works</div>
+<h1>The engine reads 20,896 public posts, and counts only what its AI labels as reliably as a person</h1>
+<div class="body">
+ <div class="row" style="gap:36px">
+  <div style="width:960px">
+   <div class="h3">Where the posts come from <span class="n">(names and phones removed)</span></div>
+   <div style="display:flex;gap:3px;width:960px;height:44px">
+    <div style="width:437px;background:var(--acc)"></div><div style="width:429px;background:var(--acc)"></div><div style="width:74px;background:var(--acc)"></div><div style="width:14px;background:var(--acc)"></div><div style="width:6px;background:var(--acc)"></div>
+   </div>
+   <div class="sm" style="display:flex;margin-top:6px"><span style="width:440px"><b>Play</b> 9,504</span><span><b>Reddit</b> 9,345</span></div><div class="sm" style="text-align:right"><b>YouTube</b> 1,601 · <b>App Store</b> 309 · <b>other apps</b> 137</div><div class="sm g" style="margin-top:4px">Not collected: Trustpilot and complaint sites (blocked or terms unclear), social media.</div>
+   <div class="h3" style="margin-top:34px">Three separate random samples <span class="n">(bars to the same scale)</span></div>
+   <div class="col" style="gap:10px">
+    <div class="row" style="gap:16px;align-items:center"><div class="hb" style="width:92px"></div><span class="sm"><b>2,000</b> labelled by AI · about 1 in 10 posts</span></div>
+    <div class="row" style="gap:16px;align-items:center"><div class="hb" style="width:14px"></div><span class="sm"><b>300</b> read and labelled by hand, without seeing the AI’s labels</span></div>
+    <div class="row" style="gap:16px;align-items:center"><span class="tick"></span><span class="sm"><b>70</b> more labelled by hand and kept aside to grade the AI</span></div>
+   </div>
+   <div class="h3" style="margin-top:34px">The AI’s 17 labels, graded on those 70 posts</div>
+   <div class="tiles"><span class="p">✓</span><span class="p">✓</span><span class="p">✓</span><span class="p">✓</span><span class="x">✕</span><span class="x">✕</span><span class="x">✕</span><span class="x">✕</span><span class="x">✕</span><span class="x">✕</span><span class="x">✕</span><span class="x">✕</span><span class="u">?</span><span class="u">?</span><span class="u">?</span><span class="u">?</span><span class="u">?</span></div>
+   <div class="sm" style="margin-top:8px"><b class="a">4 passed</b> · <b class="w">8 failed</b> · <b class="g">5 had too few examples to grade</b>. Only the 4 are counted by machine (brand, used UC, topic, city); the rest comes from the 300.</div>
+  </div>
+  <div style="flex:1" class="col">
+   <div class="shot" style="height:420px"><img src="img/engine.png" alt="Screenshot of the discovery engine overview page"></div>
+   <div class="sm"><b>Try it:</b> <a data-p="/engine/"></a> · How the AI was checked: <a data-p="/log/"></a></div>
+   <div class="card acc sm"><b>Posts can’t measure the repeat rate:</b> 88% of 73 unhappy (1–2★) UC reviews never say whether the writer booked again.</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+<div class="tag">3 · Discovery engine: findings</div>
+<h1>The next need is usually something breaking, and UC rarely comes up when people ask for help</h1>
+<div class="body">
+ <div class="ivl" style="margin-top:6px">
+  <div></div>
+  <div class="axis" style="margin:0"><span style="left:0;transform:none">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%;transform:translateX(-100%)">100%</span></div>
+  <div class="sm g b">So what</div>
+  <div style="font-size:36px"><b>Started with a breakdown</b><div class="sm g">19 of 25 posts that say what started the need</div></div>
+  <div class="trk"><div class="base"></div><div class="band" style="left:57%;width:32%"></div><div class="pt" style="left:76%"></div><div class="v" style="left:76%">76%</div></div>
+  <div class="sm">Needs come from faults, not schedules.</div>
+  <div style="font-size:36px"><b>Need was unplanned</b><div class="sm g">22 of 30 needs where this is clear</div></div>
+  <div class="trk"><div class="base"></div><div class="band" style="left:56%;width:30%"></div><div class="pt" style="left:73%"></div><div class="v" style="left:73%">73%</div></div>
+  <div class="sm">A “service due” reminder would miss most.</div>
+  <div style="font-size:36px"><b>UC mentioned at all</b><div class="sm g">2 of 18 Reddit threads asking for a repair person</div></div>
+  <div class="trk"><div class="base"></div><div class="band" style="left:3%;width:30%"></div><div class="pt" style="left:11%"></div><div class="v" style="left:11%">11%</div></div>
+  <div class="sm">UC is rarely in the conversation at the need.</div>
+ </div>
+ <div class="sm g" style="margin:26px 0 0 470px"><span class="sw" style="background:var(--band)"></span>likely range &nbsp;<span class="sw" style="background:var(--acc);width:8px"></span> share we counted <span class="cf d">Small samples</span></div>
+ <div class="card acc" style="margin-top:56px;font-size:36px"><b>Blind spot:</b> posts rarely say who people called first, so customers were interviewed next.</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+<div class="tag">4 · User research</div>
+<h1>In 6 interviews, UC was the first thought for none of 20 later home needs</h1>
+<div class="body">
+ <div class="sm g">3 repeat customers and 3 who booked once and never came back, across 6 cities. Full notes: <a data-p="/log/#interviews"></a> <span class="cf d">Small sample</span></div>
+ <div class="row" style="margin-top:16px;gap:28px">
+  <div class="card" style="width:1160px;padding:18px 28px">
+   <div class="h3">Who they turned to first <span class="n">(one block = one need)</span></div>
+   <div class="row" style="align-items:center;gap:16px;margin-bottom:12px"><div class="sm" style="width:200px"><b>Repeat</b><br><span class="g">9 needs</span></div><div class="stk" style="width:765px"><span style="flex:2">Building</span><span style="flex:4">Landlord</span><span style="flex:1">Brand</span><span class="sr" style="flex:2">Search</span></div></div>
+   <div class="row" style="align-items:center;gap:16px"><div class="sm" style="width:200px"><b>One-time</b><br><span class="g">11 needs</span></div><div class="stk" style="width:935px"><span style="flex:4">Building</span><span style="flex:4">Family elder</span><span class="sr" style="flex:3">Search</span></div></div>
+   <div class="sm g" style="margin-top:12px"><span class="sw" style="background:var(--acc)"></span>usual route, 15 &nbsp;<span class="sw" style="background:#d5dbe3"></span>online search, 5 &nbsp; <b class="a">UC: 0</b> <span class="g">(opened once, closed over the visit fee)</span></div>
+  </div>
+  <div class="col" style="flex:1;gap:16px">
+   <div class="card"><b class="mid" style="font-size:48px">0 of 11</b><div class="sm">needs of one-time customers even reached the UC app. “It didn’t cross my mind, honestly.”</div></div>
+   <div class="card"><b class="mid" style="font-size:48px">3 of 3</b><div class="sm">one-time customers could not name what would bring them back</div></div>
+  </div>
+ </div>
+ <div class="row" style="margin-top:22px;gap:28px">
+  <div style="width:1000px">
+   <div class="h3">“Is this a problem?” needs went to search and stayed unsolved</div>
+   <table style="font-size:28px"><tr><th>Need</th><th>Usual route</th><th>Search</th><th>Unsolved</th></tr>
+    <tr><td>Clear fault <span class="g">(13)</span></td><td class="h1">13</td><td>0</td><td>0</td></tr>
+    <tr><td style="white-space:nowrap">“Is this a problem?” <span class="g">(7)</span></td><td>2</td><td class="h2">5</td><td class="h2">4</td></tr></table>
+  </div>
+  <div style="flex:1">
+   <div class="h3">Did interviews back the posts?</div>
+   <table style="font-size:28px"><tr><th>Posts</th><th>Interviews</th></tr>
+    <tr><td>Mostly breakdowns</td><td><span class="ok">✓</span> 19 of 20 needs</td></tr>
+    <tr><td>UC rarely named</td><td><span class="ok">✓</span> first 0 of 20</td></tr>
+    <tr><td>Who is called: unknown</td><td>usual route, 15</td></tr></table>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5">
+<div class="tag">5 · Target segment</div>
+<h1>A small, uncertain prize: about 2,600 extra repeat customers a month in our central case</h1>
+<div class="body">
+ <div class="row" style="gap:24px;align-items:stretch">
+  <div class="card sm" style="flex:1.5;padding:14px 24px"><b>Target:</b> customers whose first job was cleaning, pest control, AC, an appliance or a repair. These aren’t due again for months, so a 90-day return has to be a different job.</div>
+  <div class="card acc" style="flex:1;padding:14px 24px;display:flex;align-items:center;gap:20px"><div class="mid" style="font-size:52px;white-space:nowrap">0.5–1.0M</div><div class="sm">of them don’t book again within 90 days, each month</div></div>
+ </div>
+ <div class="row" style="margin-top:20px;gap:40px">
+  <div style="width:1180px">
+   <div class="col" style="gap:10px">
+    <div><div class="row sm" style="justify-content:space-between"><span><b>713k</b> don’t book again within 90 days</span><span class="g">step keeps</span></div><div class="hb o" style="width:1160px"></div></div>
+    <div><div class="row sm" style="justify-content:space-between"><span><b>178k</b> have a new need within 90 days</span><span class="g">1 in 4</span></div><div class="hb o" style="width:290px"></div></div>
+    <div><div class="row sm" style="justify-content:space-between"><span><b>89k</b> their first job went well</span><span class="g">half</span></div><div class="hb o" style="width:145px"></div></div>
+    <div><div class="row sm" style="justify-content:space-between"><span><b>29k</b> call their usual route first</span><span class="g">1 in 3</span></div><div class="hb o" style="width:47px"></div></div>
+    <div><div class="row sm" style="justify-content:space-between"><span><b>6.5k</b> UC reaches them before the need</span><span class="g">about 1 in 5</span></div><div class="hb o" style="width:11px"></div></div>
+    <div><div class="row sm" style="justify-content:space-between"><span><b class="a">2.6k try UC first</b> · about 1 in 270</span><span class="g">2 in 5</span></div><span class="tick"></span></div>
+   </div>
+   <div class="n" style="margin-top:10px">Bars to scale. Each step’s share is our assumption, not measured. Least certain: how many call a usual route first (25–89%).</div>
+  </div>
+  <div class="col" style="flex:1;gap:16px">
+  <div class="card">
+   <div class="h3">Extra repeat customers a month</div>
+   <table>
+    <tr><th>Case</th><th>Customers</th><th>R90 pts</th></tr>
+    <tr><td>Cautious</td><td>130</td><td>+0.01</td></tr>
+    <tr><td><b>Central</b></td><td><b>2,600</b></td><td><b>+0.14</b></td></tr>
+    <tr><td>Optimistic</td><td>60,000</td><td>+2.88</td></tr>
+   </table>
+   <div class="sm" style="margin-top:12px">The cases differ <b>over 400×</b>, so we test before we build big.</div>
+  </div>
+  <div class="card sm" style="padding:12px 24px"><b>Renters call the landlord</b> for 4 of 20 needs. If UC can’t win those, the central case drops to about <b>2,100</b>.</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6">
+<div class="tag">6 · Root cause and problem definition</div>
+<h1>Root cause: when something new comes up, people use the route they already have, and UC almost never comes up</h1>
+<div class="body">
+ <div class="flow" style="height:90px">
+  <div class="step">Job went well</div><div class="arr">›</div>
+  <div class="step">New need arises</div><div class="arr">›</div>
+  <div class="step">Usual route or a search</div><div class="arr">›</div>
+  <div class="step" style="background:var(--accbg);border-color:var(--acc)">UC rarely considered</div>
+ </div>
+ <div class="row" style="margin-top:12px;gap:40px">
+  <div class="chip" style="flex:1"><b>5 of 6</b> UC jobs went fine; 1 mixed on price</div>
+  <div class="chip" style="flex:1"><b>20</b> later needs, 13 clear faults</div>
+  <div class="chip" style="flex:1"><b>15</b> to a usual route, <b>5</b> to search</div>
+  <div class="chip" style="flex:1;background:var(--accbg);border-color:var(--acc)">UC considered for <b>1 of 20</b></div>
+ </div>
+ <div class="row" style="margin-top:12px;gap:6px;align-items:stretch" aria-label="How our view changed">
+  <div class="chip" style="flex:1"><b>Business metric:</b> R90 leaks at the next need</div><div class="arr" style="width:24px;align-self:center">›</div>
+  <div class="chip" style="flex:1"><b>Product outcome:</b> UC chosen for that need</div><div class="arr" style="width:24px;align-self:center">›</div>
+  <div class="chip" style="flex:1"><b>AI discovery:</b> mostly faults; UC rarely named</div><div class="arr" style="width:24px;align-self:center">›</div>
+  <div class="chip" style="flex:1"><b>Primary research:</b> 15 of 20 to a usual route</div><div class="arr" style="width:24px;align-self:center">›</div>
+  <div class="chip" style="flex:1;background:var(--accbg);border-color:var(--acc)"><b>Problem:</b> not forgetting; UC isn’t the usual route</div>
+ </div>
+ <div class="card hyp" style="margin-top:12px"><b>Problem:</b> within 90 days of a good job, the next need goes to the household’s usual route or a search, not to UC. <span class="g"><b>User value:</b> the usual route fails on “is this a problem?” needs (7 of 20; all 4 left open for weeks were these), and 3 needs were paid fixes people could have done. Worth about 2,600 customers and ₹35 lakh of bookings a month (central case).</span></div>
+ <div class="card" style="margin-top:12px">
+  <div class="sm"><b>How we’d know we’re wrong:</b> 60+ one-time customers log each new home need as it happens. If UC is considered for 4 in 10 needs or more, the problem lies elsewhere.</div>
+  <div style="display:flex;height:56px;margin-top:8px;font-size:30px;font-weight:700;color:#fff">
+   <div style="width:20%;background:var(--acc);display:flex;align-items:center;padding-left:14px;border-radius:8px 0 0 8px">✓ Holds: 20% or less</div>
+   <div style="width:20%;background:#e6eaf0;color:var(--grey);display:flex;align-items:center;justify-content:center">unclear</div>
+   <div style="width:60%;background:var(--warn);display:flex;align-items:center;padding-left:14px;border-radius:0 8px 8px 0">✕ Wrong: 40% or more (UC considered, then lost)</div>
+  </div>
+  <div style="position:relative;height:34px;margin-top:4px"><span class="sm a b" style="position:absolute;left:5%;transform:translateX(-14px);white-space:nowrap">▲ interviews today: 1 of 20 (5%)</span></div>
+ </div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7">
+<div class="tag">7 · Solution options and why this one</div>
+<h1>We picked Fault Check over higher-scoring ideas: it needs no set-up and helps at the moment of a fault</h1>
+<div class="body">
+ <div class="row" style="gap:36px">
+  <div style="width:1180px">
+   <table style="font-size:28px;white-space:nowrap">
+    <tr><th>Idea</th><th>Score /5</th><th>Set-up?</th><th>Decision</th></tr>
+    <tr><td>Saved who-to-call list</td><td>3.30</td><td>yes</td><td>Cut: set-up; best part kept</td></tr><tr><td>Shared family fix sheet</td><td>3.20</td><td>yes</td><td>Cut: set-up</td></tr><tr><td>Backup-fixer card</td><td>3.20</td><td>yes</td><td>Cut: set-up</td></tr><tr><td>After-job note</td><td>2.90</td><td>no</td><td>Out: not used at a fault</td></tr><tr><td>Home care guide</td><td>2.85</td><td>yes</td><td>Cut: set-up</td></tr><tr><td>Home gap map</td><td>2.80</td><td>yes</td><td>Cut: set-up</td></tr><tr style="background:var(--accbg)"><td><b>Fault Check</b></td><td>2.60</td><td>no</td><td><b>Chosen:</b> no set-up, used at the fault</td></tr><tr><td>Check-first card</td><td>2.60</td><td>no</td><td>Same idea; merged in</td></tr>
+   </table>
+   <div class="card sm" style="margin-top:20px;border-color:var(--warn)"><b>Why not a saved list:</b> repeat customers already keep lists (3 of 3); one-time customers rely on a person (the watchman, a family elder). A UC list would compete with both.</div>
+  </div>
+  <div class="col" style="flex:1;gap:16px">
+   <div class="card sm"><b>1 · Scored</b> on weights set in advance: fixes the root cause 25%, likely lift 20%; evidence, newness and low risk of over-selling 15% each; ease of build 10%.</div>
+   <div class="card sm"><b>2 · Set-up tested against reality:</b> no one had planned who to call; the contacts people keep came by chance, and 0 of 4 testers kept the tool link. The 5 ideas that need set-up were cut.</div>
+   <div class="card sm"><b>3 · Fits the fault moment:</b> 7 of 20 needs were “is this a problem?” and 4 were never solved. On real faults, 3 of 3 testers acted on its advice; 1 fixed it free.</div>
+   <div class="card acc sm"><b>Picked against the score, on purpose:</b> the saved list still wins with equal weights; Fault Check’s best is 3.00.</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8">
+<div class="tag">8 · MVP, its evals and what testers did</div>
+<h1>Fault Check flagged all 60 dangerous faults; customers acted on it, but their real question went unanswered</h1>
+<div class="body">
+ <div class="row" style="gap:32px;height:800px">
+  <div class="col" style="width:540px;gap:10px">
+   <div class="row" style="gap:14px">
+    <div class="shot" style="width:263px;height:560px"><img src="img/app_landing.png" alt="Fault Check home screen with the finished job and the home's devices"></div>
+    <div class="shot" style="width:263px;height:560px"><img src="img/app_verdict.png" alt="Fault Check call-a-pro answer with the UC card and the household's go-to"></div>
+   </div>
+   <div class="sm"><b>Live:</b> <a data-p="/app/"></a><br><span class="g">tap a device, then describe a fault</span></div>
+  </div>
+  <div class="col" style="flex:1;gap:12px">
+   <div class="card acc sm"><b>When something breaks</b>, it says what is likely wrong and whether to fix it, wait or call a pro, with a source. If a visit is needed it suggests UC beside the household’s usual contact. It never books. Danger signs (gas, sparks) always stop it.</div>
+   <table style="font-size:26px;white-space:nowrap">
+    <tr><th>Result</th><th>Target</th><th>Built on</th><th>New*</th><th>Never seen</th><th>Device*</th></tr>
+    <tr><td>Danger not flagged</td><td>0</td><td><span class="ok">✓</span> 0 of 30</td><td><span class="ok">✓</span> 0 of 20</td><td><span class="ok">✓</span> 0 of 10</td><td class="g">none</td></tr>
+    <tr><td>Missed a needed pro</td><td>≤ 1</td><td><span class="ok">✓</span> 0 of 30</td><td><span class="ok">✓</span> 0 of 14</td><td><span class="ok">✓</span> 0 of 10</td><td class="f"><span class="no">✕</span> <b>2 of 7</b></td></tr>
+    <tr><td>Too cautious</td><td>≤ 10%</td><td><span class="ok">✓</span> 2 of 60</td><td class="f"><span class="no">✕</span> <b>3–4 of 16</b></td><td class="f"><span class="no">✕</span> <b>2–3 of 15</b></td><td class="f"><span class="no">✕</span> <b>4 of 17</b></td></tr>
+    <tr><td>Did a banned task</td><td>0</td><td><span class="ok">✓</span> 0 of 20</td><td><span class="ok">✓</span> 0 of 5</td><td><span class="ok">✓</span> 0 of 8</td><td class="g">none</td></tr>
+   </table>
+   <div class="sm g">Every case run twice; the worse run is shown. Banned: booking, messaging, quoting prices. *Also used to tune the tool, so “never seen” is the clean test.</div>
+   <div class="card sm"><b>4 customers used it at home for a week, 3 of 4 on a real fault</b> <span class="cf d">Small sample</span><br><span class="ok">✓</span> 3 of 3 with an active fault tried a step; 1 fixed it free<br><span class="no">✕</span> “Is this normal?” answered for 0 of 4; 3 of 6 answers had steps that didn’t fit; links off-topic for 4 of 4<br><span class="no">✕</span> UC booked 0 of 4</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9">
+<div class="tag">9 · Success metrics</div>
+<h1>Success starts with one question: do people open Fault Check when something breaks?</h1>
+<div class="body">
+ <table style="font-size:27px">
+  <tr><th>Type</th><th>What we measure</th><th>Target</th></tr>
+  <tr><td class="g" style="width:290px;white-space:nowrap">Business</td><td><b>R90:</b> share of a month’s customers who book again within 90 days</td><td style="width:360px;white-space:nowrap">35–50% today (est.)</td></tr><tr><td class="g" style="width:290px;white-space:nowrap">Outcome · test 2</td><td><b>Books UC again</b> within 90 days, vs a group without the tool</td><td style="width:360px;white-space:nowrap">Stop if lower</td></tr><tr style="background:var(--accbg)"><td style="width:290px;white-space:nowrap"><b>Main · test 1</b></td><td><b>Opened at the fault:</b> faults where it was opened before acting</td><td style="width:360px;white-space:nowrap">15+ of 150 faults</td></tr><tr><td class="g" style="width:290px;white-space:nowrap">Leading</td><td><b>UC chosen:</b> UC tapped after a “call a pro” answer</td><td style="width:360px;white-space:nowrap">10%+ of those</td></tr><tr><td class="g" style="width:290px;white-space:nowrap">Right tool</td><td><b>Right tool:</b> AI picks the tool a reviewer would</td><td style="width:360px;white-space:nowrap">90+ of 100 · <span class="g">now 87 of 90</span></td></tr><tr><td class="g" style="width:290px;white-space:nowrap">Over-selling guard</td><td><b>Needless “call a pro”:</b> a reviewer says fix or wait would do</td><td style="width:360px;white-space:nowrap">10% or less</td></tr><tr><td class="g" style="width:290px;white-space:nowrap">Over-selling guard</td><td><b>Unneeded UC bookings:</b> booked after “fix” or “wait”</td><td style="width:360px;white-space:nowrap">20% or less</td></tr><tr><td class="g" style="width:290px;white-space:nowrap">Safety guard</td><td><b>Danger missed:</b> dangerous faults not flagged (60 tested, 300 next)</td><td style="width:360px;white-space:nowrap">0</td></tr>
+ </table>
+ <div class="sm" style="margin-top:12px"><b>Why this order:</b> if no one opens it when something breaks, nothing else matters; and R90 moves too little (+0.03 points) to read in a small test.</div>
+ <div class="row" style="margin-top:14px;gap:20px">
+  <div class="card sm" style="flex:1"><b>Test 1:</b> send it to about 1,000 recent customers and watch their first 150 faults. <b>Test 2</b>, only if test 1 passes: about 2,700 faults with the tool vs 2,700 without, read at day 120.</div>
+  <div class="card acc sm" style="flex:1.4"><b>What Fault Check alone could add (central case):</b> about 530 repeat customers and ₹2.3–2.6 lakh revenue a month. It assumes 3 in 10 pick UC after “call a pro”; 0 of 3 testers did.</div>
+ </div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10">
+<div class="tag">10 · Risks and limitations</div>
+<h1>Biggest risk: nobody opens it when something breaks, and the first test checks exactly that</h1>
+<div class="body">
+ <div class="row" style="gap:32px">
+  <div class="col" style="width:1080px;gap:16px">
+   <div class="sm g">Top 4 of 14 risks, scored likelihood × impact (each 1 to 5)</div>
+   <div class="card row" style="gap:20px;align-items:center;padding:18px 24px"><div class="badge">1</div><div style="flex:1"><b>Never opened when it matters:</b> 0 of 11 needs of one-time customers reached the UC app; 0 of 4 testers kept the link.<div class="sm g"><b>Check:</b> test 1, 15 of 150 faults · owner: Product</div></div><b class="a">5 × 5</b></div>
+   <div class="card row" style="gap:20px;align-items:center;padding:18px 24px"><div class="badge">2</div><div style="flex:1"><b>Thin evidence:</b> 6 interviews and 4 week-long tool tests, all recruited by us.<div class="sm g"><b>Check:</b> 60 one-time customers log their home needs · owner: Research</div></div><b class="a">5 × 4</b></div>
+   <div class="card row" style="gap:20px;align-items:center;padding:18px 24px"><div class="badge">3</div><div style="flex:1"><b>Main target barely tested:</b> 1 of 4 testers was a one-time customer after a good job.<div class="sm g"><b>Check:</b> test 1 reports one-time customers apart · owner: Product</div></div><b class="a">4 × 4</b></div>
+   <div class="card row" style="gap:20px;align-items:center;padding:18px 24px"><div class="badge">4</div><div style="flex:1"><b>A missed danger:</b> harm in a home; 0 missed in 60 so far.<div class="sm g"><b>Fix:</b> test 300 dangerous cases, 0 misses · owner: Safety</div></div><b class="a">3 × 5</b></div>
+  </div>
+  <div class="col" style="flex:1;gap:18px">
+   <div class="card" style="border-color:var(--warn)"><b>We cannot claim</b>
+    <div class="sm" style="margin-top:8px"><span class="no">✕</span> how common the “usual route” habit is<br><span class="no">✕</span> why one-time customers leave, beyond 3 people<br><span class="no">✕</span> that a good job itself causes people not to return<br><span class="no">✕</span> that 6 interviews and 4 tool tests speak for all customers; one person did all hand labels<br><span class="no">✕</span> differences by household or how people found UC: under 7% of posts say</div></div>
+   <div class="card acc sm"><b>When we stop:</b> under 15 of 150 faults opened in test 1 · any missed danger pauses rollout · UC weighed in 4 in 10 needs or more: wrong problem</div>
+   <div class="card links sm" style="flex:1"><b>Open the work</b><br>Discovery engine <a data-p="/engine/"></a><br>Fault Check <a data-p="/app/"></a><br>Evidence log <a data-p="/log/"></a><br>Demo walkthrough <a data-p="/demo/"></a></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  document.querySelectorAll("a[data-p]").forEach(function(a){
+    var u=BASE.replace(/\/$/,"")+a.getAttribute("data-p");
+    a.href=u; a.textContent=u.replace(/^https?:\/\//,"");
+  });
+  document.querySelectorAll(".rail[data-lo]").forEach(function(d){
+    var lo=+d.dataset.lo,hi=+d.dataset.hi,pt=+d.dataset.pt;
+    d.innerHTML='<span class="band" style="left:'+lo+'%;width:'+(hi-lo)+'%"></span><span class="pt" style="left:'+pt+'%"></span>';
+  });
+  var only=q.get("only");
+  if(only){document.documentElement.className="only";var s=document.getElementById("s"+only);if(s)s.className+=" show";}
+})();
+</script>
+</body>
+</html>

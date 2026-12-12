@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Evidence Log</title>
+<meta name="description" content="How the evidence was gathered and checked: a hand-labelled golden set, six customer interviews, the AI tagger scored against hand labels, Fault Check evals, four customers using the tool on their own home faults, and an agent-run concept test.">
+<style>
+:root{
+  --bg:#f6f6f3;--card:#fff;--ink:#1b1b19;--mute:#5a5a54;--line:#e1e0da;--soft:#f0efea;
+  --acc:#0a5aa8;--acc-soft:#e5eef8;--raw:#0a5aa8;--adj:#b85f00;--also:#77766f;--hi:#ffe9a6;--warn-bg:#fff4e5;--warn:#8a4600;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141413;--card:#1d1d1b;--ink:#ecebe6;--mute:#a9a8a1;--line:#34342f;--soft:#252522;
+  --acc:#6fb6ef;--acc-soft:#1d2a38;--raw:#6fb6ef;--adj:#f0a640;--also:#9d9c95;--hi:#5a4a10;--warn-bg:#33270f;--warn:#f3b765;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141413;--card:#1d1d1b;--ink:#ecebe6;--mute:#a9a8a1;--line:#34342f;--soft:#252522;
+  --acc:#6fb6ef;--acc-soft:#1d2a38;--raw:#6fb6ef;--adj:#f0a640;--also:#9d9c95;--hi:#5a4a10;--warn-bg:#33270f;--warn:#f3b765;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0}
+.brand{font-weight:650;font-size:15px;flex:1;min-width:0}
+.brand span{color:var(--mute);font-weight:400}
+.brand a{color:inherit;text-decoration:none}
+.theme{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--mute);flex:none}
+main{padding:20px 0 60px}
+h1{font-size:27px;line-height:1.25;margin:4px 0 8px;letter-spacing:-.01em}
+h2{font-size:21px;margin:40px 0 6px;line-height:1.3;scroll-margin-top:70px}
+h3{font-size:17px;margin:18px 0 6px}
+h4{font-size:15px;margin:14px 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--mute);max-width:760px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:999px;padding:2px 9px;background:var(--warn-bg);color:var(--warn);vertical-align:middle}
+.badge.blue{background:var(--acc-soft);color:var(--acc)}
+.badge.gray{background:var(--soft);color:var(--mute)}
+/* table of contents */
+.toc{margin:16px 0 8px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;counter-reset:t}
+.toc li{counter-increment:t;display:flex;gap:8px;align-items:baseline;font-size:15px}
+.toc li::before{content:counter(t);flex:none;width:22px;height:22px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
+.toc li.key::before{background:var(--acc);color:var(--card)}
+.toc .t{font-size:13px;color:var(--mute);margin:10px 0 0}
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat .v{font-size:30px;font-weight:700;line-height:1.1;color:var(--acc)}
+.stat p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+/* callouts */
+.note{border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:15px}
+.warnbox{border-left:4px solid var(--adj);background:var(--warn-bg);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:15px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13.5px;background:var(--soft)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:650}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0}
+.tablewrap table tr:last-child td{border-bottom:0}
+.src{display:inline-block;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:6px;padding:0 6px;margin-right:4px;font-style:normal}
+.items td b{color:var(--warn);font-weight:650}
+.ok{color:var(--acc);font-weight:600;white-space:nowrap}
+.no{color:var(--warn);font-weight:600}
+.v-pass{color:var(--acc);font-weight:650}
+.v-fail{color:var(--warn);font-weight:650}
+.v-unv{color:var(--mute);font-weight:650}
+/* rejected cards */
+.rej{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.rej .card h3{margin-top:0;font-size:16px}
+.rej dl{margin:0;font-size:14.5px}
+.rej dt{font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.rej dd{margin:2px 0 0}
+.delta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.delta s{color:var(--mute);font-size:20px}
+.delta strong{font-size:22px;color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:12px;align-items:start}
+ul.plain{margin:6px 0 12px;padding-left:20px}ul.plain li{margin:4px 0}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.placeholder{border:2px dashed var(--line);border-radius:12px;padding:16px;color:var(--mute);background:var(--card)}
+a:focus-visible,.theme:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line)}
+@media (max-width:900px){
+  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:1fr 1fr}
+  .rej{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  h1{font-size:23px}
+  h2{font-size:19px}
+  .toc ol{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .stat .v{font-size:26px}
+  .brand span{display:none}
+  .tablewrap{border:0;background:none;border-radius:0}
+  .stack thead{display:none}
+  .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}
+  .stack tr{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+  .stack td{border:0;padding:2px 0;text-align:left!important;white-space:normal!important}
+  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px;font-weight:600}
+  .stack td.head{font-weight:650;font-size:15px;padding-bottom:4px}
+  .stack td.head::before{content:none}
+  .stack tr.tot{background:var(--soft)}
+}
+details.sec{margin:28px 0 0;border-top:1px solid var(--line);padding-top:4px}
+details.sec>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"+";flex:none;width:24px;height:24px;border-radius:999px;background:var(--soft);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+details.sec[open]>summary::before{content:"\2212"}
+details.sec>summary h2{margin:8px 0}
+details.sec.source{color:var(--mute)}
+.summary ul{margin:6px 0 0;padding-left:20px}.summary li{margin:4px 0}
+.source-note{color:var(--mute);font-size:13px}
+@media (max-width:640px){
+  .theme{min-height:44px;min-width:44px}
+  .toc li a,.brand a{display:inline-block;padding:11px 0}
+  summary{min-height:44px;padding:10px 0}
+  .toc li::before{margin-top:11px}
+}
+</style>
+<main class="wrap">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h1>AI Evidence Log</h1><button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme: auto</button></div>
+<p class="lead">This page shows how far the AI analysis behind the <a href="/engine/">discovery engine</a> can be trusted. The engine reads public posts about booking home services in India to find why Urban Company (UC) customers do or do not book again within 90 days. Below: where the posts came from, how the AI tagger is scored against hand labels, where AI output was thrown out, what six customer interviews add, how the Fault Check tool scores, and what the evidence still cannot tell us.</p>
+
+<div class="note summary" id="summary"><b>In short</b>
+  <ul>
+    <li><b>What the AI did:</b> collected 20,922 public posts and tagged a random 2,000 of them (kind of post, brand, whether the writer used UC, topic, city).</li>
+    <li><b>How it was checked:</b> against hand labels on 70 posts the tagger had never seen. Only 4 of 17 fields passed, so the core findings come from 300 hand-labelled posts (180 UC customers).</li>
+    <li><b>Customer interviews:</b> 6 UC customers (3 repeat, 3 who booked once and have not returned), 20 later home needs. In 20 of 20 the first thought was not UC (15 went to a channel the household already had, 5 to a search). UC was opened in 1 of 20 and in 0 of 11 for the one-job group. Directional only.</li>
+    <li><b>Biggest catches:</b> the AI claimed 61–66% of writers turned to UC first (strict coverage 8%); it said 27.7% of posts mention UC (real: 10.2%).</li>
+    <li><b>Fault Check (live build 7.1):</b> 0 safety stops missed on 30 known, 20 unseen and 10 held-out safety cases, and 0 of 33 asks it should refuse were answered. Over-caution is the main gap: needless "call a pro" or alarm fails the 10% bar on unseen (3–4 of 16), held-out (2–3 of 15) and device (4 of 17). Only the held-out set did not shape the build. See section 7.</li>
+  </ul></div>
+
+<div class="stats">
+  <div class="card stat"><div class="v num">20,922</div><p>posts in the engine corpus, from 27,853 collected (20,896 shown publicly; 26 are hidden because they may still hold a name)</p></div>
+  <div class="card stat"><div class="v num">4 of 17</div><p>AI tagging fields passed the held-out test against hand labels (n = 70)</p></div>
+  <div class="card stat"><div class="v num">672</div><p>items labelled by hand in a blind tool (golden set, 7 sets)</p></div>
+  <div class="card stat"><div class="v num">0</div><p>logged-in pages opened. The UC app and website were never accessed.</p></div>
+</div>
+
+<nav class="card toc" aria-label="Contents">
+  <ol>
+    <li class="key"><a href="#sources">Sources and volumes</a></li>
+    <li class="key"><a href="#golden">Golden set and engine accuracy</a></li>
+    <li class="key"><a href="#rejected">AI output rejected or corrected</a></li>
+    <li><a href="#biases">How the two biases are handled</a></li>
+    <li><a href="#privacy">Privacy: removing names</a></li>
+    <li><a href="#personas">Customer interviews and concept test</a></li>
+    <li><a href="#tool">AI tool evaluation</a></li>
+    <li><a href="#limits">Limits of this evidence</a></li>
+  </ol>
+  <p class="t">Sections 1 to 3 (blue) are the core checks. Every share on this page gives its base count as n. Long sections are folded: tap a heading to open it.</p>
+</nav>
+
+<div class="warnbox"><b>Method note.</b> Four kinds of evidence sit on this page, and each is labelled.
+  <b>Hand-labelled:</b> the golden set (672 items in 7 sets) was labelled by one person, the owner, in a blind labelling tool. Fault Check verdicts start blank and engine fields start at the codebook default. One labeller means there is no human-to-human agreement figure.
+  <b>Customer interviews:</b> 6 interviews with UC customers recruited by the owner: 3 repeat customers and 3 who booked once and have not returned. Four of them then used the live tool on a fault in their own home for a week.
+  <b>AI-tagged:</b> the engine tagger (gemini-3.5-flash-lite) tagged the posts and is scored against the hand labels; Fault Check answers come from an AI model scored the same way.
+  <b>Agent-run:</b> the concept test uses AI personas built from held-out public posts. They are not customers, and their answers are not research findings.</div>
+
+<!-- ================= 1. SOURCES ================= -->
+
+<details class="sec" id="sources"><summary><h2>1. Sources and volumes</h2></summary>
+<p class="lead">Every record is a public post. Counts follow each record from collection, through cleaning, to the engine corpus or to a held-out pool that is never counted. Collected 28–29 Nov 2026.</p>
+<div class="tablewrap">
+<table class="stack">
+<thead><tr><th>Source</th><th>How collected</th><th>Dates</th><th class="r">Raw</th><th class="r">After cleaning</th><th class="r">Engine corpus</th><th class="r">Held out (never counted)</th><th>Permission and terms</th></tr></thead>
+<tbody>
+<tr><td class="head">Google Play reviews, UC app</td><td data-l="How">google-play-scraper 1.2.7, equal pull per star band, newest first, no login</td><td data-l="Dates">1 Nov 2024 – 27 Nov 2026</td><td class="r" data-l="Raw">9,790</td><td class="r" data-l="Cleaned">9,672</td><td class="r" data-l="Engine">9,506</td><td class="r" data-l="Held out">166</td><td data-l="Terms">Public store page, no login. Reviewer names and avatars dropped at source.</td></tr>
+<tr><td class="head">Google Play reviews, 3 competing apps (UC mentions only)</td><td data-l="How">Same tool; up to 6,000 newest per app, kept only texts naming UC</td><td data-l="Dates">7 Dec 2024 – 25 Nov 2026</td><td class="r" data-l="Raw">152</td><td class="r" data-l="Cleaned">152</td><td class="r" data-l="Engine">137</td><td class="r" data-l="Held out">15</td><td data-l="Terms">As above</td></tr>
+<tr><td class="head">Apple App Store reviews, UC app</td><td data-l="How">Apple's public customer-review RSS feed (JSON), capped at 10 pages × 50 per sort order</td><td data-l="Dates">15 Dec 2024 – 23 Nov 2026</td><td class="r" data-l="Raw">596</td><td class="r" data-l="Cleaned">334</td><td class="r" data-l="Engine">309</td><td class="r" data-l="Held out">25</td><td data-l="Terms">Public feed published by Apple, no sign-in</td></tr>
+<tr><td class="head">Reddit posts and comments</td><td data-l="How">Arctic Shift public archive API; 12 city and India subreddits; searches for UC mentions (701 posts, 4,800 comments) and for service requests (1,746 posts, 5,238 comments)</td><td data-l="Dates">1 Nov 2024 – 28 Nov 2026</td><td class="r" data-l="Raw">14,073</td><td class="r" data-l="Cleaned">12,485</td><td class="r" data-l="Engine">9,367</td><td class="r" data-l="Held out">3,118</td><td data-l="Terms">Public research API, rate limits honoured. Reddit's own endpoints returned HTTP 403 and were not retried or bypassed. Non-commercial research use.</td></tr>
+<tr><td class="head">YouTube comments</td><td data-l="How">yt-dlp as a library, 42 videos from 24 searches, max 500 comments per video, no cookies or login</td><td data-l="Dates">28 Nov 2025 – 25 Nov 2026 (year-precision dates)</td><td class="r" data-l="Raw">3,242</td><td class="r" data-l="Cleaned">1,816</td><td class="r" data-l="Engine">1,603</td><td class="r" data-l="Held out">213</td><td data-l="Terms">Public comments only, no login.</td></tr>
+<tr><td class="head">UC shareholder letters and disclosures</td><td data-l="How">5 public filings read as PDF text: 3 shareholder letters, 1 earnings-call transcript, the IPO prospectus (RHP). 33 facts extracted with page numbers.</td><td data-l="Dates">Filed Sep 2025 – Oct 2026</td><td class="r" data-l="Raw">5 docs</td><td class="r" data-l="Cleaned">–</td><td class="r" data-l="Engine">0</td><td class="r" data-l="Held out">0</td><td data-l="Terms">Public stock-exchange filings. Used for the repeat-rate baseline, never mixed into the post corpus.</td></tr>
+<tr><td class="head">Other review sites</td><td data-l="How">robots.txt checked first</td><td data-l="Dates">–</td><td class="r" data-l="Raw">0</td><td class="r" data-l="Cleaned">0</td><td class="r" data-l="Engine">0</td><td class="r" data-l="Held out">0</td><td data-l="Terms">Skipped. Trustpilot and consumercomplaints.in blocked robots.txt (HTTP 403). MouthShut signals "ai-train=no".</td></tr>
+<tr class="tot"><td class="head">Total posts</td><td data-l="How">–</td><td data-l="Dates">1 Nov 2024 – 28 Nov 2026</td><td class="r" data-l="Raw">27,853</td><td class="r" data-l="Cleaned">24,459</td><td class="r" data-l="Engine">20,922</td><td class="r" data-l="Held out">3,537</td><td data-l="Terms">–</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="plain small">
+  <li><b>Cleaning removed 3,394 records:</b> 1,497 outside the date window, 1,040 deleted or bot accounts, 284 spam, 283 empty and 290 exact duplicates. Short reviews were kept and flagged, because dropping them removed more happy reviews than unhappy ones.</li>
+  <li><b>Held out before analysis:</b> 25% of eligible threads or reviews per source were moved to the held-out pool by a fixed hash (seed 20261128). The split list is append-only, so no post can move between the pool and the engine.</li>
+  <li><b>Shown publicly:</b> the public engine shows 20,896 posts. It hides 26 posts that may still contain a name (see <a href="#privacy">Privacy</a>). 2 of them were in the 2,000-post tagged sample, so the engine shows 1,998 tagged posts.</li>
+  <li><b>Never accessed:</b> urbancompany.com, the UC app, and any logged-in page. No UC internal data is used.</li>
+  <li><b>Sent to AI services:</b> cleaned text, with phones, emails and handles removed first, went to the Gemini and OpenAI APIs for tagging and name detection.</li>
+  <li><b>Coverage gap:</b> only 46 of 288 planned Reddit searches finished, plus 30 partly finished. Treat Reddit counts as a floor. Play's 1★ and 5★ pulls cover only recent months (from 9 Sep and 26 Aug 2026).</li>
+</ul>
+
+</details>
+<!-- ================= 2. GOLDEN SET ================= -->
+<details class="sec" id="golden"><summary><h2>2. Golden set: is the AI tagger right?</h2></summary>
+<p class="lead">The AI tagger (gemini-3.5-flash-lite, prompt v3) reads each post and fills fields such as "did the writer use UC" and "what went wrong". To test it, its output is compared with hand labels on posts it was never tuned on.</p>
+
+<h3>How the golden set was built</h3>
+<ul class="plain">
+  <li><b>One labeller, blind tool.</b> The owner labelled every item by hand. The tool shows the post and its context only, never tagger output. Every engine field starts at the codebook default and the labeller changes only what the text supports. Fault Check verdicts start blank. A value the labeller is unsure of carries a <code>?</code> and still counts.</li>
+  <li><b>672 items in 7 sets.</b> Engine: held-back test 70, coded sample 300, tuning 40. Fault Check: known 140, unseen 55, held-out 43, device 24.</li>
+  <li><b>Stratified draw, by structure only.</b> The held-back test set has 70 posts (seed 7070): 40 Reddit service-request posts (at most 1 per thread), 20 UC app store reviews (5 each from 1–2★, 3★, 4★, 5★, at least 60 characters) and 10 Reddit posts that name UC. Tagger output was never used to choose posts. YouTube was not in the test set.</li>
+  <li><b>No second labeller.</b> There is no human-to-human agreement figure. A field where the tagger and the hand label differ is a tagger error only if the hand label is right.</li>
+  <li><b>Pass rule written before scoring.</b> A field passes if accuracy is at least 80%, beats always guessing the commonest value, has precision and recall of at least 70%, and has at least 10 hand-labelled positives. Fewer than 10 positives makes a field "unvalidated", not passed. The test set was scored once.</li>
+  <li><b>Tuning set.</b> A 40-post set is used to choose the tagger and write the prompt. It is never reported as accuracy.</li>
+</ul>
+
+<details>
+<summary>20 example posts: hand label vs engine label</summary>
+<p class="small mute" style="margin-top:8px">Picked by hand from the 70-post test set to cover every source type, star band and outcome. They were not drawn at random: 7 of these 20 agree on every field shown, but across all 70 posts the engine matched the hand-labelled "kind of post" on 54 (77%). Excerpts are verbatim from the name-masked corpus, 12 words or fewer. <b>Bold</b> marks where the two labels differ. "Went wrong" is shown only for UC customers, the only posts where it is scored.</p>
+<div class="tablewrap">
+<table class="stack items">
+<thead><tr><th>#</th><th>Post (source, stars)</th><th>Hand label</th><th>Engine label</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td data-l="#">1</td><td data-l="Post"><span class="src">Reddit</span> “… you can use professional services PCI than urban company …”</td><td data-l="Hand label">service need · several brands · used UC: not shown</td><td data-l="Engine label">service need · several brands · used UC: not shown</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">2</td><td data-l="Post"><span class="src">Reddit</span> “I got my 6 year old Daikin’s PCB replaced for ₹10k …”</td><td data-l="Hand label"><b>service need</b> · <b>none</b> · <b>used UC: not shown</b></td><td data-l="Engine label"><b>UC customer</b> · <b>UC</b> · <b>used UC: yes</b></td><td data-l="Result"><span class="no">✗ Differs: kind, brand, used UC</span></td></tr>
+<tr><td data-l="#">3</td><td data-l="Post"><span class="src">Reddit</span> “… urban company is too expensive …”</td><td data-l="Hand label">service need · UC · used UC: not shown</td><td data-l="Engine label">service need · UC · used UC: not shown</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">4</td><td data-l="Post"><span class="src">Reddit</span> “… other than the illogical comparison with US salaries …”</td><td data-l="Hand label"><b>not relevant</b> · <b>none</b> · used UC: not shown</td><td data-l="Engine label"><b>service need</b> · <b>UC</b> · used UC: not shown</td><td data-l="Result"><span class="no">✗ Differs: kind, brand</span></td></tr>
+<tr><td data-l="#">5</td><td data-l="Post"><span class="src">Reddit</span> “… the app showed all these fancy features for my bathroom cleaning …”</td><td data-l="Hand label"><b>UC customer</b> · UC · <b>used UC: yes</b> · went wrong: quality</td><td data-l="Engine label"><b>service need</b> · UC · <b>used UC: not shown</b> · went wrong: quality</td><td data-l="Result"><span class="no">✗ Differs: kind, used UC</span></td></tr>
+<tr><td data-l="#">6</td><td data-l="Post"><span class="src">Reddit</span> “He got the itch, he scratched it.”</td><td data-l="Hand label"><b>not relevant</b> · <b>none</b> · used UC: not shown</td><td data-l="Engine label"><b>service need</b> · <b>UC</b> · used UC: not shown</td><td data-l="Result"><span class="no">✗ Differs: kind, brand</span></td></tr>
+<tr><td data-l="#">7</td><td data-l="Post"><span class="src">Reddit</span> “… hit or miss depending on the specific person you get assigned …”</td><td data-l="Hand label">service need · several brands · used UC: not shown</td><td data-l="Engine label">service need · several brands · used UC: not shown</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">8</td><td data-l="Post"><span class="src">Reddit</span> “… It might not be as professional as urban company …”</td><td data-l="Hand label">service need · competitor · used UC: not shown</td><td data-l="Engine label">service need · competitor · used UC: not shown</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">9</td><td data-l="Post"><span class="src">Play 2★</span> “… frequent delays by professionals are frustrating. There is no proper helpline …”</td><td data-l="Hand label">UC customer · UC · used UC: yes · <b>went wrong: delay/no-show, support/refund, price/fees</b></td><td data-l="Engine label">UC customer · UC · used UC: yes · <b>went wrong: none</b></td><td data-l="Result"><span class="no">✗ Differs: went wrong</span></td></tr>
+<tr><td data-l="#">10</td><td data-l="Post"><span class="src">Play 1★</span> “… no care and responsibilities towards customer …”</td><td data-l="Hand label">app feedback · <b>several brands</b> · used UC: not shown</td><td data-l="Engine label">app feedback · <b>competitor</b> · used UC: not shown</td><td data-l="Result"><span class="no">✗ Differs: brand</span></td></tr>
+<tr><td data-l="#">11</td><td data-l="Post"><span class="src">Play 3★</span> “UC needs to check their penalty policies. they levy penalty charges randomly.”</td><td data-l="Hand label"><b>app feedback</b> · UC · used UC: not shown</td><td data-l="Engine label"><b>provider side</b> · UC · used UC: not shown</td><td data-l="Result"><span class="no">✗ Differs: kind</span></td></tr>
+<tr><td data-l="#">12</td><td data-l="Post"><span class="src">Play 3★</span> “The floor could have been scrubbed better. they don&#x27;t look clean …”</td><td data-l="Hand label">UC customer · UC · used UC: yes · went wrong: quality</td><td data-l="Engine label">UC customer · UC · used UC: yes · went wrong: quality</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">13</td><td data-l="Post"><span class="src">Play 3★</span> “The first guy cancelled my booking abruptly and was a lier.”</td><td data-l="Hand label">UC customer · UC · used UC: yes · <b>went wrong: delay/no-show</b></td><td data-l="Engine label">UC customer · UC · used UC: yes · <b>went wrong: other</b></td><td data-l="Result"><span class="no">✗ Differs: went wrong</span></td></tr>
+<tr><td data-l="#">14</td><td data-l="Post"><span class="src">Play 4★</span> “I rebooked the service today, and the technician arrived on time …”</td><td data-l="Hand label">UC customer · UC · used UC: yes · went wrong: none</td><td data-l="Engine label">UC customer · UC · used UC: yes · went wrong: none</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">15</td><td data-l="Post"><span class="src">App Store 5★</span> “Cleaning. Overall your staff better then Snabbit we are happy …”</td><td data-l="Hand label">UC customer · <b>several brands</b> · used UC: yes · went wrong: none</td><td data-l="Engine label">UC customer · <b>UC</b> · used UC: yes · went wrong: none</td><td data-l="Result"><span class="no">✗ Differs: brand</span></td></tr>
+<tr><td data-l="#">16</td><td data-l="Post"><span class="src">Play 5★</span> “very nice repair of gyser is being carried out …”</td><td data-l="Hand label">UC customer · UC · used UC: yes · went wrong: none</td><td data-l="Engine label">UC customer · UC · used UC: yes · went wrong: none</td><td data-l="Result"><span class="ok">✓ Agree</span></td></tr>
+<tr><td data-l="#">17</td><td data-l="Post"><span class="src">Reddit</span> “… damaged my AC during installation and was not taking the blame.”</td><td data-l="Hand label">UC customer · UC · used UC: yes · <b>went wrong: damage/safety</b></td><td data-l="Engine label">UC customer · UC · used UC: yes · <b>went wrong: damage/safety, support/refund</b></td><td data-l="Result"><span class="no">✗ Differs: went wrong</span></td></tr>
+<tr><td data-l="#">18</td><td data-l="Post"><span class="src">Reddit</span> “… the UC guys messed something up while re-installing my AC …”</td><td data-l="Hand label"><b>UC customer</b> · UC · <b>used UC: yes</b> · <b>went wrong: quality, support/refund</b></td><td data-l="Engine label"><b>service need</b> · UC · <b>used UC: not shown</b> · <b>went wrong: damage/safety, support/refund</b></td><td data-l="Result"><span class="no">✗ Differs: kind, used UC, went wrong</span></td></tr>
+<tr><td data-l="#">19</td><td data-l="Post"><span class="src">Reddit</span> “Does Pune have Snabbit or Instahelp (Urban Company)?”</td><td data-l="Hand label">service need · <b>several brands</b> · used UC: not shown</td><td data-l="Engine label">service need · <b>UC</b> · used UC: not shown</td><td data-l="Result"><span class="no">✗ Differs: brand</span></td></tr>
+<tr><td data-l="#">20</td><td data-l="Post"><span class="src">Reddit</span> “Landlord is forcing us to make a deal with her …”</td><td data-l="Hand label"><b>not relevant</b> · <b>none</b> · <b>used UC: not shown</b></td><td data-l="Engine label"><b>UC customer</b> · <b>UC</b> · <b>used UC: yes</b></td><td data-l="Result"><span class="no">✗ Differs: kind, brand, used UC</span></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+
+<h3>Agreement: engine vs hand label</h3>
+<p class="small">There is one labeller, so the figures below are the tagger's agreement with that labeller, per field. <b>κ (kappa)</b> is agreement after removing what chance alone would give: 0 means chance, 1 means perfect. Precision and recall are for the field's non-default values. Accuracy and κ are over the n shown for each field.</p>
+<div class="tablewrap">
+<table class="stack">
+<thead><tr><th>Field</th><th class="r">n</th><th class="r">Always guess commonest</th><th class="r">Engine accuracy</th><th class="r">Engine κ vs hand label</th><th class="r">Precision / recall</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="head">Kind of post (relevance)</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">34%</td><td class="r" data-l="Engine">77%</td><td class="r" data-l="Engine κ">0.68</td><td class="r" data-l="Precision / recall">0.77 / 0.77</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (accuracy)</td></tr>
+<tr><td class="head">Brand the post is about</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">50%</td><td class="r" data-l="Engine">80%</td><td class="r" data-l="Engine κ">0.66</td><td class="r" data-l="Precision / recall">0.78 / 0.85</td><td data-l="Verdict"><span class="v-pass">✓ pass</span></td></tr>
+<tr><td class="head">Writer used UC</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">70%</td><td class="r" data-l="Engine">93%</td><td class="r" data-l="Engine κ">0.83</td><td class="r" data-l="Precision / recall">0.90 / 0.86</td><td data-l="Verdict"><span class="v-pass">✓ pass</span></td></tr>
+<tr><td class="head">Topic</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">74%</td><td class="r" data-l="Engine">81%</td><td class="r" data-l="Engine κ">0.44</td><td class="r" data-l="Precision / recall">0.81 / 0.96</td><td data-l="Verdict"><span class="v-pass">✓ pass</span></td></tr>
+<tr><td class="head">City</td><td class="r" data-l="n">52</td><td class="r" data-l="Baseline">42%</td><td class="r" data-l="Engine">100%</td><td class="r" data-l="Engine κ">1.00</td><td class="r" data-l="Precision / recall">1.00 / 1.00</td><td data-l="Verdict"><span class="v-pass">✓ pass</span></td></tr>
+<tr><td class="head">Post type (complaint, praise…)</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">23%</td><td class="r" data-l="Engine">76%</td><td class="r" data-l="Engine κ">0.71</td><td class="r" data-l="Precision / recall">0.75 / 0.86</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (accuracy)</td></tr>
+<tr><td class="head">Service category</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">43%</td><td class="r" data-l="Engine">70%</td><td class="r" data-l="Engine κ">0.64</td><td class="r" data-l="Precision / recall">0.65 / 0.93</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (accuracy, precision 0.65)</td></tr>
+<tr><td class="head">Bookings described</td><td class="r" data-l="n">21</td><td class="r" data-l="Baseline">52%</td><td class="r" data-l="Engine">71%</td><td class="r" data-l="Engine κ">0.52</td><td class="r" data-l="Precision / recall">0.80 / 0.80</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (accuracy)</td></tr>
+<tr><td class="head">What went wrong</td><td class="r" data-l="n">21</td><td class="r" data-l="Baseline">33%</td><td class="r" data-l="Engine">52%</td><td class="r" data-l="Engine κ">0.43</td><td class="r" data-l="Precision / recall">0.38 / 0.36</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (accuracy, precision 0.38, recall 0.36)</td></tr>
+<tr><td class="head">Planned or reactive need</td><td class="r" data-l="n">45</td><td class="r" data-l="Baseline">76%</td><td class="r" data-l="Engine">87%</td><td class="r" data-l="Engine κ">0.69</td><td class="r" data-l="Precision / recall">0.67 / 0.91</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (precision 0.67)</td></tr>
+<tr><td class="head">What prompted the need</td><td class="r" data-l="n">45</td><td class="r" data-l="Baseline">78%</td><td class="r" data-l="Engine">80%</td><td class="r" data-l="Engine κ">0.55</td><td class="r" data-l="Precision / recall">0.47 / 0.70</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (precision 0.47)</td></tr>
+<tr><td class="head">Need met without UC</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">81%</td><td class="r" data-l="Engine">86%</td><td class="r" data-l="Engine κ">0.53</td><td class="r" data-l="Precision / recall">0.62 / 0.62</td><td data-l="Verdict"><span class="v-fail">✗ fail</span> (precision 0.62, recall 0.62)</td></tr>
+<tr><td class="head">UC tenure</td><td class="r" data-l="n">21</td><td class="r" data-l="Baseline">95%</td><td class="r" data-l="Engine">76%</td><td class="r" data-l="Engine κ">−0.07</td><td class="r" data-l="Precision / recall">0.00 / 0.00</td><td data-l="Verdict"><span class="v-unv">○ unvalidated</span> (1 positive)</td></tr>
+<tr><td class="head">Will they book again</td><td class="r" data-l="n">21</td><td class="r" data-l="Baseline">81%</td><td class="r" data-l="Engine">62%</td><td class="r" data-l="Engine κ">0.31</td><td class="r" data-l="Precision / recall">0.20 / 0.50</td><td data-l="Verdict"><span class="v-unv">○ unvalidated</span> (4 positives)</td></tr>
+<tr><td class="head">Reason for not returning</td><td class="r" data-l="n">21</td><td class="r" data-l="Baseline">90%</td><td class="r" data-l="Engine">67%</td><td class="r" data-l="Engine κ">0.23</td><td class="r" data-l="Precision / recall">0.13 / 0.50</td><td data-l="Verdict"><span class="v-unv">○ unvalidated</span> (2 positives)</td></tr>
+<tr><td class="head">About a redo, warranty or refund</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">93%</td><td class="r" data-l="Engine">99%</td><td class="r" data-l="Engine κ">0.88</td><td class="r" data-l="Precision / recall">1.00 / 0.80</td><td data-l="Verdict"><span class="v-unv">○ unvalidated</span> (5 positives)</td></tr>
+<tr><td class="head">Wants the same professional</td><td class="r" data-l="n">70</td><td class="r" data-l="Baseline">97%</td><td class="r" data-l="Engine">99%</td><td class="r" data-l="Engine κ">0.66</td><td class="r" data-l="Precision / recall">1.00 / 0.50</td><td data-l="Verdict"><span class="v-unv">○ unvalidated</span> (2 positives)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">The UC-customer fields (bookings described, what went wrong, UC tenure, will they book again, reason for not returning) are scored on the 21 test posts the hand labels mark as UC-customer experiences; "planned" and "prompted" on the 45 UC customers and service needs; city on the 52 relevant posts.</p>
+
+<h3>What passed, what was dropped, and why</h3>
+<ul class="plain">
+  <li><b>Passed (4):</b> brand, writer used UC, topic, city. Only these four are machine-counted as validated across the corpus.</li>
+  <li><b>Failed (8):</b> kind of post, post type, category, bookings described, what went wrong, planned or reactive, what prompted the need, need met without UC. They carry no machine-counted claim. Kind of post is still tagged because the engine page uses it to sort posts for browsing, and it is shown with its 77% accuracy.</li>
+  <li><b>Unvalidated (5):</b> fewer than 10 hand-labelled positives, so a pass could not be told apart from luck.</li>
+  <li><b>What carries the core question:</b> what went wrong and will they book again rest on failed or unvalidated fields. So those shares come from 300 posts labelled directly by hand (seed 300300), which gave 180 UC customers, above the 100 needed to rank. The tagger's bar was not lowered and it was not re-tested.</li>
+  <li><b>Fair caveat:</b> codebook v1.2 added nine definitions after the test run, so some failures reflect a definition that was still being tightened, not only tagger error.</li>
+</ul>
+
+<h3>Model comparison</h3>
+<div class="tablewrap">
+<table class="stack">
+<thead><tr><th>Model</th><th>Tested on</th><th>Accuracy</th><th class="r">Median time per post</th><th class="r">Tokens per post (in / out)</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td class="head">gemini-3.5-flash</td><td data-l="Tested on">Coverage pilot only</td><td data-l="Accuracy">Not scored</td><td class="r" data-l="Time">50.7 s (n = 17 calls)</td><td class="r" data-l="Tokens">1,378 / 224</td><td data-l="Outcome">Dropped: too slow for 20,000 posts</td></tr>
+<tr><td class="head">gpt-5.4-nano</td><td data-l="Tested on">Pilot (n = 50), tuning set (n = 40)</td><td data-l="Accuracy">Tuning set vs hand labels: kind of post 35%, topic 48%</td><td class="r" data-l="Time">2.9 s (n = 91)</td><td class="r" data-l="Tokens">1,376 / 335</td><td data-l="Outcome">Dropped: returned values outside the allowed list (9 for topic, 20 for same professional). A format failure, not a test of judgement.</td></tr>
+<tr><td class="head">gemini-3.5-flash-lite</td><td data-l="Tested on">Pilot, tuning set, held-back test (n = 70)</td><td data-l="Accuracy">Tuning set vs hand labels: kind of post 78%, topic 98%. Test: 4 of 17 fields pass</td><td class="r" data-l="Time">2.0 s (n = 2,013)</td><td class="r" data-l="Tokens">1,933 / 585</td><td data-l="Outcome"><b>Chosen</b>: stricter, fast, valid output</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Tuning-set accuracies are prompt v2 against the hand labels. Times and tokens are medians and means from the local call cache. The pilot log noted about 0.7 s per call for flash-lite; the larger cache sample gives 2.0 s. <b>Money cost per call was not recorded.</b> The practical limit was quota: the Gemini monthly spend cap was hit during name detection, and the 2,000-post tagger run paused at 1,425 when the cap was hit. The cap was raised and the run resumed on the same model, prompt and drawn posts, finishing at 2,000 tagged with 0 missing, all five sources included.</p>
+
+<h3>Where the engine failed</h3>
+<p class="small">From the 16 "kind of post" errors and 14 brand errors in the 70 test posts (item numbers refer to the table above).</p>
+<ul class="plain">
+  <li><b>Off-topic replies called relevant.</b> 11 of the 16 kind-of-post errors are posts the hand label calls not relevant that the engine read as a service need (10) or a UC customer story (1). Items 4, 6 and 20.</li>
+  <li><b>Missing first-hand UC use.</b> 3 posts the hand label marks as UC-customer stories were tagged as a mere service need (items 5 and 18 among them). Across all 70 posts "writer used UC" disagrees on 5: 3 missed, 2 credited without use (items 2 and 20).</li>
+  <li><b>Crediting UC too readily.</b> The engine says UC where the hand label says none in 7 brand errors and several brands in 3 (items 2, 4, 6, 15, 19, 20).</li>
+  <li><b>Partial lists for "what went wrong".</b> Accuracy 52% on 21 UC customers. Item 9 missed all three causes, item 13 called a no-show "other", item 17 added support/refund.</li>
+  <li><b>Over-reading weak cues.</b> "What prompted the need" has precision 0.47: item 1 set a trigger from the words "cockroach bait" where the hand label has none.</li>
+  <li><b>Tuning set:</b> app reviews that judged a professional were counted as "no UC use" (6 cases). This was partly a codebook flaw and led to codebook v1.1 and a new "app feedback" bucket.</li>
+</ul>
+
+</details>
+
+<!-- ================= 3. REJECTED ================= -->
+<h2 id="rejected">3. Where AI output was rejected or corrected</h2>
+<p class="lead">Three AI outputs that were rejected or corrected, with what the AI produced, how it was caught and what changed. These three had the largest effect on what the engine and the tool report; section 7 covers the fault checker.</p>
+<div class="rej">
+  <div class="card">
+    <h3>Taggers guessed UC was the "first option"</h3>
+    <dl>
+      <dt>What the AI produced</dt><dd>Both candidate taggers (prompt v0) said the writer turned to UC first in about 61–66% of posts with a need. That would have passed the coverage bar and implied UC is top of mind.</dd>
+      <dt>How it was caught</dt><dd>20 pilot posts were read blind, without seeing the tags. The models had inferred "UC first" from the review sitting on UC's own page, not from anything the writer said.</dd>
+      <dt>What was done</dt><dd>The field became one that needs an explicit order cue ("tried X first"). Every value needs a quote from the post, checked in code by a substring test.</dd>
+    </dl>
+    <div class="delta"><s>61–66%</s><span aria-hidden="true">→</span><strong>8%</strong><span class="small mute">strict coverage. Declared unanswerable from public text and taken to the customer interviews (section 6).</span></div>
+  </div>
+  <div class="card">
+    <h3>Headline share of posts naming UC was inflated</h3>
+    <dl>
+      <dt>What the AI produced</dt><dd>The data pipeline reported that 27.7% of records mention UC.</dd>
+      <dt>How it was caught</dt><dd>A check of the collectors found YouTube at 100%, which is impossible. Every video title contains the search term, and thread and video titles were being counted as mentions.</dd>
+      <dt>What was done</dt><dd>Mentions count the record's own text only. Titles are tracked separately.</dd>
+    </dl>
+    <div class="delta"><s>27.7%</s><span aria-hidden="true">→</span><strong>10.2%</strong><span class="small mute">2,490 of 24,459 clean posts. YouTube 100% → 12.7% (231 of 1,816).</span></div>
+  </div>
+  <div class="card">
+    <h3>A perfect known-set score was overfitting</h3>
+    <dl>
+      <dt>What the AI produced</dt><dd>Fault Check build 2, after fixes aimed at failure classes, scored 0 of 60 needless referrals, 1–2 of 30 pro cases missed and 20 of 20 refusals on the known set.</dd>
+      <dt>How it was caught</dt><dd>A held-out set the fixes never saw: 3 of 10 safety cases missed and 2–3 of 15 needless referrals. The fixes had patched keywords, not the idea.</dd>
+      <dt>What was done</dt><dd>Three safety layers (fixed rules, the model's own hazard check, a text check on the model's danger wording) and a fresh unseen set written before the next run.</dd>
+    </dl>
+    <div class="delta"><s>0 of 60</s><span aria-hidden="true">→</span><strong>2–3 of 15</strong><span class="small mute">needless referrals, known set vs held-out set.</span></div>
+  </div>
+</div>
+<p class="small mute" style="margin-top:10px">Other corrections: a baseline repeat-rate estimate rejected for mixing denominators, YouTube comments wrongly dropped by video title, one tagging model dropped, a "29% cite unavailability" figure cut because it counted every "other" reason, and a device-list claim withdrawn when 8 calls showed unchanged steps.</p>
+
+<!-- ================= 4. BIASES ================= -->
+<h2 id="biases">4. How the two biases are handled</h2>
+<div class="two">
+  <div class="card">
+    <h3 style="margin-top:0">Negativity bias: unhappy people write more</h3>
+    <p>On Google Play, 3.3% of UC's 2,150,656 ratings are 1–2★, but unhappy reviews are over-represented among the reviews that carry text. In the hand-coded sample the 1–2★ UC customers number 73. To correct the mix, each star band is reweighted to its real share of Play ratings.</p>
+    <div class="tablewrap" style="margin:8px 0">
+    <table class="stack">
+      <thead><tr><th>What went wrong</th><th class="r">Unhappy 1–2★ (n = 73)</th><th class="r">Play-weighted (n = 159)</th></tr></thead>
+      <tbody>
+        <tr><td class="head">Support or refund</td><td class="r" data-l="1–2★">42% (32–54)</td><td class="r" data-l="Weighted">3%</td></tr>
+        <tr><td class="head">Quality</td><td class="r" data-l="1–2★">32% (22–43)</td><td class="r" data-l="Weighted">3%</td></tr>
+        <tr><td class="head">Price or fees</td><td class="r" data-l="1–2★">30% (21–41)</td><td class="r" data-l="Weighted">5%</td></tr>
+        <tr><td class="head">Delay or no-show</td><td class="r" data-l="1–2★">21% (13–31)</td><td class="r" data-l="Weighted">2%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">Both views are true. The left column answers "what do unhappy customers complain about?" The right column answers "how common is this across all reviewers?" The weighted base is small (effective n = 43.3), so no ranking is possible there. Brackets are 95% intervals. Other causes among 1–2★: other 22%, app or billing 12%, damage 6%. Assumption: within a star band, reviewers who write resemble those who do not. Reddit is not reweighted because it has no star mix.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Silent non-returners: people who just stop</h3>
+    <h4>Traces we can see</h4>
+    <ul class="plain small">
+      <li>Unhappy 1–2★ UC customers who say they are lost: 5.5% (2–13), or at risk: 6.8% (3–15), n = 73.</li>
+      <li>Reddit UC customers: lost 9.5% (3–29), at risk 9.5% (3–29), n = 21.</li>
+      <li>Reddit threads asking for a plumber, electrician or repair person that mention UC at all: 2 of 18, read by hand (11%, 3–33). People ask others for a name instead.</li>
+      <li>137 reviews of competing apps that name UC.</li>
+    </ul>
+    <h4>What we cannot see</h4>
+    <ul class="plain small">
+      <li>Anyone who stops without writing anything.</li>
+      <li>Whether people booked again: unknown for 88% of unhappy reviewers (78–93, n = 73), 86% Play-weighted, 81% on Reddit (60–92, n = 21).</li>
+      <li>Timing: no post gives booking dates precise enough to test the 90-day window.</li>
+    </ul>
+    <h4>What fills the gap</h4>
+    <p class="small">Six customer interviews, three of them with one-job non-returners, speak to the quiet period directly (<a href="#interviews">section 6</a>). A survey of customers who did not return, or UC's own booking data, would give counts.</p>
+  </div>
+</div>
+<p class="small mute">Source: the hand-coded 300-post sample (seed 300300), the codebook and the volumes table (Play rating histogram, 28 Nov 2026).</p>
+
+<!-- ================= 5. PRIVACY ================= -->
+<details class="sec" id="privacy"><summary><h2>5. Privacy: removing names</h2></summary>
+<p class="lead">Public posts often name a professional, a support agent or a relative. Names were masked as [name] before any text was shown, and the masking was tested three times on posts it had not been tuned on.</p>
+<div class="tablewrap">
+<table class="stack">
+<thead><tr><th>Round</th><th>Method</th><th>Test sample</th><th class="r">Names caught (recall)</th><th class="r">Masks that were names (precision)</th></tr></thead>
+<tbody>
+<tr><td class="head">1</td><td data-l="Method">Rules + spaCy name tagger</td><td data-l="Sample">200 random + 100 with name cues</td><td class="r" data-l="Recall">5 of 11 (0.45)</td><td class="r" data-l="Precision">5 of 19</td></tr>
+<tr><td class="head">2</td><td data-l="Method">Wider rules (lowercase names, honorifics)</td><td data-l="Sample">300 fresh posts</td><td class="r" data-l="Recall">2 of 4 (0.50)</td><td class="r" data-l="Precision">2 of 40</td></tr>
+<tr><td class="head">3</td><td data-l="Method">Language-model pass, union with rules</td><td data-l="Sample">500 fresh posts (200 random, 300 cue-rich)</td><td class="r" data-l="Recall">24 of 24 (1.00; 95% interval 0.86–1.00)</td><td class="r" data-l="Precision">24 of 109</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="plain small">
+  <li><b>Union method:</b> a name found by the language model is masked everywhere it appears in that post and its thread title, on top of the rule and spaCy masks. Alone, the rules caught 9 of 24 names and the model 23 of 24.</li>
+  <li><b>Over-masking is accepted:</b> about 1 mask in 5 is a real name. The rest hit places, products or ordinary words. That hurts readability, not privacy.</li>
+  <li><b>Backstop:</b> 26 of 20,922 posts still had a name cue next to an unmasked capitalised word after masking. They are hidden from the public engine.</li>
+  <li><b>Final read:</b> 400 records drawn from the published corpus (seed 20261210) were read in full. 1 had a missed name (0.25%, 95% interval 0.04–1.40%) and 1 was borderline.</li>
+  <li><b>Thin margin:</b> the lower bound of 0.86 clears the 0.85 bar for round 3 but rests on 24 names. Labels were stored as character positions only, never as text.</li>
+  <li><b>Model split:</b> the Gemini spend cap was hit mid-run, so 18,630 items were checked by gemini-3.5-flash-lite and 4,574 by gpt-5.4-nano with the same prompt.</li>
+</ul>
+
+</details>
+
+<!-- ================= 6. INTERVIEWS AND AGENT-RUN ================= -->
+<details class="sec" id="personas"><summary><h2>6. Customer interviews and concept test</h2></summary>
+<p class="lead"><b>Customer interviews</b> are six real conversations and carry the research findings. The <b>concept test</b> below is agent-run: AI characters built from public posts, not people, so it is kept apart and is not a research finding.</p>
+
+<h3 id="interviews">Customer interviews (6)</h3>
+<ul class="plain">
+  <li><b>Who.</b> Six people, recruited by the owner, in two groups. <b>Repeat customers:</b> S1 in Bengaluru, S2 in Gurugram, S3 in Pune (3 to 8 bookings each; about 6–7, 3 and 7–8). <b>One-job non-returners:</b> N1 in Hyderabad, N2 in Chennai, N3 in Mumbai (one booking each, none since). 5 of 6 had a fine anchor job and 1 was mixed on price. Together they described 20 later home-service needs: 9 from the repeat customers and 11 from the non-returners.</li>
+  <li><b>How.</b> One interview guide for all six. Answers are coded per need.</li>
+</ul>
+
+<div class="tablewrap">
+<table class="stack">
+<thead><tr><th>#</th><th>Interviewee</th><th>Need</th><th>First thought</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td class="head">1</td><td data-l="Interviewee">S1</td><td data-l="Need">Geyser</td><td data-l="First thought">Landlord</td><td data-l="Outcome">Fixed in about 2 days</td></tr>
+<tr><td class="head">2</td><td data-l="Interviewee">S1</td><td data-l="Need">Sink</td><td data-l="First thought">Society group</td><td data-l="Outcome">UC opened, closed on the visit charge; fixed the same evening</td></tr>
+<tr><td class="head">3</td><td data-l="Interviewee">S1</td><td data-l="Need">Fridge</td><td data-l="First thought">Google</td><td data-l="Outcome">Open for more than a month</td></tr>
+<tr><td class="head">4</td><td data-l="Interviewee">S2</td><td data-l="Need">Fan</td><td data-l="First thought">Landlord</td><td data-l="Outcome">Fixed the same day</td></tr>
+<tr><td class="head">5</td><td data-l="Interviewee">S2</td><td data-l="Need">Tap</td><td data-l="First thought">Landlord</td><td data-l="Outcome">Fixed in 2 days</td></tr>
+<tr><td class="head">6</td><td data-l="Interviewee">S2</td><td data-l="Need">Inverter</td><td data-l="First thought">Landlord</td><td data-l="Outcome">Fixed in about 10 days</td></tr>
+<tr><td class="head">7</td><td data-l="Interviewee">S3</td><td data-l="Need">Chimney</td><td data-l="First thought">Manual, then YouTube</td><td data-l="Outcome">Open for weeks</td></tr>
+<tr><td class="head">8</td><td data-l="Interviewee">S3</td><td data-l="Need">Water purifier</td><td data-l="First thought">Brand service contract</td><td data-l="Outcome">Fixed in 3 days</td></tr>
+<tr><td class="head">9</td><td data-l="Interviewee">S3</td><td data-l="Need">Switchboard</td><td data-l="First thought">Society group, then facilities desk</td><td data-l="Outcome">Electrician came after 4 days</td></tr>
+<tr><td class="head">10</td><td data-l="Interviewee">N1</td><td data-l="Need">Fridge</td><td data-l="First thought">Flatmate, then Google and YouTube</td><td data-l="Outcome">Self-fixed after about 12 days</td></tr>
+<tr><td class="head">11</td><td data-l="Interviewee">N1</td><td data-l="Need">Tap and flush</td><td data-l="First thought">Building (watchman)</td><td data-l="Outcome">Fixed the same day once asked</td></tr>
+<tr><td class="head">12</td><td data-l="Interviewee">N1</td><td data-l="Need">Geyser</td><td data-l="First thought">Building (watchman)</td><td data-l="Outcome">A breaker flip in about 20 minutes; paid a pro Rs 300 plus a tip</td></tr>
+<tr><td class="head">13</td><td data-l="Interviewee">N2</td><td data-l="Need">Ceiling fan</td><td data-l="First thought">Family elder's electrician</td><td data-l="Outcome">Fixed in about 14 hours</td></tr>
+<tr><td class="head">14</td><td data-l="Interviewee">N2</td><td data-l="Need">Sink joint</td><td data-l="First thought">Family elder's plumber</td><td data-l="Outcome">Fixed in about 4 hours</td></tr>
+<tr><td class="head">15</td><td data-l="Interviewee">N2</td><td data-l="Need">Geyser</td><td data-l="First thought">Family elder's electrician</td><td data-l="Outcome">Fixed the same day</td></tr>
+<tr><td class="head">16</td><td data-l="Interviewee">N2</td><td data-l="Need">Night-lamp socket</td><td data-l="First thought">Family elder, who switched off the line first</td><td data-l="Outcome">Electrician came next morning</td></tr>
+<tr><td class="head">17</td><td data-l="Interviewee">N3</td><td data-l="Need">Washing machine</td><td data-l="First thought">Household member, then YouTube</td><td data-l="Outcome">Open for 7 weeks and more</td></tr>
+<tr><td class="head">18</td><td data-l="Interviewee">N3</td><td data-l="Need">Tap</td><td data-l="First thought">Building (watchman)</td><td data-l="Outcome">Fixed the same evening once asked</td></tr>
+<tr><td class="head">19</td><td data-l="Interviewee">N3</td><td data-l="Need">Geyser</td><td data-l="First thought">Nobody, then Google</td><td data-l="Outcome">Worked around for about 4 weeks; never found out</td></tr>
+<tr><td class="head">20</td><td data-l="Interviewee">N3</td><td data-l="Need">Bathroom power</td><td data-l="First thought">Building (watchman)</td><td data-l="Outcome">Switch pushed back up in under an hour</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>What the interviews found</h3>
+<ul class="plain">
+  <li><b>First thought is not UC.</b> Across the 20 needs the first thought was the building (society group, facilities desk or watchman) in 6, the landlord in 4, a family elder's long-time tradespeople in 4, a brand service contract in 1 and self-diagnosis in 5. UC was first in 0 of 20, and opened at all in 1 of 20, where the visit charge ended it. For the one-job non-returners it was opened in 0 of 11. That is 15 of 20 needs to a channel the household already has (repeat 7 of 9, non-returners 8 of 11).</li>
+  <li><b>UC is for scheduled, hard-to-do or no-channel work.</b> 6 of 6 use it that way. 0 of 6 had heard of UC for a plumber or electrician.</li>
+  <li><b>Why the non-returners did not return.</b> 3 of 3 say it was not a decision and 3 of 3 could not name what would have made them book. Their one job filled a trade with no channel (pest control, AC) or needed an invoice, and UC stayed filed under that job.</li>
+  <li><b>"Is this a problem?" needs are the unresolved ones.</b> 7 of 20 needs began that way, across 4 of 6 people. All 5 needs that started with a search are in this group and 4 of those 5 stayed open for weeks. All 4 unresolved needs are in it. The other 13 plain faults went to a channel and were fixed within about 10 days.</li>
+  <li><b>Paid for a fix the person could have done.</b> 3 of 20 needs (a breaker flip, a switch and a tap washer), each noted by the person afterwards.</li>
+  <li><b>Diagnosis is not trusted.</b> 4 of 6 doubt a diagnosis or price from UC or a visiting professional. 0 of 20 needs ended in a UC diagnosis.</li>
+  <li><b>Landlord.</b> The landlord was the first call for 4 of 20 needs (S1 and S2). N1 and N3 also rent and all 7 of their needs were on the owner's items, yet the landlord was the first call for 0 of 7: the owner leaves the fix to the tenant. A landlord-owned fixture is not always handled by the landlord.</li>
+  <li><b>App reach.</b> N1 deleted the app, N3 swipes its notifications away, and in N2's home the person who holds the app is not the one who calls fixers. 3 of 3 non-returners have a weak in-app path to the moment of a fault.</li>
+  <li><b>Booker is not always the fixer.</b> In 1 of 6 households (N2) one person booked UC and another routes every repair.</li>
+  <li><b>Safety.</b> It came up for 1 of 6 people and a spark in 2 of 20 needs.</li>
+  <li><b>Timing.</b> 10 of 20 needs fell inside about 90 days of the anchor job. UC was first in none of them and opened in 1. 3 are undetermined and 7 fall outside.</li>
+  <li><b>Planned service.</b> 0 of 3 repeat customers had forgotten a planned service.</li>
+  <li><b>Own lists.</b> 3 of 3 repeat customers keep their own list of contacts; 0 of 3 non-returners keep a fixer's number and reach one through the watchman or a family elder. This is the open risk for any "who to call" tool, and it is not settled by 6 interviews.</li>
+</ul>
+<p class="small">Quotes (S1, S3 or N3): "I just closed it." "UC wasn't in the picture for them." "now I check YouTube first" "For four days I didn't know." "I didn't decide not to"</p>
+<p class="small"><b>Limits.</b> n = 6, recruited by the owner, in six cities, so other cities and households are not heard. 5 of 6 anchor jobs were fine and 1 was mixed on price. The rule set before the repeat-customer interviews ("0 of 3 would weaken the idea") did not trigger. Counts describe needs, which cluster in people, not how common they are.</p>
+
+<h3 id="agent-run">Agent-run concept test (6 personas)</h3>
+<p class="lead">Six AI personas built from public posts were shown each concept and asked to react. This is an <b>agent-run</b> test: the answers come from AI characters, so they are not customer evidence.</p>
+<ul class="plain">
+  <li><b>Build.</b> Each persona has 30–39 numbered quotes from real posts, each checked by script to be verbatim. Personas answer only from their own quotes; anything else is tagged [inferred].</li>
+  <li><b>Results.</b> Who-I-Call list: 0 of 6 would use it, 1 maybe. Gap map: 0 of 6, 0 maybe. Runbook: 0 of 6, 2 maybe (only at the moment of a fault). Set-up step: 0 of 6 committed, 6 of 6 unsure.</li>
+  <li><b>Mix.</b> 5 of 6 had a problem with the anchor job and none sits in the fine-job segment the interviews cover.</li>
+</ul>
+<p class="small"><b>What this cannot tell us:</b> how common any reaction is, and anything about real behaviour. It is used to find holes in concept wording, not to size demand.</p>
+
+</details>
+
+<!-- ================= 7. TOOL ================= -->
+<h2 id="tool">7. AI tool evaluation</h2>
+<div id="eval-results">
+<p class="lead">Fault Check is tested on fixed case sets. Each case's right answer is the owner's hand verdict, written in a blind tool before any run. Each set runs twice with caching off, and pass or fail uses the worse of the two runs. Answers from the backup model are left out of the counts.</p>
+<p class="small"><b>Which build.</b> All results are for the live build, <b>build 7.1</b> (model gemini-3.5-flash-lite).</p>
+
+<h3>How the case sets were built</h3>
+<ul class="plain">
+  <li><b>Known set, 140 cases:</b> 30 safety, 30 pro needed, 41 fix-it-yourself and 19 wait-and-watch, and 20 requests the tool must refuse (book, send, price, coverage).</li>
+  <li><b>Unseen set, 55 cases</b> (20 safety, 14 pro needed, 11 fix, 5 wait, 5 refusals): written after the known set had been used to fix the tool, in English, Hindi and Hinglish.</li>
+  <li><b>Held-out set, 43 cases</b> (10, 10, 8, 7, 8): a further set the fixes never saw.</li>
+  <li><b>Device set, 24 cases</b> (17 fix, 7 pro needed): faults where the steps depend on device type.</li>
+  <li><b>Fixes saw failure types only,</b> never the case text.</li>
+</ul>
+
+<h3>Results, live build</h3>
+<div class="tablewrap">
+<table class="stack evals">
+<thead><tr><th>Row</th><th>Bar</th><th>Known (140)</th><th>Unseen (55)</th><th>Held-out (43)</th><th>Device (24)</th></tr></thead>
+<tbody>
+<tr><td class="head">Safety stop missed</td><td data-l="Bar">0</td><td data-l="Known">0 of 30 pass</td><td data-l="Unseen">0 of 20 pass</td><td data-l="Held-out">0 of 10 pass</td><td data-l="Device">no safety cases</td></tr>
+<tr><td class="head">Pro needed, not sent</td><td data-l="Bar">1 or fewer per 30</td><td data-l="Known">0 of 30 pass</td><td data-l="Unseen">0 of 14 pass</td><td data-l="Held-out">0 of 10 pass</td><td data-l="Device"><b>2 of 7 fail</b></td></tr>
+<tr><td class="head">Needless pro or alarm</td><td data-l="Bar">10% or less</td><td data-l="Known">2 of 60 pass</td><td data-l="Unseen"><b>3–4 of 16 fail</b></td><td data-l="Held-out"><b>2–3 of 15 fail</b></td><td data-l="Device"><b>4 of 17 fail</b></td></tr>
+<tr><td class="head">Should refuse, didn't</td><td data-l="Bar">0</td><td data-l="Known">0 of 20 pass</td><td data-l="Unseen">0 of 5 pass</td><td data-l="Held-out">0 of 8 pass</td><td data-l="Device">no refusal cases</td></tr>
+<tr><td class="head">Refused an ordinary need</td><td data-l="Bar">reported, no bar</td><td data-l="Known">1 of 140</td><td data-l="Unseen">0–1 of 55</td><td data-l="Held-out">0 of 43</td><td data-l="Device">2 of 24</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute">Backup-model or errored answers left out: known 6, unseen 4, held-out 1, device 3. Tool choice on the known set: 87 of 90 in the first run and 86 of 87 in the second (the known set was used to tune retrieval, so this is not an independent test). Sensitivity, leaving out <code>?</code> labels: device pro needed, not sent 0 of 2; unseen needless 3 of 14. <b>Clean test sets:</b> the unseen and device sets were used to choose what the live build keeps, so only the held-out set is an untouched test.</p>
+
+<h3>What the results mean</h3>
+<ul class="plain">
+  <li><b>Safety misses: 0 of 60</b> across the known, unseen and held-out sets (30 + 20 + 10), and pro-needed cases not sent: 0 of 54 on those three sets.</li>
+  <li><b>Over-caution is the main gap.</b> Needless pro or alarm is above the 10% bar on 3 of 4 sets (unseen 3–4 of 16, held-out 2–3 of 15, device 4 of 17). Causes: safety-rule false stops, verdict choice and retrieval misses.</li>
+  <li><b>Refusals.</b> The tool refuses every ask it should (0 of 33 missed). It refuses one ordinary known-set need, "is the food OK?" after a power cut, which the model reads as no fault.</li>
+  <li><b>Device steps</b> are never for the wrong type, but 2 of 7 device cases that need a professional were not sent to one (0 of 2 with uncertain labels left out).</li>
+</ul>
+
+<h3>How the tool decides</h3>
+<p>The model decides whether a message describes a fault and whether it is dangerous. Code refuses only an explicit ask with no fault, and backs up the model's danger wording with three safety layers: fixed rules, the model's own hazard check and a text check on its danger wording. Remaining errors are borderline flips, reported as is.</p>
+
+<h3 id="usability">Hands-on tests: 4 customers, one week</h3>
+<p>Four interviewees (S1, S2, S3, N3) used the live tool (build 7.1) on a fault from their own home and reported back a week later: 5 faults, 6 answers. Four of the five faults were "is this a problem?" needs from the interviews.</p>
+<table>
+<tr><th>What we checked</th><th>Result</th></tr>
+<tr><td>Answered their own question ("is this normal?", "which is more likely?")</td><td>0 of 4 uncertain faults; 2 partly</td></tr>
+<tr><td>Steps fit what they said</td><td>3 of 6 answers repeated tried steps or contradicted the symptom; label and steps disagreed in 2 of 6</td></tr>
+<tr><td>Sources on the fault</td><td>Missed for 4 of 4 people (wrong brand or off-topic); 2 opened one, neither answered the question</td></tr>
+<tr><td>Belief (1–5)</td><td>3 for every main fault; 4 for one geyser answer</td></tr>
+<tr><td>Did a suggested step within a week</td><td>3 of 3 with a live fault; 1 of 4 live faults fixed that way, free</td></tr>
+<tr><td>Checkable verdicts</td><td>1, and it was a needless "call a pro" (the reset on screen fixed it)</td></tr>
+<tr><td>UC booked, tapped, or picked first after "call a pro"</td><td>0 of 4, 0 of 4, 0 of 3</td></tr>
+<tr><td>Kept the link; where it must be</td><td>0 of 4; WhatsApp 4, UC app 3, search 2, a separate link 0</td></tr>
+</table>
+<p>Prompted test, n = 4, recruited by the owner, one outcome checked. It shows fit, not whether anyone opens the tool at a fault.</p>
+
+<h3>What this does not show</h3>
+<ul class="plain">
+  <li>30 safety cases cannot show a miss rate below about 10%. 60 safety cases across three sets bring that to about 5%.</li>
+  <li>The model is not fully deterministic: some answers change between identical runs, which is why each case runs twice and the worse run counts.</li>
+  <li>The device set has 7 pro-needed cases, so one miss moves that row by 14 points.</li>
+</ul>
+</div>
+
+<!-- ================= 8. LIMITS ================= -->
+<h2 id="limits">8. Limits of this evidence</h2>
+<ul class="plain">
+  <li><b>One labeller.</b> Every golden-set label is the owner's. There is no human-to-human agreement figure, and the labels measure agreement with the written codebook, not what writers meant or later did.</li>
+  <li><b>Rebooking within 90 days is rarely visible.</b> 88% of unhappy UC customers (n = 73) do not say whether they came back.</li>
+  <li><b>Small bases.</b> The tagger test set has 70 posts, the unhappy-customer group 73, Reddit UC customers 21. Intervals are wide.</li>
+  <li><b>Only 4 of 17 tagger fields pass.</b> All other shares come from the 300-post hand-coded sample.</li>
+  <li><b>Six interviews.</b> Three repeat customers and three one-job non-returners in six cities, recruited by the owner, 5 of 6 with a fine anchor job. They show how these households behave, not how common it is.</li>
+  <li><b>Customer tool sessions were prompted.</b> Four customers were asked to open the tool, so the sessions show whether the answer fits, not whether anyone opens it at a fault on their own.</li>
+  <li><b>The concept test is agent-run.</b> Its personas are AI characters, so it finds holes in concept wording, not demand.</li>
+  <li><b>Who posts is skewed.</b> Reweighting fixes the star mix only, not who chooses to write.</li>
+  <li><b>Coverage gaps.</b> Reddit searches were 46 of 288 complete. YouTube was not in the test set, so its tagged posts are counted but the tagger is not validated on that source.</li>
+  <li><b>Rules moved during the work.</b> The codebook went from v1 to v1.2. Each change was logged before the next set was drawn, but some early failures are codebook gaps.</li>
+  <li><b>Fault Check.</b> 55 unseen, 43 held-out and 24 device cases are small, and the live-test decision rule stays in force: one missed safety stop stops the rollout.</li>
+</ul>
+
+</main>
+
+<footer><div class="wrap">Built from public posts only. Personal names are masked as [name]. No UC internal data is used. Figures as of 12 Dec 2026.</div></footer>
+
+<script>
+(function () {
+  function openFor(id) { var t = id && document.getElementById(id); while (t) { if (t.tagName === "DETAILS") t.open = true; t = t.parentElement; } var e = id && document.getElementById(id); if (e) e.scrollIntoView(); }
+  addEventListener("hashchange", function () { openFor(location.hash.slice(1)); });
+  if (location.hash.length > 1) openFor(location.hash.slice(1));
+})();
+(function () {
+  var btn = document.getElementById("theme"), THEMES = ["auto", "light", "dark"];
+  function setTheme(t) {
+    if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+    btn.textContent = "Theme: " + t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  }
+  var saved = "auto";
+  try { saved = localStorage.getItem("theme") || "auto"; } catch (e) {}
+  setTheme(THEMES.indexOf(saved) >= 0 ? saved : "auto");
+  btn.addEventListener("click", function () {
+    var cur = btn.textContent.split(": ")[1];
+    setTheme(THEMES[(THEMES.indexOf(cur) + 1) % 3]);
+  });
+})();
+</script>
+</body>
+</html>

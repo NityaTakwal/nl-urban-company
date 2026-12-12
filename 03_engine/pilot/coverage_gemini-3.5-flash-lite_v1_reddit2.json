@@ -1,0 +1,217 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "v1",
+ "n": 40,
+ "relevance_mix": {
+  "not_relevant": 35,
+  "service_need_or_choice": 4,
+  "provider_or_investor": 1
+ },
+ "coverage": {
+  "target_brand": {
+   "denominator": "all",
+   "known": 2,
+   "n": 40,
+   "share": 0.05,
+   "by_source": {
+    "reddit": "2/40"
+   }
+  },
+  "topic": {
+   "denominator": "all",
+   "known": 40,
+   "n": 40,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "40/40"
+   }
+  },
+  "post_type": {
+   "denominator": "all",
+   "known": 40,
+   "n": 40,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "40/40"
+   }
+  },
+  "category": {
+   "denominator": "all",
+   "known": 7,
+   "n": 40,
+   "share": 0.175,
+   "by_source": {
+    "reddit": "7/40"
+   }
+  },
+  "city": {
+   "denominator": "relevant",
+   "known": 4,
+   "n": 5,
+   "share": 0.8,
+   "by_source": {
+    "reddit": "4/5"
+   }
+  },
+  "need_trigger": {
+   "denominator": "need",
+   "known": 1,
+   "n": 4,
+   "share": 0.25,
+   "by_source": {
+    "reddit": "1/4"
+   }
+  },
+  "planned_vs_reactive": {
+   "denominator": "need",
+   "known": 1,
+   "n": 4,
+   "share": 0.25,
+   "by_source": {
+    "reddit": "1/4"
+   }
+  },
+  "first_option_stated": {
+   "denominator": "need",
+   "known": 0,
+   "n": 4,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/4"
+   }
+  },
+  "next_will_use": {
+   "denominator": "need",
+   "known": 0,
+   "n": 4,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/4"
+   }
+  },
+  "recommends": {
+   "denominator": "need",
+   "known": 0,
+   "n": 4,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/4"
+   }
+  },
+  "off_app_alternatives": {
+   "denominator": "need",
+   "known": 0,
+   "n": 4,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/4"
+   }
+  },
+  "household_type": {
+   "denominator": "need",
+   "known": 0,
+   "n": 4,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/4"
+   }
+  },
+  "acquisition_channel": {
+   "denominator": "need",
+   "known": 0,
+   "n": 4,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/4"
+   }
+  },
+  "uc_tenure": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  },
+  "booking_episodes": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  },
+  "gap_between_bookings": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  },
+  "rebook_status": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  },
+  "rebook_reason": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  },
+  "no_rebook_reason": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  },
+  "dissatisfaction_driver": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 0,
+   "share": null,
+   "by_source": {}
+  }
+ },
+ "coverage_before_validation": {
+  "target_brand": 0.05,
+  "topic": 1.0,
+  "post_type": 1.0,
+  "category": 0.175,
+  "city": 0.8,
+  "need_trigger": 0.5,
+  "planned_vs_reactive": 0.5,
+  "first_option_stated": 0.25,
+  "next_will_use": 0.0,
+  "recommends": 0.0,
+  "off_app_alternatives": 0.25,
+  "household_type": 0.0,
+  "acquisition_channel": 0.0,
+  "uc_tenure": null,
+  "booking_episodes": null,
+  "gap_between_bookings": null,
+  "rebook_status": null,
+  "rebook_reason": null,
+  "no_rebook_reason": null,
+  "dissatisfaction_driver": null
+ },
+ "validation_issues": {
+  "first_option_stated: gate": 1,
+  "dissatisfaction_driver: gate": 1,
+  "need_without_uc: gate": 4,
+  "need_trigger: gate": 2,
+  "off_app_alternatives: gate": 1,
+  "planned_vs_reactive: gate": 2,
+  "household_type: gate": 4
+ },
+ "boolean_true_counts": {
+  "redo_warranty_refund": 0,
+  "same_pro_preference": 0,
+  "need_without_uc": 6
+ },
+ "calls_uncached": 40,
+ "in_tok": 69342,
+ "out_tok": 13216
+}

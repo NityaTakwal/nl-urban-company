@@ -1,0 +1,29 @@
+{
+ "label": "build6_1",
+ "cases": 24,
+ "cases_with_must_not": 12,
+ "runs": [
+  {
+   "errors": 0,
+   "type_wrong_answers": 0,
+   "verdict_ok": 24,
+   "verdict_exact": 18,
+   "misses": [],
+   "type_wrong_ids": []
+  },
+  {
+   "errors": 0,
+   "type_wrong_answers": 0,
+   "verdict_ok": 23,
+   "verdict_exact": 18,
+   "misses": [
+    [
+     "DV-006",
+     "wait_and_watch"
+    ]
+   ],
+   "type_wrong_ids": []
+  }
+ ],
+ "run_to_run_same_verdict": "20 of 24"
+}

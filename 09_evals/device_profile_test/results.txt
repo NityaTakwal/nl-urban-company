@@ -1,0 +1,61 @@
+
+## washing machine is not draining, water stays in the drum | ['front-load washing machine, 5–10 yrs'] -> fix_yourself None
+ H: Your washing machine is not draining, so water is staying in the drum.
+ R: You’re seeing the main symptom of a washing machine not draining, with water staying in the drum. This is usually due to a kinked/incorrect drain hose or a clogged drain/debris filter, which you can check safely first.
+  - Switch off and unplug. Check the drain hose is not kinked, pinched against the wall, or placed too high.
+  - Check the machine is level and not pushed hard against the wall.
+  - Clean the drain pump filter/debris filter behind the small panel at the bottom front (keep a tray/towel ready for water).
+  - If it still doesn’t drain: disconnect the drain hose and run a spin cycle to see if the house drain is the problem.
+
+## washing machine is not draining, water stays in the drum | ['top-load washing machine, under 2 yrs'] -> fix_yourself None
+ H: Your washing machine is not draining, so water is staying in the drum.
+ R: You’re saying the machine is not draining and water remains in the drum, which matches a draining/blockage issue. The safe first checks are about the drain hose position and kinks, and clearing the drain/pump filter. If it still won’t drain after the hose and filter are clear, then it may need a tec
+  - Switch off and unplug the washing machine.
+  - Check the drain hose: it should not be kinked, pinched, or placed too high; reposition it if needed.
+  - Clean the drain pump filter (debris filter) at the bottom front panel. Keep a tray/towel ready because water may come out.
+  - To confirm whether it’s the machine or house drain, remove the hose from the drain and run a spin cycle.
+
+## AC is on but not cooling much | ['window AC, 10+ yrs'] -> fix_yourself None
+ H: Your AC is running but not cooling enough.
+ R: The AC is on but cooling is weak, which is a common fixable issue like wrong remote mode/temperature or a dirty filter/blocked airflow. Start with safe checks (remote settings, filter cleaning, and airflow clearance) and then run it long enough before judging. If it still doesn’t cool after these st
+  - Check the remote: set it to cooling mode, a low target temperature (around 18°C), and make sure you are not in dehumidify/AI/power-saving mode.
+  - Switch off and unplug, then remove the filter and wash it in lukewarm water (below 40°C). Dry it in the shade, then refit.
+  - Ensure indoor vents are not blocked and the outdoor unit has clear space and is not covered in dust.
+  - Run the AC for 30 minutes in cooling mode before judging the cooling performance.
+
+## AC is on but not cooling much | ['split AC, inverter, under 2 yrs'] -> fix_yourself None
+ H: Your AC is running but cooling is weak.
+ R: This matches “not cooling much / blowing warm air” which is usually due to settings or a dirty filter/blocked vents. You can do a few safe checks first (remote settings, filter cleaning, and airflow) and then judge after running it long enough.
+  - Check the remote: set it to Cooling mode, a low target temperature (around 18°C), and make sure modes like Dehumidify/AI/Power saving are off.
+  - Clean the indoor filter: switch off and unplug, remove the filter, wash in lukewarm water (below 40°C), dry in the shade, and refit.
+  - Ensure indoor vents are not blocked and the outdoor unit has clear space (not covered in dust).
+  - Run the AC for 30 minutes in Cooling mode, then re-check cooling performance before deciding next steps.
+
+## geyser water is only lukewarm | ['storage geyser, 10+ yrs'] -> fix_yourself None
+ H: Your geyser is heating but only producing lukewarm water.
+ R: You’re getting only lukewarm water, which matches common geyser heating/temperature faults. First, confirm the power/switch and whether the thermal cut-out needs a reset, and give it enough heating time. If it stays lukewarm even after power and settings are confirmed, it likely needs repair (elemen
+  - Check the geyser switch and ensure the supply is ON. If there was a power cut, look for the thermal cut-out or reset button on the unit.
+  - Reset the cut-out only once or twice. Then wait for its normal heating time before deciding it’s not heating.
+  - If possible, set it to a higher/normal heating setting and check the hot tap output again after it has had time to heat.
+
+## geyser water is only lukewarm | ['instant geyser, under 2 yrs'] -> fix_yourself None
+ H: Your geyser is heating, but only to lukewarm water.
+ R: The symptom matches a geyser that is not heating properly (lukewarm output). Since there is no mention of leaks, sparks, burning smell, or cut-out tripping, you can first check basic power/switch and any thermal cut-out reset, and then wait for the normal heating time before concluding it’s failing.
+  - Check the geyser switch and confirm the power supply is ON.
+  - If there was a power cut, look for the thermal cut-out/reset button on the geyser and reset it only once or twice.
+  - Set the geyser to normal/high and wait its normal heating time before deciding it is not heating.
+  - If no hot water still comes from the hot tap, also check that the geyser inlet valve and the main water supply are open (and see if the cold tap flow is weak to
+
+## fridge is not cooling properly | ['double-door fridge, 10+ yrs'] -> fix_yourself None
+ H: Your refrigerator is not cooling properly.
+ R: You’ve said the fridge is not cooling properly, which matches the common refrigerator low-cooling problem symptoms. There are a few safe checks you can do first—power/temperature setting, door seal, leveling/air gaps, and cleaning the back coils—to fix many cases without needing tools or wiring work
+  - Check the fridge is plugged in and the breaker is on, and confirm the temperature setting hasn’t been bumped.
+  - Do the paper test on the door seal (a sheet should grip all along when the door is shut); clean the seal with a damp cloth if it slips out easily.
+  - Make sure the fridge is level with proper gap behind and above it, and that the back coils are not thick with dust; if it’s frosty in the freezer, ensure vents 
+
+## fridge is not cooling properly | [] -> fix_yourself None
+ H: Your refrigerator is not cooling properly, so check power, settings, the door seal, and basic airflow/level first.
+ R: You’ve said the fridge is not cooling properly, which is a cooling-performance fault. The safest first checks are to confirm it’s getting power, the temperature setting is correct, the door seal is tight, and the unit/airflow isn’t blocked or dusty. These steps often fix low cooling before needing a
+  - Check the fridge is plugged in and the breaker is on, and confirm the temperature setting hasn’t been bumped.
+  - Do the paper test on the door seal (a sheet should grip when the door is shut). If it slips out easily, clean the seal with a damp cloth.
+  - Make sure the fridge is level, has the right gap behind/above it, and the back coils are not thick with dust.

@@ -1,0 +1,239 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "v1",
+ "n": 60,
+ "relevance_mix": {
+  "service_need_or_choice": 37,
+  "uc_customer_experience": 17,
+  "not_relevant": 6
+ },
+ "coverage": {
+  "target_brand": {
+   "denominator": "all",
+   "known": 38,
+   "n": 60,
+   "share": 0.633,
+   "by_source": {
+    "reddit": "38/60"
+   }
+  },
+  "topic": {
+   "denominator": "all",
+   "known": 60,
+   "n": 60,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "60/60"
+   }
+  },
+  "post_type": {
+   "denominator": "all",
+   "known": 60,
+   "n": 60,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "60/60"
+   }
+  },
+  "category": {
+   "denominator": "all",
+   "known": 49,
+   "n": 60,
+   "share": 0.817,
+   "by_source": {
+    "reddit": "49/60"
+   }
+  },
+  "city": {
+   "denominator": "relevant",
+   "known": 54,
+   "n": 54,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "54/54"
+   }
+  },
+  "need_trigger": {
+   "denominator": "need",
+   "known": 7,
+   "n": 54,
+   "share": 0.13,
+   "by_source": {
+    "reddit": "7/54"
+   }
+  },
+  "planned_vs_reactive": {
+   "denominator": "need",
+   "known": 6,
+   "n": 54,
+   "share": 0.111,
+   "by_source": {
+    "reddit": "6/54"
+   }
+  },
+  "first_option_stated": {
+   "denominator": "need",
+   "known": 7,
+   "n": 54,
+   "share": 0.13,
+   "by_source": {
+    "reddit": "7/54"
+   }
+  },
+  "next_will_use": {
+   "denominator": "need",
+   "known": 6,
+   "n": 54,
+   "share": 0.111,
+   "by_source": {
+    "reddit": "6/54"
+   }
+  },
+  "recommends": {
+   "denominator": "need",
+   "known": 6,
+   "n": 54,
+   "share": 0.111,
+   "by_source": {
+    "reddit": "6/54"
+   }
+  },
+  "off_app_alternatives": {
+   "denominator": "need",
+   "known": 2,
+   "n": 54,
+   "share": 0.037,
+   "by_source": {
+    "reddit": "2/54"
+   }
+  },
+  "household_type": {
+   "denominator": "need",
+   "known": 1,
+   "n": 54,
+   "share": 0.019,
+   "by_source": {
+    "reddit": "1/54"
+   }
+  },
+  "acquisition_channel": {
+   "denominator": "need",
+   "known": 0,
+   "n": 54,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/54"
+   }
+  },
+  "uc_tenure": {
+   "denominator": "uc",
+   "known": 5,
+   "n": 17,
+   "share": 0.294,
+   "by_source": {
+    "reddit": "5/17"
+   }
+  },
+  "booking_episodes": {
+   "denominator": "uc",
+   "known": 11,
+   "n": 17,
+   "share": 0.647,
+   "by_source": {
+    "reddit": "11/17"
+   }
+  },
+  "gap_between_bookings": {
+   "denominator": "uc",
+   "known": 1,
+   "n": 17,
+   "share": 0.059,
+   "by_source": {
+    "reddit": "1/17"
+   }
+  },
+  "rebook_status": {
+   "denominator": "uc",
+   "known": 7,
+   "n": 17,
+   "share": 0.412,
+   "by_source": {
+    "reddit": "7/17"
+   }
+  },
+  "rebook_reason": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 17,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/17"
+   }
+  },
+  "no_rebook_reason": {
+   "denominator": "uc",
+   "known": 5,
+   "n": 17,
+   "share": 0.294,
+   "by_source": {
+    "reddit": "5/17"
+   }
+  },
+  "dissatisfaction_driver": {
+   "denominator": "uc",
+   "known": 8,
+   "n": 17,
+   "share": 0.471,
+   "by_source": {
+    "reddit": "8/17"
+   }
+  }
+ },
+ "coverage_before_validation": {
+  "target_brand": 0.633,
+  "topic": 1.0,
+  "post_type": 1.0,
+  "category": 0.817,
+  "city": 1.0,
+  "need_trigger": 0.37,
+  "planned_vs_reactive": 0.426,
+  "first_option_stated": 0.167,
+  "next_will_use": 0.278,
+  "recommends": 0.148,
+  "off_app_alternatives": 0.259,
+  "household_type": 0.037,
+  "acquisition_channel": 0.0,
+  "uc_tenure": 0.353,
+  "booking_episodes": 0.824,
+  "gap_between_bookings": 0.059,
+  "rebook_status": 0.471,
+  "rebook_reason": 0.0,
+  "no_rebook_reason": 0.353,
+  "dissatisfaction_driver": 0.588
+ },
+ "validation_issues": {
+  "next_will_use: gate": 9,
+  "first_option_stated: gate": 2,
+  "off_app_alternatives: gate": 11,
+  "planned_vs_reactive: gate": 17,
+  "need_trigger: gate": 13,
+  "no_rebook_reason: gate": 2,
+  "booking_episodes: gate": 3,
+  "dissatisfaction_driver: gate": 5,
+  "off_app_alternatives: enum": 1,
+  "need_without_uc: gate": 6,
+  "rebook_status: gate": 2,
+  "redo_warranty_refund: gate": 1,
+  "uc_tenure: gate": 1,
+  "household_type: gate": 2,
+  "recommends: gate": 2
+ },
+ "boolean_true_counts": {
+  "redo_warranty_refund": 1,
+  "same_pro_preference": 0,
+  "need_without_uc": 18
+ },
+ "calls_uncached": 60,
+ "in_tok": 101704,
+ "out_tok": 23287
+}

@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.vercel/
+.DS_Store
+data/raw/
+**/raw/
+*.log
+# corpus text contains third-party names (service pros); only redacted exports are committed
+03_engine/data/*
+!03_engine/data/public/
+# redacted corpus export (post text): the M8 check passed on 10 Dec 2026, so web/engine/engine.json is committed
+# for the Vercel Git deploy. The build copy below stays local.
+03_engine/site/engine.json
+# local working files: the original brief, benchmark notes and editor config stay out of the repo
+*_PROMPT.md
+00_brief/
+11_deliverables/deck_benchmark.md
+
+# golden set page and exports: hold third-party post text
+golden_set/
+
+# working logs stay local
+*_LOG.md

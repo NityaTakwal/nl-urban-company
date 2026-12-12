@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery Engine</title>
+<meta name="description" content="Why Urban Company customers book again within 90 days, or not: evidence from 20,896 public posts.">
+<style>
+:root{
+  --bg:#f6f6f3;--card:#fff;--ink:#1b1b19;--mute:#5a5a54;--line:#e1e0da;--soft:#f0efea;
+  --acc:#0a5aa8;--acc-soft:#e5eef8;--raw:#0a5aa8;--adj:#b85f00;--also:#77766f;--hi:#ffe9a6;--warn-bg:#fff4e5;--warn:#8a4600;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141413;--card:#1d1d1b;--ink:#ecebe6;--mute:#a9a8a1;--line:#34342f;--soft:#252522;
+  --acc:#6fb6ef;--acc-soft:#1d2a38;--raw:#6fb6ef;--adj:#f0a640;--also:#9d9c95;--hi:#5a4a10;--warn-bg:#33270f;--warn:#f3b765;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141413;--card:#1d1d1b;--ink:#ecebe6;--mute:#a9a8a1;--line:#34342f;--soft:#252522;
+  --acc:#6fb6ef;--acc-soft:#1d2a38;--raw:#6fb6ef;--adj:#f0a640;--also:#9d9c95;--hi:#5a4a10;--warn-bg:#33270f;--warn:#f3b765;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:12px;padding-top:10px}
+.brand{font-weight:650;font-size:15px;flex:1;min-width:0}
+.brand span{color:var(--mute);font-weight:400}
+.theme{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--mute)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:4px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 12px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;font-size:15px;white-space:nowrap}
+nav a.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{padding:20px 0 60px}
+section[hidden]{display:none}
+h1{font-size:27px;line-height:1.25;margin:4px 0 8px;letter-spacing:-.01em}
+h2{font-size:21px;margin:36px 0 6px;line-height:1.3}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{color:var(--mute);max-width:720px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:999px;padding:2px 9px;background:var(--warn-bg);color:var(--warn);vertical-align:middle}
+.badge.blue{background:var(--acc-soft);color:var(--acc)}
+.badge.gray{background:var(--soft);color:var(--mute)}
+/* hero */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.stat .num{font-size:38px;font-weight:700;line-height:1.1;color:var(--acc)}
+.stat p{margin:6px 0 8px}
+.stat .meta{font-size:13px;color:var(--mute)}
+.start{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.start b{font-size:14px;color:var(--mute);font-weight:600;margin-right:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--acc);color:var(--acc);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:var(--acc-soft)}
+.btn.solid{background:var(--acc);color:var(--card)}
+.btn.solid:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.link{background:none;border:0;padding:0;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:inherit}
+/* tooltips */
+.tip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--mute);color:var(--mute);font-size:11px;font-weight:700;background:none;cursor:help;padding:0;margin-left:4px;vertical-align:1px;flex:none}
+.tip:hover,.tip:focus{border-color:var(--acc);color:var(--acc);outline:none}
+.term{border-bottom:1px dotted var(--mute);cursor:help}
+#tipbox{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:9px 11px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none;display:none}
+/* opportunity chart */
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:10px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.mk{display:inline-block;width:12px;height:12px;flex:none}
+.mk.raw{border-radius:50%;background:var(--raw)}
+.mk.adj{transform:rotate(45deg) scale(.8);border:2.5px solid var(--adj);background:var(--card)}
+.mk.also{width:10px;height:10px;background:var(--also);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.opps{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.orow{display:grid;grid-template-columns:minmax(0,1.25fr) 120px minmax(0,1.35fr) 112px;gap:16px;padding:16px;border-top:1px solid var(--line);align-items:start}
+.orow.head{border-top:0;background:var(--soft);font-size:13px;color:var(--mute);font-weight:600;padding:10px 16px;align-items:end}
+.orow h3{font-size:16px;margin-bottom:4px}
+.orow .what{font-size:15px;color:var(--mute);margin:0}
+.node{font-size:13px}
+.node b{display:inline-block;font-size:13px;background:var(--acc-soft);color:var(--acc);border-radius:6px;padding:1px 7px;margin-bottom:4px}
+.node span{display:block;color:var(--mute)}
+.chart{position:relative;height:56px;margin:2px 0 4px}
+.chart .grid{position:absolute;inset:0 0 16px 0;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.chart .ticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:11px;color:var(--mute)}
+.chart .ticks i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.chart .ticks i:first-child{transform:none}.chart .ticks i:last-child{transform:translateX(-100%)}
+.series{position:absolute;left:0;right:0;height:12px}
+.series .ci{position:absolute;top:5px;height:2px}
+.series .ci::before,.series .ci::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:inherit}
+.series .ci::before{left:0}.series .ci::after{right:0}
+.series .pt{position:absolute;top:0;width:12px;height:12px;margin-left:-6px}
+.s-raw{top:4px}.s-raw .ci{background:var(--raw)}.s-raw .pt{border-radius:50%;background:var(--raw)}
+.s-adj{top:22px}.s-adj .ci{background:var(--adj)}.s-adj .pt{transform:rotate(45deg) scale(.8);border:2.5px solid var(--adj);background:var(--card)}
+.nums{font-size:13.5px;line-height:1.5}
+.nums div{display:flex;gap:6px;align-items:baseline}
+.nums .mk{transform:translateY(1px)}
+.nums .mk.adj{transform:rotate(45deg) scale(.7) translateY(1px)}
+.caveat{font-size:13.5px;color:var(--mute);margin-top:6px}
+.guard{margin-top:12px;font-size:15px;border-left:4px solid var(--adj);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+/* bias panel */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hbar{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.track{background:var(--soft);height:12px;border-radius:6px;overflow:hidden}
+.fill{height:12px;border-radius:6px;background:var(--raw)}
+.fill.adj{background:var(--adj)}
+.fill.gray{background:var(--also)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cmp div{border-radius:10px;padding:10px 12px;background:var(--soft)}
+.cmp .v{font-size:28px;font-weight:700;line-height:1.1}
+.cmp .raw .v{color:var(--raw)}.cmp .adj .v{color:var(--adj)}
+ul.plain{margin:6px 0 12px;padding-left:20px}ul.plain li{margin:4px 0}
+h4{font-size:15px;margin:14px 0 4px}
+/* explore */
+.ex{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.filters label{display:flex;align-items:center;font-size:14px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.filters summary{margin:0 0 6px;font-size:15px}
+@media (min-width:901px){.filters summary{display:none}}
+input[type=search],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:12px}
+.chk input{width:18px;height:18px}
+.group{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.group.first{border-top:0;border-bottom:1px solid var(--line);margin:4px 0 8px;padding:0 0 14px}
+.group>.gt{font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center}
+.banner{border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+.facets .card{padding:12px 14px}
+.facets h3{font-size:14px;color:var(--mute);display:flex;align-items:center}
+.frow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(30px,.8fr) 66px;gap:6px;align-items:center;font-size:13px;line-height:1.25;margin:4px 0}
+.frow .track{height:8px}.frow .fill{height:8px}
+.frow span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.frow span i{font-style:normal;color:var(--mute);margin-left:4px}
+#facets h3 small{font-weight:500;font-size:13px;color:var(--mute)}
+.count{font-size:15px;color:var(--mute);margin-bottom:6px}
+.count b{color:var(--ink)}
+.rec{border-top:1px solid var(--line);padding:14px 0}
+.rec:first-child{border-top:0;padding-top:4px}
+.rmeta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:4px}
+.rtitle{font-size:14px;color:var(--mute);font-style:italic;margin-bottom:3px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--hi);color:inherit;padding:0 1px;border-radius:2px}
+.chips{margin-top:6px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.chips .k{color:var(--mute);font-weight:600;margin-right:2px}
+.chip{background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:1px 9px}
+.chip.coded{background:var(--warn-bg);color:var(--warn)}
+.more{margin:14px auto 0;display:block}
+/* try */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.row select{width:auto;flex:1;min-width:160px}
+.examples{display:grid;gap:8px;margin-top:8px}
+.exbtn{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.4}
+.exbtn:hover{border-color:var(--acc)}
+.exbtn b{display:block;font-size:13px;color:var(--acc);margin-bottom:2px}
+.exbtn[disabled]{opacity:.55;cursor:wait}
+.notice{border-left:4px solid var(--adj);background:var(--warn-bg);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px}
+.tagrow{border-top:1px solid var(--line);padding:10px 0}
+.tagrow:first-child{border-top:0}
+.tagrow .tl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tagrow .tv{font-weight:650}
+.tagrow .ev{font-size:14px;color:var(--mute);margin-top:2px}
+.tagrow .ev q{color:var(--ink);font-style:italic}
+.acc{font-size:12.5px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.acc.pass{background:var(--acc-soft);color:var(--acc)}
+.acc.fail{background:var(--warn-bg);color:var(--warn)}
+.acc.unv{background:var(--soft);color:var(--mute)}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* method */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 26px;counter-reset:st;margin-top:12px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-11px;left:12px;background:var(--acc);color:var(--card);font-size:12px;font-weight:700;border-radius:999px;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:18px}
+.step:nth-child(4n)::after{content:""}
+.step h3{font-size:15px;margin:4px 0 4px}
+.step .big{font-size:20px;font-weight:700;color:var(--acc)}
+.step p{font-size:14px;color:var(--mute);margin:2px 0 0}
+.step.side{border-style:dashed}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13.5px}
+.tablewrap{overflow-x:auto}
+#tout,#opportunities,h2{scroll-margin-top:110px}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line)}
+/* responsive */
+@media (max-width:900px){
+  .orow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .orow.head{display:none}
+  .orow .c-title{grid-column:1/-1}
+  .orow .c-chart{grid-column:1/-1}
+  .ex{grid-template-columns:1fr}
+  .try{grid-template-columns:minmax(0,1fr)}
+  .pipe{grid-template-columns:1fr 1fr}
+  .step:not(:last-child)::after{content:""}
+}
+@media (max-width:640px){
+  .theme,.btn,select,input[type=search],nav a,summary,.exbtn{min-height:44px}
+  summary{display:flex;align-items:center}
+  .btn{justify-content:center}
+  .tip{width:44px;height:44px;border:0;margin:-13px -10px -13px -6px;position:relative;vertical-align:middle}
+  .tip::before{content:"";position:absolute;width:18px;height:18px;border:1px solid currentColor;border-radius:50%}
+  .chk{min-height:44px}.chk label{min-height:44px;display:flex!important;align-items:center;flex:1}
+  .rec .link,.link{min-height:44px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+  .stats{grid-template-columns:1fr}
+  .stat{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:start}
+  .stat .num{font-size:30px;grid-row:span 2}
+  .stat p{margin-top:0}
+  .two{grid-template-columns:1fr}
+  .orow{grid-template-columns:1fr;gap:10px}
+  .pipe{grid-template-columns:1fr;gap:20px}
+  .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-21px;transform:translateX(-50%)}
+  .stack thead{display:none}
+  .stack tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+  .stack td{display:block;border:0;padding:2px 0}
+  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px}
+  .hbar{grid-template-columns:84px 1fr 46px}
+  .brand span{display:none}
+}
+/* ================= redesign layer: shared look with Fault Check ================= */
+:root{--bg:#f3f2ee;--card:#fff;--ink:#141413;--mute:#66655f;--line:#e5e3dc;--soft:#efeee9;--acc:#2556c4;--acc-soft:#e8effc;--raw:#2556c4;--adj:#b85f00;
+  --btn:#141413;--btn-ink:#fff;--shadow:0 1px 2px rgba(20,20,19,.05),0 8px 28px rgba(20,20,19,.06);--hero:#141413;--hero-ink:#f3f2ee;--hero-mute:#b9b8b1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f0e;--card:#1b1b1a;--ink:#efeee9;--mute:#a3a29b;--line:#2e2d2a;--soft:#252523;--acc:#8fb0f7;--acc-soft:#1b2742;--raw:#6b8ce6;--adj:#c97f22;
+  --btn:#efeee9;--btn-ink:#141413;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.3);--hero:#1b1b1a;--hero-ink:#efeee9;--hero-mute:#a3a29b}}
+:root[data-theme="dark"]{--bg:#0f0f0e;--card:#1b1b1a;--ink:#efeee9;--mute:#a3a29b;--line:#2e2d2a;--soft:#252523;--acc:#8fb0f7;--acc-soft:#1b2742;--raw:#6b8ce6;--adj:#c97f22;
+  --btn:#efeee9;--btn-ink:#141413;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.3);--hero:#1b1b1a;--hero-ink:#efeee9;--hero-mute:#a3a29b}
+body{-webkit-font-smoothing:antialiased}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top{padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:750;letter-spacing:-.01em}
+.brand .mk2{width:30px;height:30px;border-radius:9px;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;flex:none}
+.brand .mk2 svg{width:17px;height:17px;stroke-width:2.2}
+.brand span.sub{color:var(--mute);font-weight:500;font-size:14px}
+.theme{border-radius:999px;padding:6px 12px;min-height:36px;background:var(--card)}
+nav{gap:4px;margin:0;padding:0 0 10px}
+nav a{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:550;color:var(--mute)}
+nav a svg{width:18px;height:18px}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a.on{background:var(--btn);color:var(--btn-ink);border:0}
+.card{border:0;border-radius:18px;box-shadow:var(--shadow)}
+.btn{border-radius:12px;border:1.5px solid var(--line);color:var(--ink);background:var(--card);min-height:44px;justify-content:center}
+.btn:hover{background:var(--soft)}
+.btn.solid{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.badge{border-radius:999px}
+h2{font-size:24px;letter-spacing:-.015em;margin-top:48px}
+.lead{font-size:16.5px}
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:28px;padding:36px 32px 30px;margin-top:4px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,176,247,.28),transparent);pointer-events:none}
+.hero .eyebrow{font-size:12.5px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--hero-mute)}
+.hero h1{font-size:40px;line-height:1.08;letter-spacing:-.025em;margin:12px 0 12px;max-width:16em}
+.hero .lead{color:var(--hero-mute);max-width:40em;margin-bottom:22px}
+.hero .lead b{color:var(--hero-ink)}
+.ask{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border-radius:16px;padding:6px 6px 6px 14px;max-width:640px;position:relative;z-index:1}
+.ask input{border:0!important;outline:0!important;background:transparent!important;padding:10px 4px!important;font-size:16px;min-width:0;flex:1}
+.ask .btn{min-height:44px;padding:0 18px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
+.qchips a{font-size:13.5px;color:var(--hero-ink);text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;min-height:44px;display:inline-flex;align-items:center}
+.qchips a:hover{background:rgba(255,255,255,.1)}
+:root[data-theme="light"] .qchips a,:root:not([data-theme]) .qchips a{border-color:rgba(255,255,255,.22)}
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 0}
+.fstep{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px 14px 12px;position:relative}
+.fstep .n{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.fstep .t{font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.35}
+.fstep .t{font-weight:650;color:var(--ink)}
+.fstep .d{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.fstep .d b{color:var(--ink);font-weight:650}
+.fstep .arr{position:absolute;right:-12px;top:18px;width:14px;text-align:center;font-size:22px;line-height:1;color:var(--mute);z-index:1}
+.mscale{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin:-4px 0 6px}
+/* findings */
+.stats{gap:14px;margin:14px 0 14px}
+.stat{padding:20px}
+.stat .num{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.stat .num small{font-size:18px;font-weight:650;color:var(--mute);letter-spacing:0;margin-left:4px}
+.stat p{font-size:15.5px;margin:6px 0 12px}
+.meter{position:relative;height:10px;border-radius:10px;background:var(--soft);margin:4px 0 8px}
+.meter .ci{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 30%,transparent);border-radius:10px}
+.meter .pt{position:absolute;top:-3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--card)}
+.stat .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:650;font-size:14.5px;color:var(--ink);text-decoration:none;min-height:44px}
+.stat .go:hover{text-decoration:underline}
+.notice{border:0;border-radius:16px;background:var(--warn-bg);border-left:0;padding:14px 16px}
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.jcard{display:flex;flex-direction:column;gap:6px;background:var(--card);box-shadow:var(--shadow);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.jcard:hover{transform:translateY(-2px)}
+.jcard .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin-bottom:4px}
+.jcard b{font-size:16.5px}
+.jcard span{font-size:14.5px;color:var(--mute)}
+.jcard em{font-style:normal;font-size:14px;font-weight:650;margin-top:auto;padding-top:6px}
+.opps{border:0;border-radius:20px;box-shadow:var(--shadow)}
+.guard{border-radius:0 14px 14px 0}
+.orow h3{font-size:16.5px}
+.node b{border-radius:999px;padding:2px 9px}
+@media (max-width:900px){.funnel{grid-template-columns:1fr 1fr}.fstep .arr{display:none}.journey{grid-template-columns:1fr}}
+@media (max-width:640px){
+  body{padding-bottom:72px}
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  .hero{border-radius:22px;padding:24px 18px 20px;margin:0 -4px}
+  .hero h1{font-size:29px}
+  .funnel{grid-template-columns:1fr}
+  .fstep .n{font-size:22px}
+  .stat{display:block}
+  .stat .num{font-size:40px}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+  nav a{flex-direction:column;gap:3px;padding:6px 2px;font-size:11px;min-height:52px;justify-content:center;border-radius:12px;white-space:nowrap}
+  nav a .long{display:none}
+  nav a.on{background:transparent;color:var(--ink)}
+  nav a.on svg{background:var(--btn);color:var(--btn-ink);border-radius:999px;padding:3px 12px;width:42px;height:26px;box-sizing:border-box}
+  .brand span.sub{display:none}
+}
+@media (min-width:641px){nav a .short{display:none}}
+@media (prefers-reduced-motion:reduce){.jcard{transition:none}}
+
+.meter+.meta a.ev{display:inline-block;padding:10px 4px;margin:-10px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><span class="mk2" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></span>Discovery engine <span class="sub">· why customers come back, from public posts</span></div>
+      <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme: auto</button>
+    </div>
+    <nav id="nav" aria-label="Sections">
+      <a href="#overview" data-t="overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span class="long">Overview</span><span class="short">Story</span></a>
+      <a href="#explore" data-t="explore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><span class="long">Explore posts</span><span class="short">Posts</span></a>
+      <a href="#try" data-t="try"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="8" r="1.2"/></svg><span class="long">Try the tagger</span><span class="short">Tagger</span></a>
+      <a href="#method" data-t="method"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg><span class="long">How it works</span><span class="short">Method</span></a>
+      <a href="#claims" data-t="claims"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 11h6M10 15h6"/></svg><span class="long">Claims</span><span class="short">Claims</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <div class="hero">
+    <div class="eyebrow" id="eyebrow">Discovery engine · public posts · names removed</div>
+    <h1>Why don't more customers come back to UC within 90 days?</h1>
+    <p class="lead" id="lead">This engine reads public app reviews, Reddit threads and YouTube comments about home services and tags them with AI. The AI is tested on 70 hand-labelled posts it never saw, and the headline shares come from 300 posts labelled by hand. The repeat rate is the share of a month's customers who book again, any service, within 90 days.</p>
+    <form class="ask" id="askform" role="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="askq" aria-label="Search the posts" placeholder='Search the posts, e.g. "same professional"'>
+      <button class="btn solid" type="submit">Search</button>
+    </form>
+    <div class="qchips" id="qchips"></div>
+  </div>
+  <div class="funnel" id="funnel" aria-label="From raw posts to evidence"></div>
+
+  <h2>What the posts say</h2>
+  <p class="lead">Three findings from the posts read closely. On each bar the dot is the best estimate and the shaded band is where the true figure very likely sits. The samples are small, so the bands are wide: read them as rough, not exact.</p>
+  <div class="stats" id="stats"></div>
+  <div class="notice" id="norate"></div>
+  <div class="journey">
+    <a class="jcard" href="#opportunities"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b>Where could repeat bookings grow?</b><span>Seven areas UC could work on, with how many posts raise each one.</span><em>See the comparison →</em></a>
+    <a class="jcard" href="#explore?coded=uc&amp;trigger=breakdown_or_fault"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><b>Read the posts</b><span>Every number links to the real posts behind it. Filter by source, stars, city and more.</span><em>Explore posts →</em></a>
+    <a class="jcard" href="#try"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="8" r="1.2"/></svg></span><b>Tag your own post</b><span>Paste any review and see the tags the engine would give it, with evidence.</span><em>Try the tagger →</em></a>
+  </div>
+
+  <h2 id="opportunities">Where could the 90-day repeat rate move? <span class="badge" id="opp-status" title="Shares may move as more posts are read">provisional</span></h2>
+  <p class="lead">Each row is an area UC could work on, with the share of posts that raise it. The dot is the best estimate; the band is where the true share very likely sits. Most of them help UC win the customer's next, different need. None of them try to get people to book more than they need; we check that redo, warranty and refund rates do not rise instead.</p>
+  <div class="legend">
+    <span><i class="mk raw"></i>Unhappy (1–2★) UC reviewers, as written</span>
+    <span><i class="mk adj"></i>All UC reviewers, weighted to Play's real star mix</span>
+    <span><i class="mk also"></i>Reddit or another source (text only)</span>
+  </div>
+  <div class="opps" id="opps"><div class="orow"><span class="mute">Loading…</span></div></div>
+  <div class="guard" id="guard"></div>
+
+  <h2>How we handle the two biases</h2>
+  <div class="two">
+    <div class="card" id="bias-neg"></div>
+    <div class="card" id="bias-silent"></div>
+  </div>
+
+  <h2>What the interviews add</h2>
+  <p class="lead">Posts say little about what people do between bookings. Six customer interviews, three repeat customers and three who booked once and did not return, answer three questions directly. Directional only.</p>
+  <div class="card"><ul class="plain">
+    <li><b>Who they turn to for the next need.</b> Of 20 home needs that came up after their UC job, 15 went first to a channel the household already has: the building's WhatsApp group, front desk or watchman (6), the landlord (4), a family elder's tradespeople (4) or a brand contract (1). 5 went to a Google or YouTube search. UC was the first thought for none.</li>
+    <li><b>What they do outside the app.</b> They ask the watchman, post in the society or family WhatsApp group, or call the landlord, and the plain faults that went this way were fixed within about 10 days. Others try a YouTube fix first "so at least I know what to say".</li>
+    <li><b>What separates returners from non-returners.</b> The repeat customers keep numbers, lists and dates for planned services (3 of 3). The non-returners keep a person instead, the watchman or a family elder, and UC stays filed under the one job it filled. <a href="/log/#interviews">Evidence Log</a></li>
+  </ul></div>
+</section>
+
+<!-- ============ EXPLORE ============ -->
+<section id="explore" hidden>
+  <h1>Explore the posts</h1>
+  <p class="lead">Search and filter every post in the engine. Blue tags come from the machine tagger; orange tags come from the hand-labelled sample. Hover or tap <button class="tip" type="button" data-tip="Each ? explains a field in plain words and says how accurate it is.">?</button> for what a field means.</p>
+  <div class="ex">
+    <details class="card filters" id="filters" open>
+      <summary id="fsum">Filters</summary>
+      <div class="group first">
+        <div class="gt">Read closely <button class="tip" type="button" data-tip="Only 300 posts were labelled by hand by one person against a written guide, without seeing the AI's labels. All the headline shares come from these posts. Picking any of the three filters below limits the list to them."></button></div>
+        <p class="small mute" id="codednote" style="margin:4px 0 0">Only 300 posts were coded, so these filters search just those.</p>
+        <label for="category">Service category <button class="tip" type="button" data-tip="The kind of service the post is about, from the coded sample. The machine tagger failed this field (70% right), so it is not machine-counted."></button></label><select id="category"></select>
+        <label for="driver">What went wrong <button class="tip" type="button" data-tip="The cause of dissatisfaction the writer states. A post can name several. From the coded sample only: the machine tagger failed this field (52% right), so it is never machine-counted."></button></label><select id="driver"></select>
+        <label for="rebook">Will they book again <button class="tip" type="button" data-tip="Only when the post says so. Most posts do not, which is why posts cannot measure the repeat rate directly."></button></label><select id="rebook"></select>
+      </div>
+
+      <label for="q">Search words <button class="tip" type="button" data-tip="All words must appear. Put a phrase in quotes, e.g. &quot;same professional&quot;."></button></label>
+      <input type="search" id="q" placeholder="e.g. refund, &quot;same professional&quot;">
+      <label for="src">Where it was posted</label><select id="src"></select>
+      <label for="stars">Star rating <button class="tip" type="button" data-tip="Only app-store reviews have stars."></button></label>
+      <select id="stars"><option value="">Any</option><option value="1-2">1–2★ (unhappy)</option><option value="1">1★</option><option value="2">2★</option><option value="3">3★</option><option value="4">4★</option><option value="5">5★</option></select>
+      <label for="lang">Language <button class="tip" type="button" data-tip="A rough guess from the words used. Its accuracy was not measured."></button></label><select id="lang"></select>
+      <div class="chk"><input type="checkbox" id="uc"><label for="uc" style="margin:0;font-weight:400;color:inherit">Mentions Urban Company in the text</label></div>
+
+      <div class="group">
+        <div class="gt">Machine tags <button class="tip" type="button" id="tip-machine" data-tip=""></button></div>
+        <label for="rel">Kind of post (browsing aid) <button class="tip" type="button" data-f="relevance"></button></label><select id="rel"></select>
+        <label for="use">Writer used UC <button class="tip" type="button" data-f="uc_use_shown"></button></label><select id="use"></select>
+        <label for="topic">Topic <button class="tip" type="button" data-f="topic"></button></label><select id="topic"></select>
+        <label for="brand">Brand it is about <button class="tip" type="button" data-f="target_brand"></button></label><select id="brand"></select>
+        <label for="city">City <button class="tip" type="button" data-f="city"></button></label><select id="city"></select>
+      </div>
+
+      <div class="group">
+        <div class="gt">More coded-sample filters <button class="tip" type="button" data-tip="300 posts labelled by hand by one person against a written guide, without seeing the AI's labels. All the headline shares come from these posts. Picking any field below limits the list to them."></button></div>
+        <label for="coded">Group of coded posts <button class="tip" type="button" data-tip="Unhappy UC customers (1–2★) are the 73 posts behind the headline numbers. UC customers are posts where the writer describes their own UC booking."></button></label>
+        <select id="coded">
+          <option value="">Don't limit to coded posts</option>
+          <option value="all">All 300 coded posts</option>
+          <option value="uc">UC customers (own experience)</option>
+          <option value="uc_1_2">Unhappy UC customers (1–2★ reviews)</option>
+          <option value="uc_store">UC customers in app-store reviews</option>
+          <option value="uc_reddit">UC customers on Reddit</option>
+        </select>
+        <label for="episodes">Bookings described <button class="tip" type="button" data-tip="How many UC bookings the post describes: one, or two or more (stated repeat use counts)."></button></label><select id="episodes"></select>
+        <label for="trigger">What prompted the need <button class="tip" type="button" data-tip="What led to the booking (a breakdown, a routine falling due, a move), from the coded sample. Most posts do not say."></button></label><select id="trigger"></select>
+      </div>
+
+      <label for="sort" style="margin-top:16px">Sort</label>
+      <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select>
+      <button class="btn" type="button" id="clear" style="margin-top:14px;width:100%;justify-content:center">Clear all filters</button>
+    </details>
+    <div>
+      <div id="xbanner"></div>
+      <div class="facets" id="facets"></div>
+      <div class="card"><div class="count" id="count">Loading posts…</div><div id="list"></div><button class="btn more" type="button" id="more" hidden>Show 40 more</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRY ============ -->
+<section id="try" hidden>
+  <h1>Try the tagger on any post</h1>
+  <p class="lead">Paste any public post or review about a home service. The engine's tagger reads it and returns the same tags it gives the posts in this tool, with the evidence it used and how accurate each field was on test posts it never saw.</p>
+  <div class="try">
+    <div class="card">
+      <label for="ttext" style="font-weight:600;display:block;margin-bottom:6px">Paste any public post or review</label>
+      <textarea id="ttext" maxlength="2000" placeholder="e.g. Booked a deep cleaning last month, the team came late and missed the kitchen. Support never called back."></textarea>
+      <div class="row">
+        <select id="tsrc" aria-label="Where the post is from">
+          <option value="other">From: anywhere else</option>
+          <option value="play">From: Google Play review of the UC app</option>
+          <option value="appstore">From: App Store review of the UC app</option>
+          <option value="reddit">From: Reddit</option>
+          <option value="youtube">From: YouTube comment</option>
+        </select>
+        <span class="small mute" id="tcount">0 / 2,000</span>
+      </div>
+      <div class="row"><button class="btn solid" type="button" id="tgo">Tag this post</button><span class="small mute">Please don't paste personal details.</span></div>
+      <h3 style="margin-top:18px">Or try a real post from the engine</h3>
+      <div class="examples" id="examples"></div>
+    </div>
+    <div class="card" id="tout" aria-live="polite">
+      <h3>Tags appear here</h3>
+      <p class="mute">Four fields passed the accuracy test and are shown first. The other fields are shown for transparency, marked with how often they were right.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method" hidden>
+  <h1>How it works and how good it is</h1>
+  <p class="lead">From public posts to estimates you can check. Every number below comes from the engine's own files.</p>
+  <div class="pipe" id="pipe"></div>
+  <h2>What this tool cannot tell us</h2>
+  <div class="card"><ul class="plain" id="cannot"></ul></div>
+  <h2>How accurate the machine tagger is, field by field</h2>
+  <p class="lead">Scored once on <span id="testn">70</span> test posts it had never seen, against labels written by hand. To pass, a field needed: at least 80% right, better than always guessing the most common answer, <span class="term" data-tip="Precision: when the tagger says yes, how often it is right. Recall: of the real yes cases, how many it finds.">precision and recall</span> of at least 70%, and at least 10 real cases. Only passing fields are machine-counted.</p>
+  <div class="card tablewrap"><table class="stack" id="acc"></table></div>
+  <h2>Posts in the engine</h2>
+  <div class="card tablewrap"><table class="stack" id="corpus"></table></div>
+</section>
+
+<!-- ============ CLAIMS ============ -->
+<section id="claims" hidden>
+  <h1>Claims ledger</h1>
+  <p class="lead">Every number used in a deliverable has a row here, with its source and how sure we are. Rows whose source says "Our estimate" are reasoned guesses, not measured data. Three numbers separated by slashes are the cautious / central / optimistic cases. S1 to S3 are interviewees who booked UC again; N1 to N3 booked once. Dotted terms such as R90 explain themselves when you hover or tap them.</p>
+  <div class="card tablewrap"><table class="stack" id="ctable"></table></div>
+</section>
+</main>
+<footer><div class="wrap">Built from public posts only. Personal names are masked as [name]. No UC internal data is used. <span id="built"></span></div></footer>
+<div id="tipbox" role="tooltip"></div>
+
+<script>
+/* ---------------------------------------------------------------------------------------------------------------
+   Data files (same folder):
+   - summary.json        aggregates only, written by 03_engine/site/build.py. Renders the overview instantly.
+   - engine.json         {records:[...]} redacted post text, written by build.py. Gitignored; loaded in the background.
+   - opportunities.json  the opportunity comparison. Hand-edited by the analyst. Schema:
+       {
+         "status":   "provisional" | "final",        // shown as a badge next to the section title
+         "updated":  "YYYY-MM-DD",
+         "guardrail": "text shown under the table",   // optional
+         "rows": [{
+           "id":       "short_id",
+           "status":   "provisional" | "final",
+           "title":    "plain-words name of the opportunity",
+           "what":     "one or two plain sentences",
+           "node":     "C90" | "N90" | "R90",          // metric-tree node it moves (R90 = N90 x C90)
+           "node_detail": "plain words for how it moves that node",
+           "evidence": {"label": "...", "share": 0.53, "ci95": [0.40, 0.66], "n": 53},           // raw share
+           "adjusted": {"label": "...", "share": 0.02, "ci95": [0.00, 0.13], "n": 124, "n_eff": 39.7} | null,  // bias-adjusted
+           "also":     {"label": "...", "share": 0.20, "ci95": [0.08, 0.42], "n": 20} | null,  // optional extra source, text only
+           "caveat":   "optional short caveat",
+           "filter":   {explorer filter keys, see FILTER_KEYS below},  // drives the "see posts" link
+           "source":   "claim ID or file the numbers come from"
+         }]
+       }
+   Explorer filter keys: q, src, stars ("1-2" or "1".."5"), lang, uc ("1"), rel, use, topic, brand, city,
+     coded ("all" | "uc" | "uc_1_2" | "uc_store" | "uc_reddit"), driver, episodes, rebook, category, trigger, sort.
+   Filters are also readable from the URL: #explore?coded=uc_1_2&driver=quality
+--------------------------------------------------------------------------------------------------------------- */
+const FILTER_KEYS = ["q","src","stars","lang","uc","rel","use","topic","brand","city","coded","driver","episodes","rebook","category","trigger","sort"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r100 = x => Math.round(x * 100 + 1e-9);   // half-up in one step: 0.565 -> 57, 0.4247 -> 42 (no double rounding)
+const pct = x => x == null ? "—" : (x > 0 && x < 0.1 ? String(Math.round(x * 1000) / 10) : r100(x)) + "%";
+const ci = c => c ? `${r100(c[0])}–${r100(c[1])}%` : "";
+const fmt = n => Number(n).toLocaleString("en-IN");
+// 0.528 -> "about half": a share as people say it. Shares under 5% say "very few": their ranges are too wide for "1 in 42".
+const FRAC = [[.2, "1 in 5"], [.25, "1 in 4"], [.3, "3 in 10"], [1 / 3, "1 in 3"], [.4, "2 in 5"], [.5, "half"], [.6, "3 in 5"], [2 / 3, "2 in 3"], [.7, "7 in 10"], [.75, "3 in 4"], [.8, "4 in 5"]];
+const words = x => x == null ? "" : x < .05 ? "very few" : x < .175 ? `about 1 in ${Math.round(1 / x)}` : x > .95 ? "almost all" : x > .85 ? "about 9 in 10" :
+  "about " + FRAC.reduce((a, b) => Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a)[1];
+const likely = c => c ? `likely ${ci(c)}` : "";
+
+const SRC = {play:"Google Play", appstore:"App Store", play_alt:"Play (other apps)", reddit:"Reddit", youtube:"YouTube"};
+const LANG = {en:"English", hinglish:"Hinglish", hi:"Hindi", other:"Other", und:"Unclear"};
+const VAL = {
+  rel: {uc_customer_experience:"UC customer, own experience", service_need_or_choice:"Home-service need, no UC use shown", uc_app_feedback:"Feedback on the UC app", uc_product_experience:"UC product bought", provider_or_investor:"About service partners or investors", not_relevant:"Not relevant"},
+  use: {"true":"Yes, describes own UC use", "false":"Not shown"},
+  topic: {home_service:"Home service", other:"Other", domestic_employment:"Own maid or cook", product_purchase:"Product bought", provider_or_investor:"Partners or investors"},
+  brand: {uc:"Urban Company", none:"No brand", competitor:"A competitor", multiple:"Several brands"},
+  driver: {support_or_refund:"Support or refund", quality:"Quality of the job", delay_or_no_show:"Late or no-show", price_or_fees:"Price or fees", app_or_billing:"App or billing", damage_or_safety:"Damage or safety", other:"Other cause"},
+  episodes: {one:"One booking", two_or_more:"Two or more", none:"None described"},
+  rebook: {unknown:"Not stated", rebooked:"Booked again", intends_to:"Plans to", at_risk:"At risk", lost:"Lost"},
+  category: {instahelp:"InstaHelp", cleaning_pest:"Cleaning or pest", ac_appliance:"AC or appliance", electric_plumb_carp:"Electrician, plumber, carpenter", beauty_wellness:"Beauty or wellness", painting_other:"Painting or other", multiple:"Several", unknown:"Not stated"},
+  trigger: {breakdown_or_fault:"Breakdown or fault", pest_or_hygiene_event:"Pest or hygiene", cycle_due:"Routine due", move_or_new_home:"Moving home", occasion_or_guests:"Occasion or guests", seasonal:"Seasonal", self_care_routine:"Self-care routine", unknown:"Not stated"},
+  coded: {all:"All 300 coded posts", uc:"UC customers in the coded sample", uc_1_2:"Unhappy UC customers (1–2★ reviews)", uc_store:"UC customers in app-store reviews", uc_reddit:"UC customers on Reddit"},
+};
+const lab = (k, v) => (VAL[k] && VAL[k][v]) || String(v).replace(/_/g, " ");
+const VERDICT = {pass:["pass","Passed"], fail:["fail","Did not pass"], unvalidated:["unv","Too few cases to judge"], untested:["unv","Not tested"]};
+
+let postsP = null, S = null, D = null, O = null, shown = 0, hits = [], fromOpp = null;
+
+/* ---------- tooltips: one floating box, works with hover, keyboard focus and tap ---------- */
+const tipbox = $("#tipbox");
+function showTip(el) {
+  const t = el.dataset.tip; if (!t) return;
+  tipbox.textContent = t; tipbox.style.display = "block";
+  const r = el.getBoundingClientRect(), w = tipbox.offsetWidth, h = tipbox.offsetHeight;
+  let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+  let y = r.bottom + 8; if (y + h > innerHeight - 8) y = r.top - h - 8;
+  tipbox.style.left = x + "px"; tipbox.style.top = Math.max(8, y) + "px";
+}
+const hideTip = () => tipbox.style.display = "none";
+document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (el) showTip(el); });
+document.addEventListener("mouseout", e => { if (e.target.closest("[data-tip]")) hideTip(); });
+document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); el ? showTip(el) : hideTip(); });
+document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el) { e.preventDefault(); showTip(el); } else hideTip(); });
+addEventListener("scroll", hideTip, {passive: true});
+document.querySelectorAll(".tip:empty").forEach(b => { b.textContent = "?"; b.setAttribute("aria-label", "What this means"); });
+
+/* ---------- theme ---------- */
+const THEMES = ["auto", "light", "dark"];
+function setTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t;
+  $("#theme").textContent = "Theme: " + t;
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+try { setTheme(localStorage.getItem("theme") || "auto"); } catch (e) { setTheme("auto"); }
+$("#theme").onclick = () => setTheme(THEMES[(THEMES.indexOf($("#theme").textContent.split(": ")[1]) + 1) % 3]);
+
+/* ---------- routing: #tab or #explore?key=value ---------- */
+const TABS = ["overview", "explore", "try", "method", "claims"];
+function route() {
+  const [tab, qs] = location.hash.slice(1).split("?");
+  const t = TABS.includes(tab) ? tab : "overview";
+  TABS.forEach(x => $("#" + x).hidden = x !== t);
+  document.querySelectorAll("nav a").forEach(a => { a.classList.toggle("on", a.dataset.t === t); if (a.dataset.t === t) $("#nav").scrollLeft = a.offsetLeft - 40; });
+  if (t === "explore" && qs !== undefined) applyFilters(Object.fromEntries(new URLSearchParams(qs)));
+  if (tab === "opportunities") { $("#overview").hidden = false; document.querySelector('nav a[data-t="overview"]').classList.add("on"); $("#opportunities").scrollIntoView(); return; }
+  if (TABS.includes(tab)) scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+/* ---------- overview ---------- */
+function fieldTip(f) {
+  const v = S.fields[f]; if (!v) return "";
+  const [, word] = VERDICT[v.verdict] || ["", v.verdict];
+  return `${pct(v.acc)} right on ${v.n} test posts it never saw (${word.toLowerCase()}; always guessing the most common answer gets ${pct(v.majority)}).`;
+}
+function stat(num, text, meta, link, linkText) {
+  return `<div class="card stat"><div class="num">${num}</div><p>${text}</p><div class="meta">${meta}${link ? ` · <a href="${link}">${linkText}</a>` : ""}</div></div>`;
+}
+const EVID = ` · <a href="#claims">see evidence</a>`;
+function overview() {
+  const e = S.estimates.store_1_2, unk = e.rebook_status.unknown, T = S.triggers, p = S.pipeline;
+  $("#eyebrow").textContent = `Discovery engine · ${fmt(p.engine)} public posts · names removed`;
+  const QS = [["same professional", '"same professional"'], ["refund", "refund"], ["breakdown", "breakdown"], ["plumber", "plumber"], ["geyser", "geyser"], ["again", "again"]];
+  $("#qchips").innerHTML = QS.map(([t, q]) => `<a href="#explore?q=${encodeURIComponent(q)}">${esc(t)}</a>`).join("");
+  // Four tiers, not a funnel: each later tier is a sample, so bar lengths would mislead. Each says what it is used for.
+  const F = [
+    [p.raw, "public posts collected", "Play and App Store reviews, Reddit and YouTube, Nov 2024 to Nov 2026"],
+    [p.engine, "posts in this engine", `${fmt(p.clean)} left after removing spam and duplicates, then ${fmt(p.held_out_pool)} held back at random before analysis and never counted, and ${p.hidden_for_names} hidden because they may name someone. <b>Used for:</b> search`],
+    [S.tagged, "posts tagged by AI", `a random sample, about 1 in ${Math.round(p.engine / S.tagged)}. Only the ${p.fields_passed} fields that passed the accuracy test are counted; kind of post is shown as a browsing aid. <b>Used for:</b> filters, counts and the AI-tagged shares`],
+    [p.coded_n, "posts read closely", `each labelled by hand, blind; ${p.coded_uc_customers} describe the writer's own UC booking. <b>Used for:</b> most shares on this page`]];
+  $("#funnel").innerHTML = F.map(([n, t, d], i) => `<div class="fstep"><div class="n">${fmt(n)}</div><div class="t">${t}</div><div class="d">${d}</div>${i < 3 ? '<span class="arr" aria-hidden="true">›</span>' : ""}</div>`).join("");
+  const meter = (x, n, lab) => `<div class="meter" role="img" aria-label="${pct(x.share)}, ${likely(x.ci95)}" title="Best estimate ${pct(x.share)} · ${likely(x.ci95)} · from ${n} ${lab}"><div class="ci" style="left:${x.ci95[0] * 100}%;width:${(x.ci95[1] - x.ci95[0]) * 100}%"></div><div class="pt" style="left:${x.share * 100}%"></div></div><div class="mscale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><div class="meta">Best estimate ${pct(x.share)}, ${likely(x.ci95)} · from ${n} ${lab} · <a class="ev" href="#claims">evidence</a></div>`;
+  const card = (num, sub, text, m, link, linkText) => `<div class="card stat"><div class="num">${num}${sub ? `<small>${sub}</small>` : ""}</div><p>${text}</p>${m}<a class="go" href="${link}">${linkText} →</a></div>`;
+  const b = T.breakdown_share, uc = {share: 2 / 18, ci95: [0.031, 0.328]};
+  $("#stats").innerHTML =
+    card(`${T.counts.breakdown_or_fault} of ${T.n_stated}`, words(b.share), `UC customers who say what made them book name a <b>breakdown or fault</b>, not a routine service falling due.`, meter(b, T.n_stated, "UC customers who give a reason"), "#explore?coded=uc&trigger=breakdown_or_fault", "Read these posts") +
+    card("2 of 18", words(uc.share), "Reddit threads asking for a plumber, electrician or repair person <b>mention UC at all</b>. People ask others for a name instead.", meter(uc, 18, "threads read by hand"), "#explore?src=reddit&rel=service_need_or_choice", "Read need threads") +
+    card(words(unk.share).replace(/^about /, ""), "", `unhappy UC reviewers (${Math.round(unk.share * e.n)} of ${e.n}) <b>never say whether they booked again</b>, so posts alone cannot measure the repeat rate.`, meter(unk, e.n, "1–2★ UC reviews"), "#explore?coded=uc_1_2&rebook=unknown", "Read these posts");
+  $("#norate").innerHTML = `<b>What this means:</b> later needs are mostly breakdowns, and UC is rarely the first name people reach for. Posts cannot show who people call first or how many come back, so customer interviews and a small live trial take it from here.`;
+  $("#askform").onsubmit = ev => { ev.preventDefault(); const q = $("#askq").value.trim(); location.hash = "#explore" + (q ? "?q=" + encodeURIComponent(q) : ""); };
+}
+
+function chart(r) {
+  const s = (x, cls) => x ? `<div class="series ${cls}"><div class="ci" style="left:${x.ci95[0] * 100}%;width:${(x.ci95[1] - x.ci95[0]) * 100}%"></div><div class="pt" style="left:${x.share * 100}%"></div></div>` : "";
+  return `<div class="chart" aria-hidden="true"><div class="grid"></div>${s(r.evidence, "s-raw")}${s(r.adjusted, "s-adj")}<div class="ticks"><i style="left:0">0</i><i style="left:25%">25%</i><i style="left:50%">50%</i><i style="left:75%">75%</i><i style="left:100%">100%</i></div></div>`;
+}
+// "About half (53%) · Unhappy (1–2★) UC customers who cite it · 53 posts, likely 40–66%". The weighted line also says how many reviews the sample is worth.
+const plainLab = l => String(l).replace(/, Play-weighted$/, ", weighted to Play's real star mix").replace(/\(machine-tagged\)/, "(tagged by AI)");
+const numLine = (x, cls) => x ? `<div><i class="mk ${cls}"></i><span><b>${words(x.share).replace(/^./, c => c.toUpperCase())}</b> (${pct(x.share)}) · ${esc(plainLab(x.label))} · ${fmt(x.n)} posts${x.n_eff && x.n_eff !== x.n ? ` <span class="term" data-tip="Weighting makes the few 5★ reviews count a lot, so these ${x.n} reviews carry about as much information as ${Math.round(x.n_eff)} unweighted ones. That is why the band is wide.">(worth about ${Math.round(x.n_eff)})</span>` : ""}, ${likely(x.ci95)}</span></div>` : "";
+const NODE = {C90: "Winning the next need", N90: "How often needs arise", R90: "How repeat is measured"};
+const srcText = x => x ? (/[CA]\d{3}/.test(x) ? `<a href="#claims">see evidence</a>` : `see the method notes`) : "";
+function opportunities() {
+  if (!O) { $("#opps").innerHTML = `<div class="orow"><span class="mute">The opportunity file could not be loaded.</span></div>`; return; }
+  $("#opp-status").textContent = O.status || "provisional";
+  $("#opp-status").className = "badge" + (O.status === "final" ? " blue" : "");
+  const head = `<div class="orow head"><div>Opportunity</div><div>Moves which part <button class="tip" type="button" data-tip="The repeat rate depends on how often needs arise and on the share of them UC wins. Only the second is something a product can move. How often needs arise is a guardrail, not a lever.">?</button></div><div>Share of posts that raise it: best estimate (dot) and likely range (band)</div><div></div></div>`;
+  $("#opps").innerHTML = head + O.rows.map(r => `
+    <div class="orow">
+      <div class="c-title"><h3>${esc(r.title)} ${r.status && r.status !== "final" && r.status !== O.status ? `<span class="badge">${esc(r.status)}</span>` : ""}</h3><p class="what">${esc(r.what)}</p></div>
+      <div class="node"><b>${esc(NODE[r.node] || r.node)}</b><span>${esc(r.node_detail || "")}</span></div>
+      <div class="c-chart">${chart(r)}<div class="nums">${numLine(r.evidence, "raw")}${numLine(r.adjusted, "adj")}${numLine(r.also, "also")}</div>${r.caveat ? `<div class="caveat">${esc(r.caveat)}</div>` : ""}</div>
+      <div><a class="btn" href="#explore?${new URLSearchParams(r.filter)}" data-opp="${esc(r.id)}">See posts</a><div class="small mute" style="margin-top:6px">${srcText(r.source)}</div></div>
+    </div>`).join("");
+  $("#guard").innerHTML = `<b>Watched, not pushed:</b> ${esc(O.guardrail || "")}`;
+  $("#guard").hidden = !O.guardrail;
+  document.querySelectorAll("[data-opp]").forEach(a => a.addEventListener("click", () => fromOpp = O.rows.find(r => r.id === a.dataset.opp)));
+}
+
+function biases() {
+  const P = S.play_histogram, raw = S.estimates.store_1_2.dissatisfaction_driver.support_or_refund, adj = S.estimates.play_weighted.dissatisfaction_driver.support_or_refund;
+  const low = (P[1] + P[2]), drawn = [1,2,3,4,5].map(s => S.yield["store_" + s].drawn), tot = drawn.reduce((a, b) => a + b, 0);
+  const bar = (k, v, cls) => `<div class="hbar"><span>${k}</span><div class="track"><div class="fill ${cls}" style="width:${v * 100}%"></div></div><span>${pct(v)}</span></div>`;
+  $("#bias-neg").innerHTML = `<h3>1. Unhappy people write more reviews</h3>
+    <p>On Google Play, only <b>${pct(low)}</b> of UC's ratings are 1–2★. In our coded store sample they are <b>${pct((drawn[0] + drawn[1]) / tot)}</b>, because we drew the same number from each star band to have enough unhappy reviews to study.</p>
+    ${bar("1–2★ on Play", low, "gray")}${bar("1–2★ in sample", (drawn[0] + drawn[1]) / tot, "")}
+    <p>So we report each number two ways. <b>Raw</b> answers "what do unhappy customers complain about?". <b>Play-weighted</b> gives each star band its real share of Play ratings, and answers "how common is this across all reviewers?".</p>
+    <div class="cmp"><div class="raw"><div class="v">${pct(raw.share)}</div><div class="small">of unhappy (1–2★) UC reviewers cite support or refunds: ${words(raw.share)}. From ${S.estimates.store_1_2.n} reviews, ${likely(raw.ci95)}.</div></div>
+    <div class="adj"><div class="v">${pct(adj.share)}</div><div class="small">of all UC reviewers once weighted to Play's real star mix: ${words(adj.share)}. From ${S.estimates.play_weighted.n} reviews that, after weighting, are worth about ${Math.round(S.estimates.play_weighted.n_eff)}; ${likely(adj.ci95)}.</div></div></div>
+    <p class="small mute">Both are true. Most reviewers are happy 5★ customers who name no problem, so every complaint is rare across all reviewers. Reddit is not reweighted: it has no star mix to match.</p>`;
+  const r12 = S.estimates.store_1_2.rebook_status, rd = S.estimates.reddit;
+  $("#bias-silent").innerHTML = `<h3>2. People who quietly stop booking rarely post</h3>
+    <p>The customers who matter most for repeat bookings are the ones who just stop. They leave few traces.</p>
+    <h4>Indirect traces we use</h4><ul class="plain">
+      <li>Posts that say the writer has stopped or may stop. Among unhappy reviewers, ${words(r12.lost.share)} say they have stopped (${pct(r12.lost.share)}, ${likely(r12.lost.ci95)}) and ${words(r12.at_risk.share)} say they may stop (${pct(r12.at_risk.share)}, ${likely(r12.at_risk.ci95)}). On Reddit, ${pct(rd.rebook_status.lost.share)} of ${rd.n} UC customers say they have stopped and ${pct(rd.rebook_status.at_risk.share)} say they may stop.</li>
+      <li>Needs met without UC: only 2 of 18 Reddit threads asking for a repair person mention UC at all (11%, likely 3–33%, read by hand). People ask others for a name instead.</li>
+      <li>${fmt(S.volumes.play_alt || 0)} Play reviews of competing apps, kept only where the text names UC.</li></ul>
+    <h4>What we cannot see</h4><ul class="plain">
+      <li>Anyone who stops without writing anything.</li>
+      <li>Whether and when people booked again: ${words(r12.unknown.share).replace(/^about /, "")} unhappy reviews (${pct(r12.unknown.share)}) do not say.</li></ul>
+    <h4>How we fill the gap</h4>
+    <p>Six customer interviews, three of them with customers who booked once and never returned, speak to the quiet period directly: across their 20 later home needs, UC was the first thought in none (<a href="/log/#interviews">Evidence Log</a>). The real fix for counts is UC's own booking data or a short survey of customers who did not return.</p>`;
+}
+
+/* ---------- explore ---------- */
+function opts(sel, values, k) {
+  $(sel).innerHTML = '<option value="">Any</option>' + values.map(v => `<option value="${esc(v)}">${esc(k ? lab(k, v) : v)}</option>`).join("");
+}
+function terms(q) { const out = []; q.replace(/"([^"]+)"|(\S+)/g, (_, p, w) => out.push((p || w).toLowerCase())); return out; }
+const val = id => { const el = $("#" + id); return el.type === "checkbox" ? (el.checked ? "1" : "") : el.value; };
+const CODED_KEYS = ["driver", "episodes", "rebook", "category", "trigger"];
+function codedGroup(c, g) {
+  const uc = c.rel === "uc_customer_experience";
+  return g === "all" || (g === "uc" && uc) || (g === "uc_1_2" && uc && (c.stratum === "store_1" || c.stratum === "store_2")) ||
+    (g === "uc_store" && uc && c.stratum.startsWith("store_")) || (g === "uc_reddit" && uc && c.stratum === "reddit_uc");
+}
+function match(r, F, t) {
+  if (F.src && r.src !== F.src) return false;
+  if (F.stars && (F.stars === "1-2" ? !(r.stars === 1 || r.stars === 2) : String(r.stars) !== F.stars)) return false;
+  if (F.lang && r.lang !== F.lang) return false;
+  if (F.uc && !r.uc) return false;
+  if (F.rel || F.use || F.topic || F.brand || F.city) {
+    const g = r.tags; if (!g) return false;
+    if (F.rel && g.relevance !== F.rel) return false;
+    if (F.use && String(g.uc_use_shown === true) !== F.use) return false;
+    if (F.topic && g.topic !== F.topic) return false;
+    if (F.brand && g.target_brand !== F.brand) return false;
+    if (F.city && g.city !== F.city) return false;
+  }
+  if (F.coded || CODED_KEYS.some(k => F[k])) {
+    const c = r.coded; if (!c) return false;
+    if (F.coded && !codedGroup(c, F.coded)) return false;
+    if (F.driver && !c.driver.includes(F.driver)) return false;
+    for (const k of ["episodes", "rebook", "category", "trigger"]) if (F[k] && c[k] !== F[k]) return false;
+  }
+  if (t.length) { const s = (r.title + " " + r.text).toLowerCase(); if (!t.every(w => s.includes(w))) return false; }
+  return true;
+}
+function current() { const F = {}; FILTER_KEYS.forEach(k => { const v = val(k); if (v && !(k === "sort" && v === "new")) F[k] = v; }); return F; }
+function applyFilters(F) {
+  FILTER_KEYS.forEach(k => { const el = $("#" + k); if (!el) return; if (el.type === "checkbox") el.checked = !!F[k]; else el.value = F[k] || (k === "sort" ? "new" : ""); });
+  run(false);
+}
+function run(push = true) {
+  if (!D) return;
+  const F = current(), t = terms(F.q || "");
+  hits = D.records.filter(r => match(r, F, t));
+  const so = F.sort || "new";
+  const cmp = {new: (a, b) => b.date.localeCompare(a.date), old: (a, b) => a.date.localeCompare(b.date), long: (a, b) => b.text.length - a.text.length, short: (a, b) => a.text.length - b.text.length}[so];
+  hits.sort(cmp);
+  const isCoded = F.coded || CODED_KEYS.some(k => F[k]), nCoded = D.records.filter(r => r.coded).length;
+  $("#count").innerHTML = isCoded ? `<b>${fmt(hits.length)}</b> of ${nCoded} posts read closely (coded) match. Only ${nCoded} of ${fmt(D.records.length)} posts were read closely, so other posts cannot match these filters.` : `<b>${fmt(hits.length)}</b> of ${fmt(D.records.length)} posts`;
+  const nf = Object.keys(F).filter(k => k !== "sort").length; $("#fsum").textContent = nf ? `Filters (${nf} on)` : "Filters";
+  banner(F); facets(F); shown = 0; $("#list").innerHTML = ""; more(t);
+  if (push) history.replaceState(null, "", "#explore" + (Object.keys(F).length ? "?" + new URLSearchParams(F) : ""));
+}
+function banner(F) {
+  const keys = Object.keys(F).filter(k => k !== "sort");
+  if (!keys.length) { $("#xbanner").innerHTML = ""; fromOpp = null; return; }
+  const parts = keys.map(k => k === "q" ? `words “${esc(F.q)}”` : k === "uc" ? "mentions UC" : k === "src" ? esc(SRC[F.src]) : k === "stars" ? esc(F.stars) + "★" : esc(lab(k, F[k])));
+  const coded = F.coded || CODED_KEYS.some(k => F[k]);
+  $("#xbanner").innerHTML = `<div class="banner">${fromOpp ? `Posts behind <b>${esc(fromOpp.title)}</b>. ` : ""}Showing: ${parts.join(" · ")}.
+    ${coded ? "These are the posts read closely that the estimates come from, so this count matches the 'N of M' figures on the overview." : ""}
+    <button class="link" type="button" id="bclear">Clear filters</button></div>`;
+  $("#bclear").onclick = clearAll;
+}
+function bars(title, counter, total, tip = "") {
+  const rows = Object.entries(counter).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  return `<div class="card"><h3>${title}${tip ? `<button class="tip" type="button" data-tip="${esc(tip)}">?</button>` : ""}</h3>` + rows.map(([k, v]) =>
+    `<div class="frow"><span title="${esc(k)}">${esc(k)}</span><div class="track"><div class="fill" style="width:${v / total * 100}%"></div></div><span title="${fmt(v)} of ${fmt(total)} posts">${fmt(v)} <i>${pct(v / total)}</i></span></div>`).join("") + "</div>";
+}
+function facets(F) {
+  if (!hits.length) { $("#facets").innerHTML = ""; return; }
+  const c = k => hits.reduce((m, r) => { const v = k(r); if (v != null) [].concat(v).forEach(x => m[x] = (m[x] || 0) + 1); return m; }, {});
+  let h = bars("Where posted", c(r => SRC[r.src]), hits.length) + bars("Year", c(r => r.date.slice(0, 4) || null), hits.length);
+  const tagged = hits.filter(r => r.tags);
+  if (tagged.length >= 5) h += bars(`Kind of post <small>· ${fmt(tagged.length)} AI-tagged posts · browsing aid, this field did not pass</small>`, c(r => r.tags ? lab("rel", r.tags.relevance) : null), tagged.length, fieldTip("relevance"));
+  const coded = hits.filter(r => r.coded && r.coded.rel === "uc_customer_experience");
+  if (coded.length >= 5) h += bars(`What went wrong <small>· ${coded.length} UC customers read closely</small>`, c(r => r.coded && r.coded.rel === "uc_customer_experience" ? r.coded.driver.map(x => lab("driver", x)) : null), coded.length, "Share of coded UC-customer posts here that name each cause. A post can name several, so shares add up to more than 100%.");
+  else { const st = c(r => r.stars ? r.stars + "★" : null), n = Object.values(st).reduce((a, b) => a + b, 0); if (n) h += bars(`Star rating <small>· ${fmt(n)} rated posts</small>`, st, n); }
+  $("#facets").innerHTML = h;
+}
+function hl(s, t) {
+  let h = esc(s);
+  for (const w of t) { if (w.length < 2) continue; const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"); h = h.replace(re, m => `<mark>${m}</mark>`); }
+  return h;
+}
+function chips(r) {
+  let h = "";
+  if (r.tags) {
+    const g = r.tags, x = [lab("rel", g.relevance)];
+    if (g.target_brand && g.target_brand !== "none") x.push(lab("brand", g.target_brand));
+    if (g.uc_use_shown === true) x.push("used UC");
+    if (g.city && g.city !== "unknown") x.push(g.city);
+    h += `<span class="k">Machine:</span>` + x.map(v => `<span class="chip">${esc(v)}</span>`).join("");
+  }
+  if (r.coded) {
+    const c = r.coded, x = [lab("rel", c.rel)].concat(c.driver.map(v => lab("driver", v)));
+    if (c.episodes !== "none" && c.rel === "uc_customer_experience") x.push(lab("episodes", c.episodes));
+    if (c.rebook !== "unknown") x.push(lab("rebook", c.rebook));
+    if (c.category !== "unknown") x.push(lab("category", c.category));
+    if (c.trigger !== "unknown") x.push(lab("trigger", c.trigger));
+    h += `<span class="k" style="margin-left:${r.tags ? 8 : 0}px">Coded:</span>` + x.map(v => `<span class="chip coded">${esc(v)}</span>`).join("");
+  }
+  return h ? `<div class="chips">${h}</div>` : "";
+}
+function more(t = terms(val("q"))) {
+  const page = hits.slice(shown, shown + 40);
+  $("#list").insertAdjacentHTML("beforeend", page.map(r =>
+    `<div class="rec"><div class="rmeta"><span>${esc(SRC[r.src])}</span><span>${esc(r.date)}</span>${r.stars ? `<span aria-label="${r.stars} stars">${"★".repeat(r.stars)}</span>` : ""}${r.kind && r.kind !== "review" ? `<span>${esc(r.kind)}</span>` : ""}</div>` +
+    (r.title ? `<div class="rtitle">Thread: ${hl(r.title, t)}</div>` : "") + `<div class="txt">${hl(r.text, t)}</div>${chips(r)}</div>`).join(""));
+  shown += page.length;
+  if (!hits.length) $("#list").innerHTML = `<p class="mute">No posts match. Try fewer words or <button class="link" type="button" onclick="clearAll()">clear the filters</button>.</p>`;
+  $("#more").hidden = shown >= hits.length;
+}
+function clearAll() { fromOpp = null; applyFilters({}); history.replaceState(null, "", "#explore"); }
+function exploreInit() {
+  const uniq = k => [...new Set(D.records.map(k).filter(v => v != null && v !== ""))];
+  opts("#src", Object.keys(SRC).filter(s => S.volumes[s]));
+  $("#src").querySelectorAll("option").forEach(o => { if (o.value) o.textContent = `${SRC[o.value]} (${fmt(S.volumes[o.value])})`; });
+  opts("#lang", uniq(r => r.lang).sort(), null); $("#lang").querySelectorAll("option").forEach(o => { if (o.value) o.textContent = LANG[o.value] || o.value; });
+  const byFreq = (k) => { const c = {}; D.records.forEach(r => { const v = k(r); if (v != null) c[v] = (c[v] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a]); };
+  opts("#rel", byFreq(r => r.tags && r.tags.relevance), "rel");
+  opts("#use", ["true", "false"], "use");
+  opts("#topic", byFreq(r => r.tags && r.tags.topic), "topic");
+  opts("#brand", byFreq(r => r.tags && r.tags.target_brand), "brand");
+  opts("#city", byFreq(r => r.tags && r.tags.city).filter(c => c !== "unknown"));
+  opts("#driver", Object.keys(VAL.driver), "driver");
+  for (const k of ["episodes", "rebook", "category", "trigger"]) opts("#" + k, byFreq(r => r.coded && r.coded[k]), k);
+  const nc = D.records.filter(r => r.coded).length;
+  const addCounts = (id, k, get) => $("#" + id).querySelectorAll("option").forEach(o => { if (!o.value) return;
+    const n = D.records.filter(r => r.coded && [].concat(get(r.coded)).includes(o.value)).length; o.textContent += ` (${n} of ${nc} coded)`; });
+  addCounts("driver", "driver", c => c.driver); for (const k of ["episodes", "rebook", "category", "trigger"]) addCounts(k, k, c => c[k]);
+  $("#codednote").textContent = `Only ${nc} of ${fmt(D.records.length)} posts were coded, so these filters search just those ${nc}.`;
+  FILTER_KEYS.forEach(k => { const el = $("#" + k); if (el && k !== "q") el.onchange = () => { fromOpp = null; run(); }; });
+  let tm; $("#q").oninput = () => { clearTimeout(tm); tm = setTimeout(run, 220); };
+  $("#more").onclick = () => more();
+  $("#clear").onclick = clearAll;
+}
+function fieldTips() {
+  document.querySelectorAll(".tip[data-f]").forEach(b => {
+    const f = b.dataset.f, plain = {relevance: "What kind of post this is: a UC customer describing their own booking, a home-service need with no UC use shown, feedback on the UC app, or not relevant.",
+      uc_use_shown: "Yes when the writer describes their own UC booking, visit or support contact.", topic: "Home service, a product bought, the writer's own maid or cook, partners or investors, or other.",
+      target_brand: "Whether the post is about Urban Company, a competitor, several brands, or none.", city: "The city the writer lives or works in, when the post says so."}[f];
+    b.dataset.tip = `${plain} Machine-tagged on ${fmt(S.tagged)} posts (a random sample): ${fieldTip(f)}`;
+  });
+  $("#tip-machine").dataset.tip = `A fast AI tagger (Google Gemini Flash-Lite) labelled a random sample of ${fmt(S.tagged)} posts. Only the ${S.pipeline.fields_passed} fields that passed the accuracy test are machine-counted. The kind-of-post filter is a browsing aid: that field did not pass.`;
+}
+
+/* ---------- try it ---------- */
+const EXAMPLES = [
+  {id: "gp_4e08ba4b-925b-4688-b782-aa621d57d54f", src: "play", label: "Unhappy Play review"},
+  {id: "rd_p_1h9bj18", src: "reddit", label: "Reddit question about a need"},
+  {id: "gp_a2eef4a4-ead6-4fd6-a84e-77a560ac7bff", src: "play", label: "Happy repeat customer"},
+];
+const TRUSTED = ["target_brand", "uc_use_shown", "topic", "city"];
+function examplesInit() {
+  $("#examples").innerHTML = EXAMPLES.map((x, i) => {
+    const r = D && D.records.find(r => r.id === x.id); x.text = r ? r.text : null; x.rec = r;
+    return `<button class="exbtn" type="button" data-i="${i}" ${r ? "" : "disabled"}><b>${esc(x.label)}</b>${r ? esc(r.text.length > 120 ? r.text.slice(0, 118) + "…" : r.text) : "Loading…"}</button>`;
+  }).join("");
+  document.querySelectorAll(".exbtn").forEach(b => b.onclick = () => {
+    const x = EXAMPLES[+b.dataset.i]; $("#ttext").value = x.text; $("#tsrc").value = x.src; count(); tag(x);
+  });
+}
+function count() { const n = $("#ttext").value.length; $("#tcount").textContent = `${fmt(n)} / 2,000`; }
+$("#ttext").addEventListener("input", count);
+const FIELD_VAL = {category: "category", dissatisfaction_driver: "driver", need_trigger: "trigger", rebook_status: "rebook", booking_episodes: "episodes"};
+function showVal(v, f) {
+  if (v === true) return "Yes"; if (v === false) return "No";
+  const one = x => FIELD_VAL[f] ? lab(FIELD_VAL[f], x) : String(x).replace(/_/g, " ");
+  if (Array.isArray(v)) return v.length ? v.map(one).join(", ") : "None stated";
+  return one(v);
+}
+const isEmpty = v => v === false || v === "unknown" || v === "none" || v === "unclear" || (Array.isArray(v) && !v.length) || v === "other";
+function accChip(t) {
+  const [cls, word] = VERDICT[t.verdict] || VERDICT.untested;
+  return t.accuracy != null ? `<span class="acc ${cls}" data-tip="Right on ${pct(t.accuracy)} of ${t.n} test posts it never saw. Always guessing the most common answer: ${pct(t.majority)}.">${pct(t.accuracy)} right · ${word}</span>` : `<span class="acc ${cls}">${word}</span>`;
+}
+function tagRow(f, tags, note) {
+  const v = tags[f], ev = (tags.evidence || {})[f];
+  return `<div class="tagrow"><div class="tl"><span>${esc(note.label)}<button class="tip" type="button" data-tip="${esc(note.plain)}">?</button>:</span> <span class="tv">${esc(note.value_label || showVal(v, f))}</span> ${accChip(note.test)}</div>` +
+    (ev ? `<div class="ev">Evidence: <q>${esc(ev)}</q></div>` : "") + `</div>`;
+}
+async function tag(example) {
+  const text = $("#ttext").value.trim(), out = $("#tout");
+  if (text.length < 15) { out.innerHTML = `<div class="notice">Please paste a longer post: at least a sentence.</div>`; return; }
+  $("#tgo").disabled = true;
+  out.innerHTML = `<p class="mute"><span class="spin"></span> Reading the post… this takes a few seconds.</p>`;
+  if (innerWidth < 900) out.scrollIntoView({behavior: "smooth", block: "start"});
+  let res, body;
+  try {
+    res = await fetch("/api/tag", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text, source: $("#tsrc").value})});
+    body = await res.json();
+  } catch (e) { body = {error: "network", message: "Could not reach the tagger. Check your connection and try again."}; }
+  $("#tgo").disabled = false;
+  if (!body || body.error) {
+    const msg = body && body.message ? body.message : "Something went wrong. Please try again in a minute.";
+    out.innerHTML = `<div class="notice">${esc(msg)}</div><p class="small mute" style="margin-top:10px">Meanwhile you can browse ${fmt(S.tagged)} already-tagged posts in <a href="#explore">Explore posts</a>.</p>`;
+    return;
+  }
+  const t = body.tags, N = body.field_notes;
+  const trusted = TRUSTED.filter(f => f in N), rest = Object.keys(N).filter(f => !TRUSTED.includes(f) && f !== "lost_basis" && f !== "city_basis");
+  const stated = rest.filter(f => !isEmpty(t[f]));
+  const rec = example && example.rec && example.rec.coded;
+  out.innerHTML = `<h3>What the engine sees</h3><p class="small mute">Fields that passed the accuracy test${body.cached ? " · answer reused from an earlier identical request" : ""}</p>` +
+    trusted.map(f => tagRow(f, t, N[f])).join("") +
+    (rec ? `<p class="small" style="margin-top:8px">This post is in the coded sample. The coded label: <b>${esc(lab("rel", rec.rel))}</b>${rec.driver.length ? "; what went wrong: " + esc(rec.driver.map(x => lab("driver", x)).join(", ")) : ""}.</p>` : "") +
+    `<details ${stated.length ? "" : ""}><summary>Other fields: ${stated.length} stated (not reliable enough to count)</summary>
+      <p class="small mute">These fields did not pass the accuracy test or had too few cases. They are never used for the numbers in this tool.</p>
+      ${stated.length ? stated.map(f => tagRow(f, t, N[f])).join("") : `<p class="small">None of them are stated in this post.</p>`}
+      <p class="small mute">${rest.length - stated.length} more fields are not stated in the post.</p></details>` +
+    (body.validator_changes ? `<p class="small mute" style="margin-top:8px">${body.validator_changes} answer(s) were cleared because the model could not quote words from the post to support them.</p>` : "");
+}
+$("#tgo").onclick = () => tag(EXAMPLES.find(x => x.text && x.text.trim() === $("#ttext").value.trim() && x.src === $("#tsrc").value));
+document.addEventListener("click", e => { if (e.target.closest('a[href="#opportunities"]')) setTimeout(() => $("#opportunities").scrollIntoView({behavior: "smooth"}), 0); });
+
+/* ---------- method ---------- */
+function method() {
+  const p = S.pipeline, run = S.tagger_run, f = S.fields;
+  const steps = [
+    ["Collect", fmt(p.raw), "public posts: Play and App Store reviews, Reddit, YouTube comments, Nov 2024 to Nov 2026."],
+    ["Clean and remove names", fmt(p.clean), "kept after dropping bots, spam, duplicates and empty posts. Personal names masked as [name]."],
+    ["Set aside a pool", fmt(p.held_out_pool), `posts held back at random before any analysis and never counted, so no post is both in this pool and in the engine. ${fmt(p.engine)} stay in this engine.`, true],
+    ["Write the labelling guide", "26 fields", `what to label and how, refined on trial runs. ${p.fields_tested} of them scored on the test set.`],
+    ["Answer keys, labelled by hand", `${p.dev_n + p.test_n} posts`, `${p.dev_n} to tune the tagger and ${p.test_n} kept back for one final test. One person labels every post by hand in a blind tool, with each field starting at its default. The tagger is scored against those labels. On whether the writer used UC it agrees well beyond chance (kappa ${f.uc_use_shown.kappa.toFixed(2)}, where 1 is perfect and 0 is chance).`],
+    ["Compare and validate the model", `${p.fields_passed} of ${p.fields_tested} fields`, `were accurate enough to count against the hand labels. Two models were compared on the ${p.dev_n} tuning posts; the winner was scored once on the ${p.test_n} kept-back posts.`],
+    ["Tag a random sample", fmt(S.tagged), `posts tagged by AI, about 1 in ${Math.round(p.engine / S.tagged)} of the engine. Only the ${p.fields_passed} fields that passed are counted; kind of post is a browsing aid. The counted run tagged ${fmt(run.tagged)}; ${fmt(S.tagged)} of them carry tags here. ${run.not_tagged.length ? "Not reached: " + run.not_tagged.map(s => SRC[s]).join(", ") + "." : ""}`],
+    ["Estimate with a likely range", fmt(p.coded_n), `posts read closely (${p.coded_uc_customers} by UC customers). Every share comes with the range the true figure very likely sits in (95%). Store reviews are weighted to Play's real star mix.`],
+  ];
+  $("#pipe").innerHTML = steps.map(([h, big, txt, side]) => `<div class="step${side ? " side" : ""}"><h3>${esc(h)}</h3><div class="big">${esc(big)}</div><p>${esc(txt)}</p></div>`).join("");
+  const r12 = S.estimates.store_1_2;
+  $("#cannot").innerHTML = [
+    `<b>The 90-day repeat rate itself.</b> Posts rarely say if or when someone booked again: ${pct(r12.rebook_status.unknown.share)} of unhappy UC customers do not.`,
+    `<b>How common a problem is among all customers.</b> Posts over-represent unhappy people. Reweighting fixes this for store reviews only.`,
+    `<b>Customers who never post.</b> Quiet non-returners leave few traces (see the overview).`,
+    `<b>Cause and effect.</b> The engine shows what people say, not what would change what they do.`,
+    `<b>Most fields at scale.</b> Only ${p.fields_passed} fields are machine-counted. Everything else rests on the ${p.coded_n} coded posts, so intervals are wide.`,
+    `<b>Full coverage.</b> Reddit search hit archive limits, so Reddit counts are a floor. Reddit skews to big-city, English-speaking users.`,
+    `<b>Splits by city, household and how people found UC.</b> Posts rarely say. The six interviews give a rough read only: UC gets planned jobs (cleaning, pest control, AC, salon) while repairs go to someone the household already calls.`,
+    `<b>Household and renting.</b> Renters route repairs through the landlord or the watchman; a joint family through one elder. Directional, from six interviews.`,
+    `<b>First found UC.</b> The 3 repeat customers heard of UC from someone they know; the 3 one-time customers through a search, an ad offer or a family member's app. One interviewee per city, so no city split.`,
+  ].map(x => `<li>${x}</li>`).join("");
+  $("#testn").textContent = p.test_n;
+  const NAMES = {relevance:"Kind of post", target_brand:"Brand it is about", uc_use_shown:"Writer used UC", topic:"Topic", city:"City", post_type:"Complaint, praise, etc.", category:"Service category", uc_tenure:"UC history", booking_episodes:"Bookings described", rebook_status:"Will they book again", no_rebook_reason:"Reasons not to come back", dissatisfaction_driver:"What went wrong", planned_vs_reactive:"Planned or reactive", need_trigger:"What prompted the need", need_without_uc:"Need met without UC", redo_warranty_refund:"About a redo or refund", same_pro_preference:"Wants the same professional"};
+  const order = Object.keys(f).sort((a, b) => (f[a].verdict === "pass" ? 0 : 1) - (f[b].verdict === "pass" ? 0 : 1) || f[b].acc - f[a].acc);
+  $("#acc").innerHTML = `<thead><tr><th>Field</th><th>AI right on kept-back posts</th><th><span class="term" data-tip="What you would score by always giving the most common answer. The AI has to beat this to be useful.">Score by always guessing</span></th><th><span class="term" data-tip="Cohen's kappa: agreement between the AI tagger and the hand label beyond chance. 1 = perfect, 0 = no better than chance. Above 0.8 is strong.">AI vs hand label (kappa, 0 to 1)</span></th><th>Verdict</th></tr></thead><tbody>` +
+    order.map(k => { const v = f[k], [cls, word] = VERDICT[v.verdict] || VERDICT.untested; return `<tr><td>${esc(NAMES[k] || k)}</td><td data-l="Right">${pct(v.acc)} of ${v.n}</td><td data-l="By guessing">${pct(v.majority)}</td><td data-l="AI vs hand label (kappa, 0 to 1)">${v.kappa != null ? v.kappa.toFixed(2) : "—"}</td><td><span class="acc ${cls}">${word}</span></td></tr>`; }).join("") + "</tbody>";
+  $("#corpus").innerHTML = `<thead><tr><th>Source</th><th>Posts</th><th>Dates</th></tr></thead><tbody>` +
+    Object.entries(S.volumes).map(([s, n]) => `<tr><td>${SRC[s]}</td><td data-l="Posts">${fmt(n)}</td><td data-l="Dates">${S.dates[s] ? S.dates[s].join(" to ") : ""}</td></tr>`).join("") + "</tbody>";
+}
+
+/* ---------- claims ---------- */
+const plainClaim = t => String(t)
+  .replace(/\s*\b(?:Replaces|Supersedes) the\b[\s\S]*?\bv2\b[\s\S]*$/, "").replace(/ \(v3\)/g, "").replace(/\bv3 funnel/g, "funnel")
+  .replace(/Literal re-score v3,/g, "Literal score,").replace(/ \(replace [CA]\d+\)|, no earlier row/g, "")
+  .replace(/\b([CA])0*(\d+)\b/g, (_, k, n) => (k === "A" ? "assumption " : "claim ") + n)
+  .replace(/(?:\w+\/)*\w+\.(?:md|py|json)\b(?: [§D]\S+)?/g, "the analysis notes");
+const GLOSS = [
+  [/\bR90\b/g, "R90", "Repeat rate: the share of a month's new customers who book again, any category, within 90 days."],
+  [/\bNTV\b/g, "NTV", "Net transaction value: the total value of services booked through UC, as UC reports it."],
+  [/\bATC\b/g, "ATC", "Annual transacting consumers: customers who booked at least once in the year."],
+  [/\bTTM\b/g, "TTM", "Trailing twelve months."],
+  [/\b(?:9M )?FY\d\d\b/g, null, "Indian financial year, April to March. FY26 = Apr 2025 to Mar 2026. 9M = its first nine months."],
+  [/\b95% CI\b|\bCI\b/g, null, "Confidence interval: the range the true figure very likely sits in."],
+  [/\bSE\b/g, "SE", "Standard error: how much the number would move between samples."],
+  [/\bWilson\b/g, "Wilson", "A standard way to compute the likely range for a share from a small sample."],
+  [/\bgamma-Poisson\b/g, "gamma-Poisson", "A model of how often each household orders, allowing some to order far more than others."],
+  [/\bCr\b/g, "Cr", "Crore: 10 million rupees."],
+  [/\blakh\b/g, "lakh", "100,000 rupees."],
+  [/\b(?:Kish )?n_eff\b/g, null, "Effective sample size: how many unweighted posts the weighted sample is worth."],
+];
+const gloss = h => GLOSS.reduce((t, [re, , tip]) => t.replace(re, m => `<span class="term" tabindex="0" data-tip="${esc(tip)}">${m}</span>`), h);
+/* build-comparison rows: not shown; the table reports the live build only */
+let CP = null;
+const HISTORY = new Set(["C028", "C029", "C077", "C102", "C103"]);
+function claims() {
+  const P = CP || {}, rows = S.claims.filter(c => !/^SUPERSEDED/.test(c.claim) && !HISTORY.has(c.id) && !(P[c.id] && P[c.id].hide));
+  $("#ctable").innerHTML = `<thead><tr><th>No.</th><th>Claim</th><th>Sample</th><th>Source</th><th>Confidence</th></tr></thead><tbody>` +
+    rows.map(c => { const p = P[c.id];
+      const [claim, n, type, conf] = p ? [p.claim, p.n, p.type, p.confidence] : [plainClaim(c.claim), c.n, c.method, c.confidence.replace(/pending fact-check/, "not yet re-checked")];
+      return `<tr><td><b>${(c.id[0] === "A" ? "A" : "") + (+c.id.slice(1))}</b></td><td>${gloss(esc(claim))}</td><td data-l="Sample">${esc(n)}</td><td data-l="Source">${esc(type)}</td><td data-l="Confidence">${esc(conf)}</td></tr>`; }).join("") + "</tbody>";
+}
+
+/* ---------- boot: summary first (small), posts in the background (large) ---------- */
+if (matchMedia("(max-width:900px)").matches) $("#filters").open = false;
+const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.all([getJSON("/engine/summary.json"), getJSON("/engine/opportunities.json").catch(() => null), getJSON("/engine/claims_plain.json").catch(() => null)]).then(([s, o, cp]) => {
+  S = s; O = o; CP = cp;
+  overview(); opportunities(); biases(); method(); claims(); fieldTips(); examplesInit();
+  $("#built").textContent = `${fmt(s.pipeline.engine)} posts · ${fmt(s.tagged)} tagged by AI · ${s.pipeline.coded_n} read closely.`;
+  route();
+  const loadPosts = () => postsP || (postsP = getJSON("/engine/engine.json").then(d => {
+    D = d; exploreInit(); examplesInit();
+    const [tab, qs] = location.hash.slice(1).split("?");
+    if (tab === "explore" && qs) applyFilters(Object.fromEntries(new URLSearchParams(qs))); else run(false);
+  }).catch(() => {
+    $("#count").textContent = "The post data is not available on this copy of the site. The overview, tagger and method still work.";
+    $("#examples").innerHTML = `<p class="small mute">Examples need the post data, which is not available here.</p>`;
+  }));
+  const want = () => { const t = location.hash.slice(1).split("?")[0]; if (t === "explore" || t === "try") loadPosts(); };
+  addEventListener("hashchange", want); want();
+  document.addEventListener("pointerover", e => { if (e.target.closest('a[href^="#explore"],a[href="#try"]')) loadPosts(); }, {passive: true});
+}).catch(() => { $("#stats").innerHTML = `<div class="notice">The summary data could not be loaded. Please refresh the page.</div>`; });
+</script>
+</body>
+</html>

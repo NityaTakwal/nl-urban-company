@@ -1,0 +1,239 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "v2",
+ "n": 60,
+ "relevance_mix": {
+  "service_need_or_choice": 41,
+  "uc_customer_experience": 15,
+  "not_relevant": 3,
+  "provider_or_investor": 1
+ },
+ "coverage": {
+  "target_brand": {
+   "denominator": "all",
+   "known": 41,
+   "n": 60,
+   "share": 0.683,
+   "by_source": {
+    "reddit": "41/60"
+   }
+  },
+  "topic": {
+   "denominator": "all",
+   "known": 60,
+   "n": 60,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "60/60"
+   }
+  },
+  "post_type": {
+   "denominator": "all",
+   "known": 60,
+   "n": 60,
+   "share": 1.0,
+   "by_source": {
+    "reddit": "60/60"
+   }
+  },
+  "category": {
+   "denominator": "all",
+   "known": 50,
+   "n": 60,
+   "share": 0.833,
+   "by_source": {
+    "reddit": "50/60"
+   }
+  },
+  "city": {
+   "denominator": "relevant",
+   "known": 56,
+   "n": 57,
+   "share": 0.982,
+   "by_source": {
+    "reddit": "56/57"
+   }
+  },
+  "need_trigger": {
+   "denominator": "need",
+   "known": 14,
+   "n": 56,
+   "share": 0.25,
+   "by_source": {
+    "reddit": "14/56"
+   }
+  },
+  "planned_vs_reactive": {
+   "denominator": "need",
+   "known": 21,
+   "n": 56,
+   "share": 0.375,
+   "by_source": {
+    "reddit": "21/56"
+   }
+  },
+  "first_option_stated": {
+   "denominator": "need",
+   "known": 14,
+   "n": 56,
+   "share": 0.25,
+   "by_source": {
+    "reddit": "14/56"
+   }
+  },
+  "next_will_use": {
+   "denominator": "need",
+   "known": 8,
+   "n": 56,
+   "share": 0.143,
+   "by_source": {
+    "reddit": "8/56"
+   }
+  },
+  "recommends": {
+   "denominator": "need",
+   "known": 4,
+   "n": 56,
+   "share": 0.071,
+   "by_source": {
+    "reddit": "4/56"
+   }
+  },
+  "off_app_alternatives": {
+   "denominator": "need",
+   "known": 13,
+   "n": 56,
+   "share": 0.232,
+   "by_source": {
+    "reddit": "13/56"
+   }
+  },
+  "household_type": {
+   "denominator": "need",
+   "known": 0,
+   "n": 56,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/56"
+   }
+  },
+  "acquisition_channel": {
+   "denominator": "need",
+   "known": 0,
+   "n": 56,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/56"
+   }
+  },
+  "uc_tenure": {
+   "denominator": "uc",
+   "known": 5,
+   "n": 15,
+   "share": 0.333,
+   "by_source": {
+    "reddit": "5/15"
+   }
+  },
+  "booking_episodes": {
+   "denominator": "uc",
+   "known": 14,
+   "n": 15,
+   "share": 0.933,
+   "by_source": {
+    "reddit": "14/15"
+   }
+  },
+  "gap_between_bookings": {
+   "denominator": "uc",
+   "known": 1,
+   "n": 15,
+   "share": 0.067,
+   "by_source": {
+    "reddit": "1/15"
+   }
+  },
+  "rebook_status": {
+   "denominator": "uc",
+   "known": 6,
+   "n": 15,
+   "share": 0.4,
+   "by_source": {
+    "reddit": "6/15"
+   }
+  },
+  "rebook_reason": {
+   "denominator": "uc",
+   "known": 0,
+   "n": 15,
+   "share": 0.0,
+   "by_source": {
+    "reddit": "0/15"
+   }
+  },
+  "no_rebook_reason": {
+   "denominator": "uc",
+   "known": 5,
+   "n": 15,
+   "share": 0.333,
+   "by_source": {
+    "reddit": "5/15"
+   }
+  },
+  "dissatisfaction_driver": {
+   "denominator": "uc",
+   "known": 9,
+   "n": 15,
+   "share": 0.6,
+   "by_source": {
+    "reddit": "9/15"
+   }
+  }
+ },
+ "coverage_before_validation": {
+  "target_brand": 0.683,
+  "topic": 1.0,
+  "post_type": 1.0,
+  "category": 0.833,
+  "city": 0.982,
+  "need_trigger": 0.321,
+  "planned_vs_reactive": 0.429,
+  "first_option_stated": 0.25,
+  "next_will_use": 0.232,
+  "recommends": 0.089,
+  "off_app_alternatives": 0.25,
+  "household_type": 0.018,
+  "acquisition_channel": 0.0,
+  "uc_tenure": 0.333,
+  "booking_episodes": 0.933,
+  "gap_between_bookings": 0.067,
+  "rebook_status": 0.4,
+  "rebook_reason": 0.0,
+  "no_rebook_reason": 0.333,
+  "dissatisfaction_driver": 0.6
+ },
+ "validation_issues": {
+  "next_will_use: gate": 4,
+  "need_trigger: gate": 4,
+  "planned_vs_reactive: gate": 3,
+  "off_app_alternatives: gate": 1,
+  "recommends: gate": 1,
+  "next_will_use: enum": 1,
+  "need_without_uc: gate": 4,
+  "rebook_status: gate": 1,
+  "household_type: gate": 1
+ },
+ "boolean_true_counts": {
+  "same_pro_preference": 0,
+  "need_without_uc": 14,
+  "redo_warranty_refund": 4
+ },
+ "evidence_omission": {
+  "set_values": 181,
+  "no_evidence": 11,
+  "rate": 0.061
+ },
+ "calls_uncached": 60,
+ "in_tok": 105784,
+ "out_tok": 37630
+}

@@ -1,0 +1,162 @@
+[
+{
+"id": "rd_c_lzezxam",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_n9owh13",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_odp3r0h",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_pbdgn70",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1w5gt3j",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_ny6msjt",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_ny6nmfv",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1kldmok",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_p_1hsnfli",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_nie3vuy",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_o4egumv",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_nz4vzf4",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_lvhej0h",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_lw3fgl9",
+"stratum": "reddit_need"
+},
+{
+"id": "gp_b9a4d447-580f-476e-a0bb-31ad4906aef1",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_4dc9a9d6-8e05-4ef2-99c2-16286ecb825f",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_4443002d-b2d8-40ef-9d0a-3af53673d63d",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_ae8aa49f-f02b-4321-b146-25bfe2e0d45f",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_fe5e25a0-2fb1-48d6-8292-78d4d3cef865",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_2ce6fc2e-a595-4b58-a436-45d7dbb03043",
+"stratum": "play_3"
+},
+{
+"id": "gp_859128aa-da28-48d5-89bb-6609cd62fd2b",
+"stratum": "play_3"
+},
+{
+"id": "gp_6568ce8a-136b-4ebc-ae0f-f08d0229bf24",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_16d8ba35-700f-41e7-9415-6ba0ecaf549d",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_b5414982-a02f-491d-9559-d95f180c6e96",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_73ed8a99-5724-4dd3-b296-10d49e6778b6",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_4088f7a3-2316-42d3-bda1-09ec003e6525",
+"stratum": "play_4_5"
+},
+{
+"id": "as_14769686445",
+"stratum": "appstore"
+},
+{
+"id": "as_14769062403",
+"stratum": "appstore"
+},
+{
+"id": "as_13141922619",
+"stratum": "appstore"
+},
+{
+"id": "as_14736497695",
+"stratum": "appstore"
+},
+{
+"id": "as_14703984678",
+"stratum": "appstore"
+},
+{
+"id": "as_14764700405",
+"stratum": "appstore"
+},
+{
+"id": "yt_UgwKslonN86NSDfXQK14AaABAg.AOAC6Lt3SmbAOADwvyQXOR",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgysshvnV6lUcJLSQ2d4AaABAg",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgziN3DLNdKxLPyQsOd4AaABAg",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgybZJWA23bhE2SLFXh4AaABAg",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgwBzMAehTq4rnjl9vV4AaABAg.AVoSI2Ku5xeAVuTTRworAs",
+"stratum": "youtube_native"
+},
+{
+"id": "yt_UgzaWD8nd9d-kV2hS4l4AaABAg",
+"stratum": "youtube_native"
+},
+{
+"id": "gpalt_f0a44b14-6ac5-4309-a217-d8ca3bb5264e",
+"stratum": "play_alt"
+},
+{
+"id": "gpalt_d2e1adf3-6adf-42e2-ac37-2808fa9e508e",
+"stratum": "play_alt"
+}
+]

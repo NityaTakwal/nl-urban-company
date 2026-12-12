@@ -1,0 +1,1590 @@
+{
+ "yield": {
+  "store_1": {
+   "drawn": 48,
+   "uc_customers": 40,
+   "rate": 0.833,
+   "rate_ci95": [
+    0.704,
+    0.913
+   ]
+  },
+  "store_2": {
+   "drawn": 48,
+   "uc_customers": 33,
+   "rate": 0.688,
+   "rate_ci95": [
+    0.547,
+    0.801
+   ]
+  },
+  "store_3": {
+   "drawn": 48,
+   "uc_customers": 31,
+   "rate": 0.646,
+   "rate_ci95": [
+    0.504,
+    0.766
+   ]
+  },
+  "store_4": {
+   "drawn": 48,
+   "uc_customers": 20,
+   "rate": 0.417,
+   "rate_ci95": [
+    0.288,
+    0.557
+   ]
+  },
+  "store_5": {
+   "drawn": 48,
+   "uc_customers": 35,
+   "rate": 0.729,
+   "rate_ci95": [
+    0.59,
+    0.834
+   ]
+  },
+  "reddit_uc": {
+   "drawn": 60,
+   "uc_customers": 21,
+   "rate": 0.35,
+   "rate_ci95": [
+    0.242,
+    0.476
+   ]
+  },
+  "total_uc_customers": 180
+ },
+ "relevance_mix": {
+  "store_1": {
+   "uc_customer_experience": 40,
+   "uc_app_feedback": 5,
+   "uc_product_experience": 1,
+   "provider_or_investor": 1,
+   "not_relevant": 1
+  },
+  "store_2": {
+   "uc_customer_experience": 33,
+   "uc_app_feedback": 12,
+   "provider_or_investor": 1,
+   "not_relevant": 2
+  },
+  "store_3": {
+   "uc_customer_experience": 31,
+   "uc_app_feedback": 15,
+   "not_relevant": 2
+  },
+  "store_4": {
+   "uc_app_feedback": 24,
+   "uc_customer_experience": 20,
+   "not_relevant": 1,
+   "uc_product_experience": 3
+  },
+  "store_5": {
+   "uc_customer_experience": 35,
+   "uc_app_feedback": 11,
+   "uc_product_experience": 2
+  },
+  "reddit_uc": {
+   "not_relevant": 9,
+   "provider_or_investor": 6,
+   "service_need_or_choice": 23,
+   "uc_customer_experience": 21,
+   "uc_product_experience": 1
+  }
+ },
+ "per_stratum": {
+  "store_1": {
+   "n": 40,
+   "n_eff": 40.0,
+   "dissatisfaction_driver": {
+    "support_or_refund": {
+     "share": 0.5,
+     "ci95": [
+      0.352,
+      0.648
+     ]
+    },
+    "quality": {
+     "share": 0.325,
+     "ci95": [
+      0.201,
+      0.48
+     ]
+    },
+    "delay_or_no_show": {
+     "share": 0.275,
+     "ci95": [
+      0.161,
+      0.428
+     ]
+    },
+    "price_or_fees": {
+     "share": 0.25,
+     "ci95": [
+      0.142,
+      0.402
+     ]
+    },
+    "other": {
+     "share": 0.175,
+     "ci95": [
+      0.087,
+      0.32
+     ]
+    },
+    "damage_or_safety": {
+     "share": 0.075,
+     "ci95": [
+      0.026,
+      0.199
+     ]
+    },
+    "app_or_billing": {
+     "share": 0.05,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    }
+   },
+   "no_rebook_reason": {
+    "pro_quality_or_damage": {
+     "share": 0.05,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    },
+    "policy_or_support": {
+     "share": 0.05,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    },
+    "cancellation_or_no_show": {
+     "share": 0.025,
+     "ci95": [
+      0.004,
+      0.129
+     ]
+    }
+   },
+   "rebook_status": {
+    "unknown": {
+     "share": 0.9,
+     "ci95": [
+      0.769,
+      0.96
+     ]
+    },
+    "at_risk": {
+     "share": 0.075,
+     "ci95": [
+      0.026,
+      0.199
+     ]
+    },
+    "lost": {
+     "share": 0.025,
+     "ci95": [
+      0.004,
+      0.129
+     ]
+    }
+   },
+   "booking_episodes": {
+    "one": {
+     "share": 0.6,
+     "ci95": [
+      0.446,
+      0.737
+     ]
+    },
+    "two_or_more": {
+     "share": 0.225,
+     "ci95": [
+      0.123,
+      0.375
+     ]
+    },
+    "none": {
+     "share": 0.175,
+     "ci95": [
+      0.087,
+      0.32
+     ]
+    }
+   },
+   "uc_tenure": {
+    "unknown": {
+     "share": 0.9,
+     "ci95": [
+      0.769,
+      0.96
+     ]
+    },
+    "repeat_user": {
+     "share": 0.075,
+     "ci95": [
+      0.026,
+      0.199
+     ]
+    },
+    "first_time": {
+     "share": 0.025,
+     "ci95": [
+      0.004,
+      0.129
+     ]
+    }
+   },
+   "category": {
+    "unknown": {
+     "share": 0.325,
+     "ci95": [
+      0.201,
+      0.48
+     ]
+    },
+    "ac_appliance": {
+     "share": 0.2,
+     "ci95": [
+      0.105,
+      0.348
+     ]
+    },
+    "instahelp": {
+     "share": 0.2,
+     "ci95": [
+      0.105,
+      0.348
+     ]
+    },
+    "electric_plumb_carp": {
+     "share": 0.125,
+     "ci95": [
+      0.055,
+      0.261
+     ]
+    },
+    "cleaning_pest": {
+     "share": 0.075,
+     "ci95": [
+      0.026,
+      0.199
+     ]
+    },
+    "painting_other": {
+     "share": 0.05,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    },
+    "multiple": {
+     "share": 0.025,
+     "ci95": [
+      0.004,
+      0.129
+     ]
+    }
+   }
+  },
+  "store_2": {
+   "n": 33,
+   "n_eff": 33.0,
+   "dissatisfaction_driver": {
+    "price_or_fees": {
+     "share": 0.364,
+     "ci95": [
+      0.222,
+      0.534
+     ]
+    },
+    "support_or_refund": {
+     "share": 0.333,
+     "ci95": [
+      0.198,
+      0.504
+     ]
+    },
+    "quality": {
+     "share": 0.303,
+     "ci95": [
+      0.174,
+      0.473
+     ]
+    },
+    "other": {
+     "share": 0.273,
+     "ci95": [
+      0.151,
+      0.442
+     ]
+    },
+    "app_or_billing": {
+     "share": 0.212,
+     "ci95": [
+      0.107,
+      0.378
+     ]
+    },
+    "delay_or_no_show": {
+     "share": 0.121,
+     "ci95": [
+      0.048,
+      0.273
+     ]
+    },
+    "damage_or_safety": {
+     "share": 0.03,
+     "ci95": [
+      0.005,
+      0.153
+     ]
+    }
+   },
+   "no_rebook_reason": {
+    "policy_or_support": {
+     "share": 0.091,
+     "ci95": [
+      0.031,
+      0.236
+     ]
+    },
+    "pro_quality_or_damage": {
+     "share": 0.061,
+     "ci95": [
+      0.017,
+      0.196
+     ]
+    },
+    "pro_went_off_platform": {
+     "share": 0.03,
+     "ci95": [
+      0.005,
+      0.153
+     ]
+    }
+   },
+   "rebook_status": {
+    "unknown": {
+     "share": 0.848,
+     "ci95": [
+      0.691,
+      0.933
+     ]
+    },
+    "lost": {
+     "share": 0.091,
+     "ci95": [
+      0.031,
+      0.236
+     ]
+    },
+    "at_risk": {
+     "share": 0.061,
+     "ci95": [
+      0.017,
+      0.196
+     ]
+    }
+   },
+   "booking_episodes": {
+    "one": {
+     "share": 0.455,
+     "ci95": [
+      0.298,
+      0.62
+     ]
+    },
+    "two_or_more": {
+     "share": 0.364,
+     "ci95": [
+      0.222,
+      0.534
+     ]
+    },
+    "none": {
+     "share": 0.182,
+     "ci95": [
+      0.086,
+      0.344
+     ]
+    }
+   },
+   "uc_tenure": {
+    "unknown": {
+     "share": 0.636,
+     "ci95": [
+      0.466,
+      0.778
+     ]
+    },
+    "repeat_user": {
+     "share": 0.333,
+     "ci95": [
+      0.198,
+      0.504
+     ]
+    },
+    "first_time": {
+     "share": 0.03,
+     "ci95": [
+      0.005,
+      0.153
+     ]
+    }
+   },
+   "category": {
+    "unknown": {
+     "share": 0.424,
+     "ci95": [
+      0.272,
+      0.592
+     ]
+    },
+    "instahelp": {
+     "share": 0.273,
+     "ci95": [
+      0.151,
+      0.442
+     ]
+    },
+    "cleaning_pest": {
+     "share": 0.212,
+     "ci95": [
+      0.107,
+      0.378
+     ]
+    },
+    "multiple": {
+     "share": 0.03,
+     "ci95": [
+      0.005,
+      0.153
+     ]
+    },
+    "ac_appliance": {
+     "share": 0.03,
+     "ci95": [
+      0.005,
+      0.153
+     ]
+    },
+    "beauty_wellness": {
+     "share": 0.03,
+     "ci95": [
+      0.005,
+      0.153
+     ]
+    }
+   }
+  },
+  "store_3": {
+   "n": 31,
+   "n_eff": 31.0,
+   "dissatisfaction_driver": {
+    "quality": {
+     "share": 0.419,
+     "ci95": [
+      0.264,
+      0.592
+     ]
+    },
+    "delay_or_no_show": {
+     "share": 0.323,
+     "ci95": [
+      0.186,
+      0.499
+     ]
+    },
+    "price_or_fees": {
+     "share": 0.226,
+     "ci95": [
+      0.114,
+      0.398
+     ]
+    },
+    "support_or_refund": {
+     "share": 0.194,
+     "ci95": [
+      0.092,
+      0.363
+     ]
+    },
+    "other": {
+     "share": 0.161,
+     "ci95": [
+      0.071,
+      0.326
+     ]
+    },
+    "app_or_billing": {
+     "share": 0.097,
+     "ci95": [
+      0.033,
+      0.249
+     ]
+    }
+   },
+   "no_rebook_reason": {
+    "policy_or_support": {
+     "share": 0.032,
+     "ci95": [
+      0.006,
+      0.162
+     ]
+    }
+   },
+   "rebook_status": {
+    "unknown": {
+     "share": 0.968,
+     "ci95": [
+      0.838,
+      0.994
+     ]
+    },
+    "lost": {
+     "share": 0.032,
+     "ci95": [
+      0.006,
+      0.162
+     ]
+    }
+   },
+   "booking_episodes": {
+    "one": {
+     "share": 0.452,
+     "ci95": [
+      0.292,
+      0.622
+     ]
+    },
+    "none": {
+     "share": 0.29,
+     "ci95": [
+      0.161,
+      0.466
+     ]
+    },
+    "two_or_more": {
+     "share": 0.258,
+     "ci95": [
+      0.137,
+      0.432
+     ]
+    }
+   },
+   "uc_tenure": {
+    "unknown": {
+     "share": 0.806,
+     "ci95": [
+      0.637,
+      0.908
+     ]
+    },
+    "repeat_user": {
+     "share": 0.194,
+     "ci95": [
+      0.092,
+      0.363
+     ]
+    }
+   },
+   "category": {
+    "unknown": {
+     "share": 0.516,
+     "ci95": [
+      0.348,
+      0.68
+     ]
+    },
+    "instahelp": {
+     "share": 0.258,
+     "ci95": [
+      0.137,
+      0.432
+     ]
+    },
+    "cleaning_pest": {
+     "share": 0.065,
+     "ci95": [
+      0.018,
+      0.207
+     ]
+    },
+    "ac_appliance": {
+     "share": 0.065,
+     "ci95": [
+      0.018,
+      0.207
+     ]
+    },
+    "painting_other": {
+     "share": 0.032,
+     "ci95": [
+      0.006,
+      0.162
+     ]
+    },
+    "electric_plumb_carp": {
+     "share": 0.032,
+     "ci95": [
+      0.006,
+      0.162
+     ]
+    },
+    "multiple": {
+     "share": 0.032,
+     "ci95": [
+      0.006,
+      0.162
+     ]
+    }
+   }
+  },
+  "store_4": {
+   "n": 20,
+   "n_eff": 20.0,
+   "dissatisfaction_driver": {
+    "quality": {
+     "share": 0.25,
+     "ci95": [
+      0.112,
+      0.469
+     ]
+    },
+    "price_or_fees": {
+     "share": 0.15,
+     "ci95": [
+      0.052,
+      0.36
+     ]
+    },
+    "support_or_refund": {
+     "share": 0.15,
+     "ci95": [
+      0.052,
+      0.36
+     ]
+    },
+    "delay_or_no_show": {
+     "share": 0.15,
+     "ci95": [
+      0.052,
+      0.36
+     ]
+    },
+    "other": {
+     "share": 0.1,
+     "ci95": [
+      0.028,
+      0.301
+     ]
+    },
+    "app_or_billing": {
+     "share": 0.05,
+     "ci95": [
+      0.009,
+      0.236
+     ]
+    }
+   },
+   "no_rebook_reason": {},
+   "rebook_status": {
+    "unknown": {
+     "share": 0.95,
+     "ci95": [
+      0.764,
+      0.991
+     ]
+    },
+    "rebooked": {
+     "share": 0.05,
+     "ci95": [
+      0.009,
+      0.236
+     ]
+    }
+   },
+   "booking_episodes": {
+    "one": {
+     "share": 0.45,
+     "ci95": [
+      0.258,
+      0.658
+     ]
+    },
+    "none": {
+     "share": 0.3,
+     "ci95": [
+      0.145,
+      0.519
+     ]
+    },
+    "two_or_more": {
+     "share": 0.25,
+     "ci95": [
+      0.112,
+      0.469
+     ]
+    }
+   },
+   "uc_tenure": {
+    "unknown": {
+     "share": 0.75,
+     "ci95": [
+      0.531,
+      0.888
+     ]
+    },
+    "repeat_user": {
+     "share": 0.25,
+     "ci95": [
+      0.112,
+      0.469
+     ]
+    }
+   },
+   "category": {
+    "unknown": {
+     "share": 0.6,
+     "ci95": [
+      0.387,
+      0.781
+     ]
+    },
+    "electric_plumb_carp": {
+     "share": 0.1,
+     "ci95": [
+      0.028,
+      0.301
+     ]
+    },
+    "instahelp": {
+     "share": 0.1,
+     "ci95": [
+      0.028,
+      0.301
+     ]
+    },
+    "cleaning_pest": {
+     "share": 0.1,
+     "ci95": [
+      0.028,
+      0.301
+     ]
+    },
+    "beauty_wellness": {
+     "share": 0.05,
+     "ci95": [
+      0.009,
+      0.236
+     ]
+    },
+    "ac_appliance": {
+     "share": 0.05,
+     "ci95": [
+      0.009,
+      0.236
+     ]
+    }
+   }
+  },
+  "store_5": {
+   "n": 35,
+   "n_eff": 35.0,
+   "dissatisfaction_driver": {
+    "price_or_fees": {
+     "share": 0.029,
+     "ci95": [
+      0.005,
+      0.145
+     ]
+    }
+   },
+   "no_rebook_reason": {},
+   "rebook_status": {
+    "unknown": {
+     "share": 0.857,
+     "ci95": [
+      0.706,
+      0.937
+     ]
+    },
+    "rebooked": {
+     "share": 0.086,
+     "ci95": [
+      0.03,
+      0.224
+     ]
+    },
+    "intends_to": {
+     "share": 0.057,
+     "ci95": [
+      0.016,
+      0.186
+     ]
+    }
+   },
+   "booking_episodes": {
+    "one": {
+     "share": 0.629,
+     "ci95": [
+      0.463,
+      0.768
+     ]
+    },
+    "none": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.359
+     ]
+    },
+    "two_or_more": {
+     "share": 0.171,
+     "ci95": [
+      0.081,
+      0.327
+     ]
+    }
+   },
+   "uc_tenure": {
+    "unknown": {
+     "share": 0.829,
+     "ci95": [
+      0.673,
+      0.919
+     ]
+    },
+    "repeat_user": {
+     "share": 0.171,
+     "ci95": [
+      0.081,
+      0.327
+     ]
+    }
+   },
+   "category": {
+    "unknown": {
+     "share": 0.571,
+     "ci95": [
+      0.409,
+      0.72
+     ]
+    },
+    "cleaning_pest": {
+     "share": 0.2,
+     "ci95": [
+      0.1,
+      0.359
+     ]
+    },
+    "electric_plumb_carp": {
+     "share": 0.086,
+     "ci95": [
+      0.03,
+      0.224
+     ]
+    },
+    "beauty_wellness": {
+     "share": 0.057,
+     "ci95": [
+      0.016,
+      0.186
+     ]
+    },
+    "instahelp": {
+     "share": 0.057,
+     "ci95": [
+      0.016,
+      0.186
+     ]
+    },
+    "ac_appliance": {
+     "share": 0.029,
+     "ci95": [
+      0.005,
+      0.145
+     ]
+    }
+   }
+  },
+  "reddit_uc": {
+   "n": 21,
+   "n_eff": 21.0,
+   "dissatisfaction_driver": {
+    "quality": {
+     "share": 0.333,
+     "ci95": [
+      0.172,
+      0.546
+     ]
+    },
+    "damage_or_safety": {
+     "share": 0.19,
+     "ci95": [
+      0.077,
+      0.4
+     ]
+    },
+    "support_or_refund": {
+     "share": 0.19,
+     "ci95": [
+      0.077,
+      0.4
+     ]
+    },
+    "price_or_fees": {
+     "share": 0.19,
+     "ci95": [
+      0.077,
+      0.4
+     ]
+    },
+    "delay_or_no_show": {
+     "share": 0.095,
+     "ci95": [
+      0.027,
+      0.289
+     ]
+    },
+    "app_or_billing": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    },
+    "other": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    }
+   },
+   "no_rebook_reason": {
+    "pro_quality_or_damage": {
+     "share": 0.095,
+     "ci95": [
+      0.027,
+      0.289
+     ]
+    },
+    "pro_went_off_platform": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    },
+    "other": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    }
+   },
+   "rebook_status": {
+    "unknown": {
+     "share": 0.81,
+     "ci95": [
+      0.6,
+      0.923
+     ]
+    },
+    "at_risk": {
+     "share": 0.095,
+     "ci95": [
+      0.027,
+      0.289
+     ]
+    },
+    "lost": {
+     "share": 0.095,
+     "ci95": [
+      0.027,
+      0.289
+     ]
+    }
+   },
+   "booking_episodes": {
+    "one": {
+     "share": 0.619,
+     "ci95": [
+      0.409,
+      0.792
+     ]
+    },
+    "two_or_more": {
+     "share": 0.286,
+     "ci95": [
+      0.138,
+      0.5
+     ]
+    },
+    "none": {
+     "share": 0.095,
+     "ci95": [
+      0.027,
+      0.289
+     ]
+    }
+   },
+   "uc_tenure": {
+    "unknown": {
+     "share": 0.667,
+     "ci95": [
+      0.454,
+      0.828
+     ]
+    },
+    "repeat_user": {
+     "share": 0.286,
+     "ci95": [
+      0.138,
+      0.5
+     ]
+    },
+    "former_user": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    }
+   },
+   "category": {
+    "electric_plumb_carp": {
+     "share": 0.238,
+     "ci95": [
+      0.106,
+      0.451
+     ]
+    },
+    "ac_appliance": {
+     "share": 0.238,
+     "ci95": [
+      0.106,
+      0.451
+     ]
+    },
+    "cleaning_pest": {
+     "share": 0.143,
+     "ci95": [
+      0.05,
+      0.346
+     ]
+    },
+    "multiple": {
+     "share": 0.143,
+     "ci95": [
+      0.05,
+      0.346
+     ]
+    },
+    "instahelp": {
+     "share": 0.143,
+     "ci95": [
+      0.05,
+      0.346
+     ]
+    },
+    "beauty_wellness": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    },
+    "unknown": {
+     "share": 0.048,
+     "ci95": [
+      0.008,
+      0.227
+     ]
+    }
+   }
+  }
+ },
+ "store_1_2": {
+  "n": 73,
+  "n_eff": 73.0,
+  "dissatisfaction_driver": {
+   "support_or_refund": {
+    "share": 0.4247,
+    "ci95": [
+     0.318,
+     0.539
+    ]
+   },
+   "quality": {
+    "share": 0.315,
+    "ci95": [
+     0.22,
+     0.429
+    ]
+   },
+   "price_or_fees": {
+    "share": 0.301,
+    "ci95": [
+     0.208,
+     0.414
+    ]
+   },
+   "other": {
+    "share": 0.219,
+    "ci95": [
+     0.14,
+     0.327
+    ]
+   },
+   "delay_or_no_show": {
+    "share": 0.205,
+    "ci95": [
+     0.129,
+     0.312
+    ]
+   },
+   "app_or_billing": {
+    "share": 0.123,
+    "ci95": [
+     0.066,
+     0.218
+    ]
+   },
+   "damage_or_safety": {
+    "share": 0.055,
+    "ci95": [
+     0.022,
+     0.133
+    ]
+   }
+  },
+  "no_rebook_reason": {
+   "policy_or_support": {
+    "share": 0.068,
+    "ci95": [
+     0.03,
+     0.151
+    ]
+   },
+   "pro_quality_or_damage": {
+    "share": 0.055,
+    "ci95": [
+     0.022,
+     0.133
+    ]
+   },
+   "cancellation_or_no_show": {
+    "share": 0.014,
+    "ci95": [
+     0.002,
+     0.074
+    ]
+   },
+   "pro_went_off_platform": {
+    "share": 0.014,
+    "ci95": [
+     0.002,
+     0.074
+    ]
+   }
+  },
+  "rebook_status": {
+   "unknown": {
+    "share": 0.877,
+    "ci95": [
+     0.782,
+     0.934
+    ]
+   },
+   "at_risk": {
+    "share": 0.068,
+    "ci95": [
+     0.03,
+     0.151
+    ]
+   },
+   "lost": {
+    "share": 0.055,
+    "ci95": [
+     0.022,
+     0.133
+    ]
+   }
+  },
+  "booking_episodes": {
+   "one": {
+    "share": 0.534,
+    "ci95": [
+     0.421,
+     0.644
+    ]
+   },
+   "two_or_more": {
+    "share": 0.288,
+    "ci95": [
+     0.197,
+     0.4
+    ]
+   },
+   "none": {
+    "share": 0.178,
+    "ci95": [
+     0.107,
+     0.281
+    ]
+   }
+  },
+  "uc_tenure": {
+   "unknown": {
+    "share": 0.781,
+    "ci95": [
+     0.673,
+     0.86
+    ]
+   },
+   "repeat_user": {
+    "share": 0.192,
+    "ci95": [
+     0.118,
+     0.297
+    ]
+   },
+   "first_time": {
+    "share": 0.027,
+    "ci95": [
+     0.008,
+     0.095
+    ]
+   }
+  },
+  "category": {
+   "unknown": {
+    "share": 0.37,
+    "ci95": [
+     0.268,
+     0.485
+    ]
+   },
+   "instahelp": {
+    "share": 0.233,
+    "ci95": [
+     0.151,
+     0.342
+    ]
+   },
+   "cleaning_pest": {
+    "share": 0.137,
+    "ci95": [
+     0.076,
+     0.234
+    ]
+   },
+   "ac_appliance": {
+    "share": 0.123,
+    "ci95": [
+     0.066,
+     0.218
+    ]
+   },
+   "electric_plumb_carp": {
+    "share": 0.068,
+    "ci95": [
+     0.03,
+     0.151
+    ]
+   },
+   "painting_other": {
+    "share": 0.027,
+    "ci95": [
+     0.008,
+     0.095
+    ]
+   },
+   "multiple": {
+    "share": 0.027,
+    "ci95": [
+     0.008,
+     0.095
+    ]
+   },
+   "beauty_wellness": {
+    "share": 0.014,
+    "ci95": [
+     0.002,
+     0.074
+    ]
+   }
+  }
+ },
+ "store_pooled_play_weighted": {
+  "n": 159,
+  "n_eff": 43.3,
+  "dissatisfaction_driver": {
+   "price_or_fees": {
+    "share": 0.046,
+    "ci95": [
+     0.013,
+     0.154
+    ]
+   },
+   "quality": {
+    "share": 0.031,
+    "ci95": [
+     0.007,
+     0.131
+    ]
+   },
+   "support_or_refund": {
+    "share": 0.029,
+    "ci95": [
+     0.006,
+     0.129
+    ]
+   },
+   "delay_or_no_show": {
+    "share": 0.022,
+    "ci95": [
+     0.004,
+     0.118
+    ]
+   },
+   "other": {
+    "share": 0.014,
+    "ci95": [
+     0.002,
+     0.106
+    ]
+   },
+   "app_or_billing": {
+    "share": 0.006,
+    "ci95": [
+     0.0,
+     0.093
+    ]
+   },
+   "damage_or_safety": {
+    "share": 0.003,
+    "ci95": [
+     0.0,
+     0.086
+    ]
+   }
+  },
+  "no_rebook_reason": {
+   "policy_or_support": {
+    "share": 0.002,
+    "ci95": [
+     0.0,
+     0.086
+    ]
+   },
+   "pro_quality_or_damage": {
+    "share": 0.002,
+    "ci95": [
+     0.0,
+     0.085
+    ]
+   },
+   "cancellation_or_no_show": {
+    "share": 0.001,
+    "ci95": [
+     0.0,
+     0.083
+    ]
+   },
+   "pro_went_off_platform": {
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.082
+    ]
+   }
+  },
+  "rebook_status": {
+   "unknown": {
+    "share": 0.865,
+    "ci95": [
+     0.733,
+     0.937
+    ]
+   },
+   "rebooked": {
+    "share": 0.08,
+    "ci95": [
+     0.029,
+     0.198
+    ]
+   },
+   "intends_to": {
+    "share": 0.051,
+    "ci95": [
+     0.015,
+     0.161
+    ]
+   },
+   "at_risk": {
+    "share": 0.003,
+    "ci95": [
+     0.0,
+     0.087
+    ]
+   },
+   "lost": {
+    "share": 0.002,
+    "ci95": [
+     0.0,
+     0.084
+    ]
+   }
+  },
+  "booking_episodes": {
+   "one": {
+    "share": 0.615,
+    "ci95": [
+     0.466,
+     0.745
+    ]
+   },
+   "none": {
+    "share": 0.206,
+    "ci95": [
+     0.112,
+     0.347
+    ]
+   },
+   "two_or_more": {
+    "share": 0.179,
+    "ci95": [
+     0.093,
+     0.318
+    ]
+   }
+  },
+  "uc_tenure": {
+   "unknown": {
+    "share": 0.826,
+    "ci95": [
+     0.688,
+     0.911
+    ]
+   },
+   "repeat_user": {
+    "share": 0.173,
+    "ci95": [
+     0.089,
+     0.311
+    ]
+   },
+   "first_time": {
+    "share": 0.001,
+    "ci95": [
+     0.0,
+     0.083
+    ]
+   }
+  },
+  "category": {
+   "unknown": {
+    "share": 0.563,
+    "ci95": [
+     0.417,
+     0.7
+    ]
+   },
+   "cleaning_pest": {
+    "share": 0.189,
+    "ci95": [
+     0.1,
+     0.329
+    ]
+   },
+   "electric_plumb_carp": {
+    "share": 0.087,
+    "ci95": [
+     0.033,
+     0.208
+    ]
+   },
+   "instahelp": {
+    "share": 0.067,
+    "ci95": [
+     0.023,
+     0.182
+    ]
+   },
+   "beauty_wellness": {
+    "share": 0.054,
+    "ci95": [
+     0.016,
+     0.165
+    ]
+   },
+   "ac_appliance": {
+    "share": 0.036,
+    "ci95": [
+     0.009,
+     0.139
+    ]
+   },
+   "painting_other": {
+    "share": 0.002,
+    "ci95": [
+     0.0,
+     0.085
+    ]
+   },
+   "multiple": {
+    "share": 0.001,
+    "ci95": [
+     0.0,
+     0.084
+    ]
+   }
+  }
+ },
+ "ranking_allowed": true,
+ "ranked_pairs": {
+  "store_pooled_play_weighted": [],
+  "store_1_2": [
+   [
+    "support_or_refund",
+    "delay_or_no_show"
+   ],
+   [
+    "support_or_refund",
+    "app_or_billing"
+   ],
+   [
+    "support_or_refund",
+    "damage_or_safety"
+   ],
+   [
+    "quality",
+    "app_or_billing"
+   ],
+   [
+    "quality",
+    "damage_or_safety"
+   ],
+   [
+    "price_or_fees",
+    "damage_or_safety"
+   ],
+   [
+    "other",
+    "damage_or_safety"
+   ]
+  ],
+  "reddit_uc": []
+ }
+}

@@ -1,0 +1,5 @@
+google-play-scraper==1.2.7
+python-dotenv==1.2.4
+requests==2.34.2
+truststore==0.10.5
+yt-dlp==2026.11.23

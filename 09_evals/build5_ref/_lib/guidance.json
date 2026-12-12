@@ -1,0 +1,873 @@
+{
+ "_note": "Curated public guidance. Every URL below was returned by a web search on 10 Dec 2026; none is invented. Some publishers block scripted fetches (HTTP 403), so open them in a browser to check. No urbancompany.com source.",
+ "sources": {
+  "lg_in_ac_smell": {
+   "title": "LG India: why an air conditioner smells bad and how to fix it",
+   "url": "https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT52006833-20155198989933/"
+  },
+  "lg_split_ac": {
+   "title": "LG: split AC problems and solutions",
+   "url": "https://lg.com/sa_en/lg-story/helpful-guide/split-ac-problems-and-solutions"
+  },
+  "croma_geyser": {
+   "title": "Croma: common electric water heater problems",
+   "url": "https://croma.com/unboxed/common-water-heater-problems"
+  },
+  "samsung_in_fridge_low": {
+   "title": "Samsung India: troubleshoot low cooling on a direct cool refrigerator",
+   "url": "https://www.samsung.com/in/support/home-appliances/how-to-troubleshoot-low-cooling-on-a-samsung-direct-cool-refrigerator/"
+  },
+  "samsung_in_fridge_power": {
+   "title": "Samsung India: no power and no cooling on a refrigerator",
+   "url": "https://www.samsung.com/in/support/home-appliances/how-to-resolve-no-power-and-no-cooling-issues-on-a-samsung-refrigerator/"
+  },
+  "lg_in_fridge": {
+   "title": "LG India: the refrigerator is not cool enough",
+   "url": "https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT20150037-20153109511988/"
+  },
+  "whirlpool_frost": {
+   "title": "Whirlpool: freezer door sealing, frost forming",
+   "url": "https://producthelp.whirlpool.com/Refrigeration/Freezers/Upright_Freezer/Frost/Freezer_door_is_Sealing_-_Forming_Frost_-_Upright_Freezer"
+  },
+  "samsung_in_wm": {
+   "title": "Samsung India: why water is not draining from the washing machine",
+   "url": "https://www.samsung.com/in/support/home-appliances/why-is-water-not-draining-properly-from-the-washing-machine"
+  },
+  "lg_in_wm_noise": {
+   "title": "LG India: washing machine noise during the spin cycle",
+   "url": "https://www.lg.com/in/support/product-support/troubleshoot/help-library/cs-CT20150045-20152102436296/"
+  },
+  "bosch_in_wm_noise": {
+   "title": "Bosch India: washing machine makes strong noise",
+   "url": "https://www.bosch-home.in/service/get-support/washing-machine-makes-noise"
+  },
+  "lg_uk_wm": {
+   "title": "LG: washing machine not draining",
+   "url": "https://www.lg.com/uk/lg-experience/helpful-hints/washing-machine-not-draining"
+  },
+  "eureka_ro": {
+   "title": "Eureka Forbes: troubleshooting common water purifier problems",
+   "url": "https://www.eurekaforbes.com/blog/how-to-troubleshoot-common-problems-in-commercial-water-purifiers.html"
+  },
+  "faber_chimney": {
+   "title": "Faber India: cleaning and common problems of kitchen chimneys",
+   "url": "https://faberindia.com/blogs/news/cleaning-process-common-problems-kitchen-chimney"
+  },
+  "glen_chimney": {
+   "title": "Glen India: how to clean a kitchen chimney grease filter and mesh",
+   "url": "https://glenindia.com/blogs/news/how-to-clean-kitchen-chimney-grease-filter-mesh"
+  },
+  "kaff_chimney": {
+   "title": "Kaff: how to maintain and repair a kitchen chimney",
+   "url": "https://checkout.kaff.in/blogs/blog/how-to-maintain-and-repair-a-kitchen-chimney-a-practical-owner-s"
+  },
+  "hpl_mcb": {
+   "title": "HPL India: three reasons your circuit breaker keeps tripping",
+   "url": "https://www.hplindia.com/three-reasons-why-your-circuit-breaker-keeps-tripping/"
+  },
+  "ca_plug_socket": {
+   "title": "Department of Consumer Affairs (India): plugs and sockets report",
+   "url": "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/consumer_products/Electrical_Plug__Socket_consumer_products.pdf"
+  },
+  "dfs_delhi": {
+   "title": "Delhi Fire Service: fire safety precautions",
+   "url": "https://dfs.delhi.gov.in/sites/default/files/2022-09/precautions2.pdf"
+  },
+  "goa_fire": {
+   "title": "Goa Directorate of Fire and Emergency Services: safety guidelines",
+   "url": "https://dfes.goa.gov.in/fire-prevention/safety-guidelines/"
+  },
+  "moen_tap": {
+   "title": "Moen: bathroom faucet leaking around the base",
+   "url": "https://solutions.moen.com/Article_Library/Bathroom_Faucet:_Leaking_Around_the_Base_of_the_Faucet"
+  },
+  "kohler_in_drain": {
+   "title": "Kohler India: how to unclog a bathroom or kitchen drain",
+   "url": "https://www.kohler.co.in/blog/bath-essentials/how-to-unclog-a-bathroom-or-kitchen-drain"
+  },
+  "hindware_shower": {
+   "title": "Hindware: tips to unclog a shower drain",
+   "url": "https://hindware.com/blogs/bath/tips-to-unclog-a-shower-drain"
+  },
+  "hindware_floor": {
+   "title": "Hindware: how to clean and maintain bathroom floor drains",
+   "url": "https://hindware.com/blogs/bath/how-to-clean-maintain-bathroom-floor-drains"
+  },
+  "psu_pests": {
+   "title": "Penn State Extension: common urban pests, identification, prevention and control",
+   "url": "https://extension.psu.edu/common-urban-pests-identification-prevention-and-control"
+  },
+  "msstate_pests": {
+   "title": "Mississippi State Extension: control household insect pests",
+   "url": "https://extension.msstate.edu/publications/control-household-insect-pests"
+  },
+  "atomberg_fan": {
+   "title": "Atomberg: common ceiling fan issues and how to fix them",
+   "url": "https://atomberg.com/blogs/blog/common-ceiling-fan-issues-and-how-to-fix-them"
+  },
+  "tOH_fan": {
+   "title": "This Old House: how to balance a ceiling fan and blades",
+   "url": "https://www.thisoldhouse.com/fans/how-to-balance-a-ceiling-fan-and-blades"
+  },
+  "fh_fan": {
+   "title": "Family Handyman: how to balance a ceiling fan",
+   "url": "https://www.familyhandyman.com/electrical/how-to-balance-a-ceiling-fan/"
+  },
+  "yale_lock": {
+   "title": "Yale: keypad door lock troubleshooting",
+   "url": "https://support.shopyalehome.com/en_us/yale-assure-lock-keypad-troubleshooting-BJzWgZ1v.md"
+  },
+  "ledvance_led": {
+   "title": "Ledvance: LED light flickering, causes and easy fixes",
+   "url": "https://ledvance.com/en-us/professional-lighting/insights/blog/how-to/led-light-flickering"
+  },
+  "pmuy_lpg": {
+   "title": "PMUY (Government of India): LPG consumer guidance",
+   "url": "https://pmuy.gov.in/docs/Consumer_Guidance.pdf"
+  },
+  "pmuy_pledge": {
+   "title": "PMUY (Government of India): LPG safety pledge",
+   "url": "https://www.pmuy.gov.in/Safety_Pledge.aspx"
+  },
+  "tnei_shock": {
+   "title": "Tamil Nadu electrical inspectorate: electrical safety",
+   "url": "https://www.tnei.tn.gov.in/pages/display/60-electrical-safety"
+  },
+  "cag_shock": {
+   "title": "CAG (India): disaster awareness booklet, first aid for fire and electric shock",
+   "url": "https://cag.gov.in/uploads/media/Disaster-Awareness-Booklet-20210115125814.pdf"
+  },
+  "sja_shock": {
+   "title": "St John Ambulance: electrocution first aid",
+   "url": "https://www.sja.org.uk/first-aid-advice/electrocution/"
+  },
+  "nhs_co": {
+   "title": "NHS: carbon monoxide poisoning",
+   "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/"
+  }
+ },
+ "safety_sources": {
+  "gas": [
+   "pmuy_lpg",
+   "pmuy_pledge"
+  ],
+  "electrical": [
+   "dfs_delhi",
+   "goa_fire",
+   "ca_plug_socket"
+  ],
+  "shock": [
+   "tnei_shock",
+   "cag_shock",
+   "sja_shock"
+  ],
+  "co": [
+   "nhs_co",
+   "pmuy_pledge"
+  ]
+ },
+ "entries": [
+  {
+   "id": "ac",
+   "name": "Air conditioner",
+   "trade": "AC technician",
+   "trade_plural": "AC technicians",
+   "flagged": false,
+   "keywords": [
+    "ac",
+    "a/c",
+    "air conditioner",
+    "aircon",
+    "split ac",
+    "cooling",
+    "thanda",
+    "thandi",
+    "garam hawa",
+    "hawa garam",
+    "warm air",
+    "blowing warm",
+    "एसी",
+    "compressor",
+    "outdoor unit",
+    "musty",
+    "damp smell",
+    "dehumid",
+    "not starting",
+    "won't start",
+    "wont start",
+    "chalu nahi",
+    "ac smell",
+    "ac se smell",
+    "ac se bu",
+    "ac smells"
+   ],
+   "symptoms": [
+    "Not cooling, or blowing warm air",
+    "Weak airflow",
+    "Water dripping from the indoor unit",
+    "Unit turns off by itself or shows an error",
+    "Musty or damp smell after the AC has been idle for months",
+    "Outdoor unit or compressor does not start"
+   ],
+   "first_checks": [
+    "Check the remote: cooling mode, a low target temperature (LG suggests 18 C), and no dehumidify, AI or power-saving mode.",
+    "Switch off and unplug, then take out the filter and wash it in lukewarm water below 40 C. Dry it in the shade before putting it back.",
+    "Make sure indoor vents are not blocked and the outdoor unit has clear space and is not covered in dust.",
+    "Run it for 30 minutes in cooling mode before judging.",
+    "For a musty smell after months idle: switch off, clean or replace the filter, and run the AC in fan mode for a while to dry it. Mould on the coil or drain pan is the usual cause.",
+    "If the outdoor unit or compressor will not start: check the AC's breaker and the outdoor isolator switch, and see whether the remote shows an error. Do not touch wiring or the capacitor."
+   ],
+   "wait_signs": [
+    "Cooling slowly on a very hot day but improving after the filter is cleaned",
+    "Mild dripping after humid hours that stops when the unit is off",
+    "A faint new-plastic smell from a brand-new unit in its first days, with no smoke, heat or burning smell, usually fades. Switch off at once if you notice any burning smell, smoke or heat."
+   ],
+   "pro_signs": [
+    "Still not cooling after a clean filter and 30 minutes in cooling mode",
+    "An error code on the display",
+    "Ice on the pipes or indoor unit",
+    "Unit trips the breaker or turns itself off",
+    "Steady water leak",
+    "Compressor or outdoor unit humming, clicking or not starting after the breaker and isolator are checked",
+    "A musty smell that returns after the filter is cleaned (the coil or drain needs cleaning)"
+   ],
+   "source_ids": [
+    "lg_in_ac_smell",
+    "lg_split_ac"
+   ]
+  },
+  {
+   "id": "geyser",
+   "name": "Geyser (water heater)",
+   "trade": "electrician",
+   "trade_plural": "electricians",
+   "flagged": "soft_elec",
+   "keywords": [
+    "geyser",
+    "geezer",
+    "water heater",
+    "hot water",
+    "garam paani",
+    "garam pani",
+    "heater",
+    "गीजर",
+    "गर्म पानी",
+    "geyser se paani",
+    "paani nahi aa raha"
+   ],
+   "symptoms": [
+    "No hot water or only lukewarm water",
+    "Geyser does not switch on",
+    "Breaker or thermal cut-out keeps tripping",
+    "Water leaking from the tank or pipes",
+    "No water coming out of the geyser outlet or hot tap"
+   ],
+   "first_checks": [
+    "Check the geyser switch and that the supply is on. After a power cut, look for the thermal cut-out or reset button on the unit.",
+    "Reset the cut-out only once or twice. If it trips again, stop using the geyser.",
+    "Give it its normal heating time before deciding it is not heating.",
+    "Never touch a wet geyser, switch or wire. Switch it off at the main switch first.",
+    "If no water comes from the hot tap: check the geyser inlet valve and the main water supply are open, and see whether the cold tap is also weak. That points to the supply, not the heater."
+   ],
+   "wait_signs": [
+    "Water is warm but takes longer than usual to heat, with no tripping, no leak and no smell"
+   ],
+   "pro_signs": [
+    "Breaker or cut-out trips again after one or two resets",
+    "Any leak from the tank, wiring or terminals",
+    "Any shock, tingling, spark or hot or burning smell from the geyser",
+    "Still no heat after the supply and cut-out are confirmed fine",
+    "Only lukewarm even on the highest setting after you have checked the power and settings (likely the element or thermostat)"
+   ],
+   "source_ids": [
+    "croma_geyser"
+   ]
+  },
+  {
+   "id": "fridge",
+   "name": "Refrigerator",
+   "trade": "appliance technician",
+   "trade_plural": "appliance repair technicians",
+   "flagged": false,
+   "keywords": [
+    "fridge",
+    "refrigerator",
+    "freezer",
+    "frige",
+    "फ्रिज",
+    "fridge thanda",
+    "ice jam",
+    "frost",
+    "frost",
+    "freezer frost",
+    "frosty",
+    "ice build",
+    "freezer"
+   ],
+   "symptoms": [
+    "Not cooling enough",
+    "Freezer cold but fridge warm",
+    "Frost build-up",
+    "Water under the fridge",
+    "Loud or constant noise",
+    "Frost or ice building up in the freezer"
+   ],
+   "first_checks": [
+    "Check that the fridge is plugged in and the breaker is on, and that the temperature setting has not been bumped.",
+    "Do the paper test on the door seal: a sheet should grip when the door is shut. Clean the seal with a damp cloth if it slips out easily.",
+    "Make sure the fridge is level, has gap behind and above it, and the back coils are not thick with dust.",
+    "Some models have a demo or showroom mode that switches cooling off while the lights stay on. Check the manual.",
+    "For frost in the freezer: do the paper test on the door seal along its whole length, make sure nothing stops the door closing fully, do not overpack or block the air vents, and defrost manually if it is a manual-defrost model."
+   ],
+   "wait_signs": [
+    "Warm for an hour after a lot of groceries or a long door-open, then settling",
+    "Settings were just changed and the fridge is still adjusting (it can take many hours)"
+   ],
+   "pro_signs": [
+    "Still not cooling a day after settings, seal, level and coil checks",
+    "Food spoiling",
+    "Burning smell, sparking or a hot plug",
+    "The compressor never stops, or clicks and stops repeatedly",
+    "Frost keeps coming back with a good seal and free vents (the defrost system may be faulty)"
+   ],
+   "source_ids": [
+    "samsung_in_fridge_low",
+    "samsung_in_fridge_power",
+    "lg_in_fridge",
+    "whirlpool_frost"
+   ]
+  },
+  {
+   "id": "washing_machine",
+   "name": "Washing machine",
+   "trade": "appliance technician",
+   "trade_plural": "appliance repair technicians",
+   "flagged": false,
+   "keywords": [
+    "awaaz",
+    "bearing",
+    "drum",
+    "drum noise",
+    "grinding",
+    "kapda",
+    "kapde",
+    "noise",
+    "not draining",
+    "paani nahi nikal",
+    "rumbling",
+    "shaking",
+    "spin",
+    "vibrat",
+    "washer",
+    "washing",
+    "washing machine",
+    "wm",
+    "wobbling"
+   ],
+   "symptoms": [
+    "Water not draining",
+    "Drains slowly",
+    "Will not spin",
+    "Error code on display",
+    "Water leaking from the machine",
+    "Loud grinding, rumbling or banging noise when the drum spins"
+   ],
+   "first_checks": [
+    "Switch off and unplug. Check the drain hose is not kinked, pinched against the wall or placed too high.",
+    "Check the machine is level and not pushed hard against the wall.",
+    "Clean the drain pump filter/debris filter behind the small panel at the bottom front (keep a tray/towel ready for water).",
+    "To see if the machine or the house drain is the problem, take the hose off the drain and run a spin cycle (LG suggests this).",
+    "For noise: switch off, check the machine is level, and check the drum and rubber seal for coins or small items. Do not run it again with a loud grinding noise."
+   ],
+   "wait_signs": [
+    "A very full or unbalanced load that finishes after you redistribute the clothes"
+   ],
+   "pro_signs": [
+    "The drum wobbles, moves up and down, or the machine grinds or rumbles while it spins (worn bearings or shock absorbers)",
+    "Still not draining after the hose and filter are clear",
+    "The error code keeps coming back",
+    "Water leaking from the body of the machine",
+    "Burning smell, sparks or a tripping breaker",
+    "A grinding or rumbling noise that continues with an empty drum (a worn drum bearing needs a technician)"
+   ],
+   "source_ids": [
+    "samsung_in_wm",
+    "lg_in_wm_noise",
+    "bosch_in_wm_noise",
+    "lg_uk_wm"
+   ]
+  },
+  {
+   "id": "ro",
+   "name": "RO water purifier",
+   "trade": "RO technician",
+   "trade_plural": "RO and appliance technicians",
+   "flagged": false,
+   "keywords": [
+    "ro",
+    "water purifier",
+    "purifier",
+    "aquaguard",
+    "kent",
+    "ro water",
+    "tds",
+    "filter change",
+    "पानी साफ",
+    "ro slow"
+   ],
+   "symptoms": [
+    "Very slow flow or low output",
+    "Water tastes or smells off",
+    "Constant running or dripping",
+    "Leak at the filter housings"
+   ],
+   "first_checks": [
+    "Check that other taps in the house have normal pressure. Low incoming pressure slows every RO.",
+    "Look for kinked or pinched tubes and a closed inlet valve.",
+    "Think about when the pre-filters (sediment and carbon) were last changed. Clogged pre-filters are the most common cause of low flow.",
+    "Unplug before opening any housing."
+   ],
+   "wait_signs": [
+    "The tank is still refilling after heavy use, which takes time"
+   ],
+   "pro_signs": [
+    "Low flow persists after the tubes and pressure check",
+    "Water tastes or smells off, since drinking water matters",
+    "A steady leak",
+    "The filters are long overdue and you are unsure how to change them"
+   ],
+   "source_ids": [
+    "eureka_ro"
+   ]
+  },
+  {
+   "id": "chimney",
+   "name": "Kitchen chimney",
+   "trade": "appliance technician",
+   "trade_plural": "appliance repair technicians",
+   "flagged": false,
+   "keywords": [
+    "chimney",
+    "kitchen hood",
+    "exhaust hood",
+    "hood",
+    "suction",
+    "chimney suction",
+    "चिमनी",
+    "kitchen smoke"
+   ],
+   "symptoms": [
+    "Weak suction, smoke lingers",
+    "Oil dripping from the chimney",
+    "Loud noise or vibration",
+    "Does not switch on"
+   ],
+   "first_checks": [
+    "Switch off at the wall and remove the mesh or baffle filters. Wash them in hot soapy water with a degreaser, and dry fully.",
+    "Charcoal filters are replaced, not washed.",
+    "Try the tissue test: a sheet held at the intake should be pulled firmly against it.",
+    "Use a higher speed while cooking and keep a window slightly open so air can flow."
+   ],
+   "wait_signs": [
+    "Suction improves after the filters are cleaned"
+   ],
+   "pro_signs": [
+    "Still weak after cleaning",
+    "Motor noise, burning smell or sparks",
+    "A very long or bent duct, or a wrong mounting height, which needs a technician to correct"
+   ],
+   "source_ids": [
+    "faber_chimney",
+    "glen_chimney",
+    "kaff_chimney"
+   ]
+  },
+  {
+   "id": "mcb_wiring",
+   "name": "MCB, switchboard and wiring",
+   "trade": "electrician",
+   "trade_plural": "electricians",
+   "flagged": "soft",
+   "keywords": [
+    "mcb",
+    "switch",
+    "switchboard",
+    "switch board",
+    "socket",
+    "wiring",
+    "wire",
+    "trip",
+    "tripping",
+    "fuse",
+    "bijli",
+    "extension",
+    "plug",
+    "board",
+    "स्विच",
+    "बिजली",
+    "इन्वर्टर",
+    "mcb girta",
+    "mcb gir"
+   ],
+   "symptoms": [
+    "MCB trips repeatedly",
+    "A socket or switch does not work",
+    "Lights flicker or dim",
+    "Buzzing or warm switchboard",
+    "Tingling when touching an appliance"
+   ],
+   "first_checks": [
+    "A single trip that resets and holds is usually an overload: do not run heavy appliances (AC, geyser, iron, heater) together, and call a pro only if it trips again.",
+    "If an MCB trips, switch off and unplug the devices on that circuit, then reset it once.",
+    "If it holds, plug the devices back one at a time. The one that trips it again is the likely fault, so leave it unplugged.",
+    "Do not keep flipping the MCB back on, and never fit a higher-rating MCB to stop tripping.",
+    "Check extension boards and cords for damage. Do not open switchboards or touch wires."
+   ],
+   "wait_signs": [
+    "One trip while several heavy appliances (AC, geyser, iron, heater) ran together, which reset and held: spread the load and watch it"
+   ],
+   "pro_signs": [
+    "Trips again right after reset, or trips repeatedly",
+    "Any buzzing, warmth, discolouration, burning smell or spark",
+    "Flickering lights across the home",
+    "Damaged or exposed wiring",
+    "Tingling or shocks from appliances or taps"
+   ],
+   "source_ids": [
+    "hpl_mcb",
+    "ca_plug_socket",
+    "dfs_delhi"
+   ]
+  },
+  {
+   "id": "taps_leaks",
+   "name": "Taps and leaks",
+   "trade": "plumber",
+   "trade_plural": "plumbers",
+   "flagged": false,
+   "keywords": [
+    "tap",
+    "faucet",
+    "leak",
+    "leaking",
+    "dripping",
+    "tapak",
+    "tapakna",
+    "pipe",
+    "nal",
+    "नल",
+    "shower",
+    "flush",
+    "seepage",
+    "paani aa raha",
+    "paani nahi aa",
+    "low pressure",
+    "tapakta"
+   ],
+   "symptoms": [
+    "Dripping tap",
+    "Leak under the handle or spout",
+    "Leaking pipe or joint",
+    "Low water pressure",
+    "Shower or flush leaks"
+   ],
+   "first_checks": [
+    "Find where the water shows up: from the spout, under the handle, or under the sink. That tells you the likely part.",
+    "Turn off the isolation valve under the sink or the main supply before touching anything.",
+    "A dripping washer-style tap is usually a worn washer. A leak at the handle is usually an O-ring. Mixer and cartridge taps differ, so check the tap type.",
+    "For low pressure, check whether it is one tap or all, and clean the aerator."
+   ],
+   "wait_signs": [
+    "A slow drip that stops when the isolation valve is shut and is not wetting a wall or floor"
+   ],
+   "pro_signs": [
+    "Water on the wall, ceiling or floor, or damp patches spreading",
+    "A joint or pipe leaking behind a wall",
+    "Still leaking after a new washer, O-ring or cartridge",
+    "Leaks near switches or wiring"
+   ],
+   "source_ids": [
+    "moen_tap"
+   ]
+  },
+  {
+   "id": "drains",
+   "name": "Drains and blocked sinks",
+   "trade": "plumber",
+   "trade_plural": "plumbers",
+   "flagged": false,
+   "keywords": [
+    "drain",
+    "clog",
+    "clogged",
+    "blocked",
+    "choke",
+    "choked",
+    "sink",
+    "jam",
+    "overflow",
+    "nali",
+    "नाली",
+    "gutter",
+    "paani ruk",
+    "slow drain",
+    "paani nahi jaa",
+    "paani nahi nikal"
+   ],
+   "symptoms": [
+    "Slow-draining sink or basin",
+    "Fully blocked sink",
+    "Bad smell from the drain",
+    "Several drains backing up"
+   ],
+   "first_checks": [
+    "Remove visible hair and debris, and clean the stopper or strainer.",
+    "For a slow drain, use a cup plunger with a little water in the sink so it seals.",
+    "Clean the trap under the sink (put a bucket under it first).",
+    "Avoid boiling water on grease, and avoid strong chemical cleaners in old pipes."
+   ],
+   "wait_signs": [
+    "Draining a little faster after cleaning, and no other drain is affected"
+   ],
+   "pro_signs": [
+    "The blockage returns after clearing",
+    "More than one drain is blocked",
+    "A completely blocked drain that a plunger does not move",
+    "Sewage smell or water coming up elsewhere"
+   ],
+   "source_ids": [
+    "kohler_in_drain",
+    "hindware_shower",
+    "hindware_floor"
+   ]
+  },
+  {
+   "id": "pests",
+   "name": "Pests (cockroaches, ants, termites)",
+   "trade": "pest control professional",
+   "trade_plural": "pest control professionals",
+   "flagged": false,
+   "keywords": [
+    "ant",
+    "ants",
+    "bed bug",
+    "bedbug",
+    "chuha",
+    "cockroach",
+    "cockroach aa rahe",
+    "cockroaches",
+    "deemak",
+    "dimak",
+    "flying ants",
+    "hollow",
+    "insect",
+    "keeda",
+    "keede",
+    "makhi",
+    "mosquito",
+    "pest",
+    "rat",
+    "rats",
+    "roach",
+    "sawdust",
+    "termite",
+    "termites",
+    "winged",
+    "काकरोच",
+    "कीड़े",
+    "दीमक"
+   ],
+   "symptoms": [
+    "Cockroaches in the kitchen",
+    "Ants in a line",
+    "Mud tubes or wood dust (termites)",
+    "Rodents",
+    "Bed bugs"
+   ],
+   "first_checks": [
+    "Work out which pest it is. Treatment depends on it.",
+    "Remove food and water sources: store food sealed, fix drips, clean grease and crumbs, and empty bins daily.",
+    "Seal gaps and cracks where they come in, and keep drains clean.",
+    "Use baits or sticky traps to see how big the problem is."
+   ],
+   "wait_signs": [
+    "A few pests after a rainy spell that fade after cleaning and sealing"
+   ],
+   "pro_signs": [
+    "Winged insects appearing in numbers after rain, indoors or near wood",
+    "Wood that sounds hollow when tapped, fine wood dust, or mud tubes along walls (possible termites)",
+    "Termite signs: swarmers, mud tubes, hollow-sounding wood (do not self-treat)",
+    "A growing cockroach or rodent problem after cleaning and baits",
+    "Bed bugs"
+   ],
+   "source_ids": [
+    "psu_pests",
+    "msstate_pests"
+   ]
+  },
+  {
+   "id": "fan",
+   "name": "Ceiling fan",
+   "trade": "electrician",
+   "trade_plural": "electricians",
+   "flagged": false,
+   "keywords": [
+    "fan",
+    "ceiling fan",
+    "pankha",
+    "wobble",
+    "wobbling",
+    "hilta",
+    "hil raha",
+    "fan slow",
+    "fan noise",
+    "पंखा"
+   ],
+   "symptoms": [
+    "Wobbling or shaking",
+    "Rattling or clicking noise",
+    "Runs slowly or hums",
+    "Does not start"
+   ],
+   "first_checks": [
+    "Switch the fan off at the switch and wait for it to stop. Use a stable ladder.",
+    "Tighten the screws on the blade brackets, the downrod and the canopy a little at a time. Do not over-tighten.",
+    "Wipe dust off the blades, and look for a bent or warped blade.",
+    "If it still wobbles, try the blade-balancing clips or weights that fans often come with."
+   ],
+   "wait_signs": [
+    "A small wobble that goes away after tightening and cleaning"
+   ],
+   "pro_signs": [
+    "Wobble persists after tightening and balancing",
+    "Burning smell, sparks, or a hot motor or switch",
+    "A bent blade or loose mount you cannot fix safely",
+    "The fan will not start or the regulator is hot",
+    "A grinding or rumbling noise that continues after the blades and screws are tightened (worn bearing)"
+   ],
+   "source_ids": [
+    "atomberg_fan",
+    "tOH_fan",
+    "fh_fan"
+   ]
+  },
+  {
+   "id": "door_lock",
+   "name": "Digital door lock",
+   "trade": "locksmith or lock technician",
+   "trade_plural": "lock technicians",
+   "flagged": false,
+   "keywords": [
+    "door lock",
+    "digital lock",
+    "smart lock",
+    "keypad",
+    "lock",
+    "darwaza",
+    "fingerprint",
+    "code not working",
+    "ताला"
+   ],
+   "symptoms": [
+    "Keypad does not respond or beeps",
+    "Lock will not open with code, card or fingerprint",
+    "Lock motor is slow or weak",
+    "Low battery warning"
+   ],
+   "first_checks": [
+    "Replace all the batteries with fresh ones, checking the direction. A dead battery is the most common cause of a silent keypad.",
+    "Use the backup: the physical key or the emergency power contacts, as the manual shows. Keep the door open while testing.",
+    "Wipe the keypad, and check the door is aligned so the bolt is not rubbing the frame.",
+    "Check the manual for a reset, and note that a reset may erase saved codes."
+   ],
+   "wait_signs": [
+    "A low-battery warning with the lock still working: change the batteries soon"
+   ],
+   "pro_signs": [
+    "Still dead after fresh batteries",
+    "The bolt is jammed or you are locked out",
+    "Water damage or burnt smell from the lock",
+    "The lock locks or unlocks by itself"
+   ],
+   "source_ids": [
+    "yale_lock"
+   ]
+  },
+  {
+   "id": "lighting",
+   "name": "Lights and bulbs",
+   "trade": "electrician",
+   "trade_plural": "electricians",
+   "flagged": false,
+   "keywords": [
+    "light",
+    "lights",
+    "bulb",
+    "led",
+    "tube light",
+    "tubelight",
+    "flicker",
+    "flickering",
+    "dimmer",
+    "holder",
+    "lamp",
+    "bijli ki light",
+    "बल्ब",
+    "लाइट"
+   ],
+   "symptoms": [
+    "A bulb or LED flickering",
+    "Light dim or buzzing on a dimmer",
+    "Light does not come on",
+    "Lights flicker all over the home"
+   ],
+   "first_checks": [
+    "Switch the light off, let the bulb cool, then reseat it firmly in the holder. A loose bulb or holder is the commonest cause of flicker.",
+    "Try the bulb in another holder, or another bulb in this one, to see which part is at fault.",
+    "On a dimmer, check the bulb says dimmable. Try full brightness: if the flicker stops, the dimmer and bulb are mismatched.",
+    "Do not open fittings or touch wiring."
+   ],
+   "wait_signs": [
+    "One new bulb flickers a little until reseated or replaced, with no heat or smell"
+   ],
+   "pro_signs": [
+    "Several lights flicker or dim together",
+    "Buzzing, a hot or discoloured holder or switch, or a burning smell",
+    "Flicker continues with a different bulb in a different holder",
+    "Sparks"
+   ],
+   "source_ids": [
+    "ledvance_led"
+   ]
+  },
+  {
+   "id": "general",
+   "name": "Other home fault (not in the curated list)",
+   "trade": "technician",
+   "trade_plural": "technicians",
+   "flagged": false,
+   "keywords": [],
+   "symptoms": [
+    "Any other appliance or fitting at home that is not working properly"
+   ],
+   "first_checks": [
+    "Check that it has power: the plug, the switch, the socket and the MCB, and that nothing else on that circuit is tripping.",
+    "Switch it off and unplug it before touching anything, and look at the manual or the maker's support page for the model.",
+    "Try a simple reset or restart if the manual allows it, and check for something obviously blocked, loose or dirty.",
+    "Do not open covers or touch wiring or gas parts."
+   ],
+   "wait_signs": [
+    "A one-off glitch that does not return after a reset"
+   ],
+   "pro_signs": [
+    "It still fails after the power, manual and reset checks",
+    "Any burning smell, heat, sparks, smoke or water near electrics",
+    "You are not sure what is wrong, and it could get worse or cause damage"
+   ],
+   "source_ids": [
+    "dfs_delhi",
+    "tnei_shock"
+   ]
+  }
+ ]
+}

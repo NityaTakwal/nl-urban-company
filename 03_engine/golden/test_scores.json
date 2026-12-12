@@ -1,0 +1,240 @@
+{
+ "relevance": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.343,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.771,
+   "pos_precision": 0.771,
+   "pos_recall": 0.771,
+   "gold_positive": 70,
+   "kappa": 0.675,
+   "verdict": "fail"
+  }
+ },
+ "target_brand": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.5,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.8,
+   "pos_precision": 0.784,
+   "pos_recall": 0.851,
+   "gold_positive": 47,
+   "kappa": 0.66,
+   "verdict": "pass"
+  }
+ },
+ "uc_use_shown": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.7,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.929,
+   "pos_precision": 0.9,
+   "pos_recall": 0.857,
+   "gold_positive": 21,
+   "kappa": 0.828,
+   "verdict": "pass"
+  }
+ },
+ "topic": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.743,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.814,
+   "pos_precision": 0.806,
+   "pos_recall": 0.964,
+   "gold_positive": 56,
+   "kappa": 0.44,
+   "verdict": "pass"
+  }
+ },
+ "post_type": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.229,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.757,
+   "pos_precision": 0.75,
+   "pos_recall": 0.864,
+   "gold_positive": 59,
+   "kappa": 0.706,
+   "verdict": "fail"
+  }
+ },
+ "category": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.429,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.7,
+   "pos_precision": 0.649,
+   "pos_recall": 0.925,
+   "gold_positive": 40,
+   "kappa": 0.639,
+   "verdict": "fail"
+  }
+ },
+ "city": {
+  "denominator": "uc_customer_experience/service_need_or_choice/uc_product_experience/provider_or_investor/uc_app_feedback",
+  "n": 52,
+  "majority_baseline_acc": 0.423,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 52,
+   "acc": 1.0,
+   "pos_precision": 1.0,
+   "pos_recall": 1.0,
+   "gold_positive": 30,
+   "kappa": 1.0,
+   "verdict": "pass"
+  }
+ },
+ "uc_tenure": {
+  "denominator": "uc_customer_experience",
+  "n": 21,
+  "majority_baseline_acc": 0.952,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 21,
+   "acc": 0.762,
+   "pos_precision": 0.0,
+   "pos_recall": 0.0,
+   "gold_positive": 1,
+   "kappa": -0.071,
+   "verdict": "unvalidated"
+  }
+ },
+ "booking_episodes": {
+  "denominator": "uc_customer_experience",
+  "n": 21,
+  "majority_baseline_acc": 0.524,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 21,
+   "acc": 0.714,
+   "pos_precision": 0.8,
+   "pos_recall": 0.8,
+   "gold_positive": 15,
+   "kappa": 0.517,
+   "verdict": "fail"
+  }
+ },
+ "rebook_status": {
+  "denominator": "uc_customer_experience",
+  "n": 21,
+  "majority_baseline_acc": 0.81,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 21,
+   "acc": 0.619,
+   "pos_precision": 0.2,
+   "pos_recall": 0.5,
+   "gold_positive": 4,
+   "kappa": 0.311,
+   "verdict": "unvalidated"
+  }
+ },
+ "no_rebook_reason": {
+  "denominator": "uc_customer_experience",
+  "n": 21,
+  "majority_baseline_acc": 0.905,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 21,
+   "acc": 0.667,
+   "pos_precision": 0.125,
+   "pos_recall": 0.5,
+   "gold_positive": 2,
+   "kappa": 0.23,
+   "verdict": "unvalidated"
+  }
+ },
+ "dissatisfaction_driver": {
+  "denominator": "uc_customer_experience",
+  "n": 21,
+  "majority_baseline_acc": 0.333,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 21,
+   "acc": 0.524,
+   "pos_precision": 0.385,
+   "pos_recall": 0.357,
+   "gold_positive": 14,
+   "kappa": 0.426,
+   "verdict": "fail"
+  }
+ },
+ "planned_vs_reactive": {
+  "denominator": "uc_customer_experience/service_need_or_choice",
+  "n": 45,
+  "majority_baseline_acc": 0.756,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 45,
+   "acc": 0.867,
+   "pos_precision": 0.667,
+   "pos_recall": 0.909,
+   "gold_positive": 11,
+   "kappa": 0.694,
+   "verdict": "fail"
+  }
+ },
+ "need_trigger": {
+  "denominator": "uc_customer_experience/service_need_or_choice",
+  "n": 45,
+  "majority_baseline_acc": 0.778,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 45,
+   "acc": 0.8,
+   "pos_precision": 0.467,
+   "pos_recall": 0.7,
+   "gold_positive": 10,
+   "kappa": 0.553,
+   "verdict": "fail"
+  }
+ },
+ "need_without_uc": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.814,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.857,
+   "pos_precision": 0.615,
+   "pos_recall": 0.615,
+   "gold_positive": 13,
+   "kappa": 0.528,
+   "verdict": "fail"
+  }
+ },
+ "redo_warranty_refund": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.929,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.986,
+   "pos_precision": 1.0,
+   "pos_recall": 0.8,
+   "gold_positive": 5,
+   "kappa": 0.881,
+   "verdict": "unvalidated"
+  }
+ },
+ "same_pro_preference": {
+  "denominator": "all",
+  "n": 70,
+  "majority_baseline_acc": 0.971,
+  "gemini-3.5-flash-lite_v3": {
+   "n": 70,
+   "acc": 0.986,
+   "pos_precision": 1.0,
+   "pos_recall": 0.5,
+   "gold_positive": 2,
+   "kappa": 0.66,
+   "verdict": "unvalidated"
+  }
+ }
+}

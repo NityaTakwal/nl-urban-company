@@ -1,0 +1,5 @@
+# Device-type eval set (Fault Check)
+24 labelled cases in `device.jsonl`. Each pairs a short customer problem with the household device list; the problem text never names the device type, so the answer must use the job record. Most problems are paired (same text, two device types) so verdict or steps should differ.
+Checks: `expected_verdict` (plus `acceptable`), `must_not` regexes (a step wrong for that device type, hard fail), `should` regexes (soft).
+Facts (not re-verified online; taken from the brief): front-load washers have a drain pump filter behind a bottom-front panel, top-loads have none, only an in-drum lint filter (LG India top-load drain page; LG India magazine on filters; Samsung US "Top load washers do not have a pump filter"). Single-door fridges are direct cool, hand defrost; double-door are frost-free, so heavy ice means a fault (Haier India blog "Frost free vs direct cool"). Window AC is one unit, no outdoor unit; split has indoor and outdoor units. Storage geysers need heating time; instant geysers do not (manufacturer pages, not re-checked).
+Labels were written before build 6, blind to the agent code (web/api/agent.py was not read).

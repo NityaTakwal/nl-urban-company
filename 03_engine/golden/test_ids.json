@@ -1,0 +1,282 @@
+[
+{
+"id": "rd_c_mn7o7b8",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_mb8hkif",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_ov5bkrn",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1o22sku",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_neiset3",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_p071loq",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_ny6nv28",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_m2mq23n",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_n54ntdz",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_obkyjpn",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1ojt3c7",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1xww0ai",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_mpn3m7q",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_osghlie",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_o2yoytl",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_19rvegbriqu2r",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_nd196fu",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_n90mix1",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_nrw1do8",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1rarnq4",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1ncvo44",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1lysoi2",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_oc5b8up",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1w1ny6n",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_nxtg6gm",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_ou9ju0f",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_nfrvct4",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_ouxzmaw",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_lx95bfk",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1pgd7h2",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_nl69wia",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1wmybb9",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_n13rlvf",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_pbcc15h",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_o9dadh3",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_o7w9la5",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_oz8f9w6",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1o8bxat",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_c_nq16qdt",
+"stratum": "sr_frame"
+},
+{
+"id": "rd_p_1sshgbe",
+"stratum": "sr_frame"
+},
+{
+"id": "gp_e2080a18-fc4a-4e13-b32b-833caf6bb780",
+"stratum": "uc_store_1_2"
+},
+{
+"id": "gp_3ffe0278-293c-48f8-bf5b-9ece291f9f03",
+"stratum": "uc_store_1_2"
+},
+{
+"id": "gp_bcb7d38c-9187-4115-b218-9bf88093d1b3",
+"stratum": "uc_store_1_2"
+},
+{
+"id": "gp_f07bed21-c9bf-4f26-9dd9-fade299b2699",
+"stratum": "uc_store_1_2"
+},
+{
+"id": "gp_bb2a20aa-b052-46c6-81eb-b8e81a43561f",
+"stratum": "uc_store_1_2"
+},
+{
+"id": "gp_ad937efe-b0cc-443e-a0c3-2457e83ed3a5",
+"stratum": "uc_store_3"
+},
+{
+"id": "gp_166c0ebb-d63a-4992-9313-057cefd74b21",
+"stratum": "uc_store_3"
+},
+{
+"id": "gp_e59153a9-8c71-48ee-b1ea-cf05db4a5174",
+"stratum": "uc_store_3"
+},
+{
+"id": "gp_9d095208-457b-49c5-b171-55bd32477f88",
+"stratum": "uc_store_3"
+},
+{
+"id": "gp_7220117b-00c1-4cb0-9055-fd7d8f1d3ed4",
+"stratum": "uc_store_3"
+},
+{
+"id": "gp_dbd13bd6-671c-4a2e-9b44-246c87a42d3a",
+"stratum": "uc_store_4"
+},
+{
+"id": "gp_5e9672b2-8731-4b91-b634-783f600a65b4",
+"stratum": "uc_store_4"
+},
+{
+"id": "gp_38cbfd7a-91c6-4734-9cc0-e984689d4dab",
+"stratum": "uc_store_4"
+},
+{
+"id": "gp_7f8390c6-3e83-4661-b5d0-c14d22fe5052",
+"stratum": "uc_store_4"
+},
+{
+"id": "gp_2fb97575-7daa-433c-8d75-88da97d3a0c0",
+"stratum": "uc_store_4"
+},
+{
+"id": "gp_056b1aa4-0cd2-4be8-b21a-9262afc77aff",
+"stratum": "uc_store_5"
+},
+{
+"id": "as_14707927206",
+"stratum": "uc_store_5"
+},
+{
+"id": "gp_c957b7f7-3c9f-4209-926c-8c4ac5c50fc9",
+"stratum": "uc_store_5"
+},
+{
+"id": "gp_3c4ebc65-f9da-47d4-96ff-3e5849edf324",
+"stratum": "uc_store_5"
+},
+{
+"id": "gp_90a96a6f-ecec-479c-ba3f-039907fb1f87",
+"stratum": "uc_store_5"
+},
+{
+"id": "rd_p_1ve6vbm",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1jk5079",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_c_mjshr0o",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_c_p1ma911",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1gtctya",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1spvlly",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1rhzvsh",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1qeod27",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1gtcsrh",
+"stratum": "reddit_uc_text"
+},
+{
+"id": "rd_p_1jsa31j",
+"stratum": "reddit_uc_text"
+}
+]

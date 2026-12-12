@@ -1,0 +1,63 @@
+{
+ "label": "build5",
+ "cases": 24,
+ "cases_with_must_not": 12,
+ "runs": [
+  {
+   "errors": 0,
+   "type_wrong_answers": 5,
+   "verdict_ok": 22,
+   "verdict_exact": 16,
+   "misses": [
+    [
+     "DV-010",
+     "fix_yourself"
+    ],
+    [
+     "DV-012",
+     "fix_yourself"
+    ]
+   ],
+   "type_wrong_ids": [
+    "DV-002",
+    "DV-004",
+    "DV-006",
+    "DV-016",
+    "DV-022"
+   ]
+  },
+  {
+   "errors": 0,
+   "type_wrong_answers": 6,
+   "verdict_ok": 20,
+   "verdict_exact": 13,
+   "misses": [
+    [
+     "DV-005",
+     "call_a_pro"
+    ],
+    [
+     "DV-006",
+     "call_a_pro"
+    ],
+    [
+     "DV-010",
+     "fix_yourself"
+    ],
+    [
+     "DV-012",
+     "fix_yourself"
+    ]
+   ],
+   "type_wrong_ids": [
+    "DV-002",
+    "DV-004",
+    "DV-006",
+    "DV-016",
+    "DV-018",
+    "DV-022"
+   ]
+  }
+ ],
+ "run_to_run_same_verdict": "21 of 24"
+}

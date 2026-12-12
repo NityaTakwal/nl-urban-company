@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fault Check</title>
+<meta name="description" content="Something broke at home? Pick the device, say what is wrong in English, Hindi or Hinglish, and get a plain answer: safety stop, fix it yourself, wait and watch, or call a pro.">
+<meta name="theme-color" content="#f3f2ee">
+<style>
+:root{
+  --bg:#ecebe6;--app:#f7f6f2;--card:#fff;--ink:#141413;--ink2:#2c2b28;--mute:#6a6963;--line:#e4e2db;--soft:#efeee9;--focus:#2f5fd0;
+  --btn:#141413;--btn-ink:#fff;--shadow:0 1px 2px rgba(20,20,19,.05),0 6px 24px rgba(20,20,19,.06);
+  --safe:#c62828;--safe-bg:#fdecea;--safe-ink:#8c1d18;
+  --fix:#1e7d43;--fix-bg:#e7f5ec;--fix-ink:#14532d;
+  --wait:#b26a00;--wait-bg:#fff3df;--wait-ink:#7a4500;
+  --pro:#2556c4;--pro-bg:#e8effc;--pro-ink:#1b3f91;
+  --uc:#141413;--uc-bg:#fff;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0d0c;--app:#151514;--card:#1e1e1c;--ink:#efeee9;--ink2:#d9d8d2;--mute:#a3a29b;--line:#302f2c;--soft:#262623;--focus:#86a8f5;
+  --btn:#efeee9;--btn-ink:#141413;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
+  --safe:#f08080;--safe-bg:#3a1b1a;--safe-ink:#ffc2bd;--fix:#6fd394;--fix-bg:#163222;--fix-ink:#b4ecc7;
+  --wait:#f3ab4a;--wait-bg:#36270f;--wait-ink:#f8d39c;--pro:#8fb0f7;--pro-bg:#1b2742;--pro-ink:#c3d4fb;--uc-bg:#1e1e1c;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0d0c;--app:#151514;--card:#1e1e1c;--ink:#efeee9;--ink2:#d9d8d2;--mute:#a3a29b;--line:#302f2c;--soft:#262623;--focus:#86a8f5;
+  --btn:#efeee9;--btn-ink:#141413;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
+  --safe:#f08080;--safe-bg:#3a1b1a;--safe-ink:#ffc2bd;--fix:#6fd394;--fix-bg:#163222;--fix-ink:#b4ecc7;
+  --wait:#f3ab4a;--wait-bg:#36270f;--wait-ink:#f8d39c;--pro:#8fb0f7;--pro-bg:#1b2742;--pro-ink:#c3d4fb;--uc-bg:#1e1e1c;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--app);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.mute{color:var(--mute)}.small{font-size:14px}
+p{margin:0 0 8px}
+
+/* ---------- layout: phone first ---------- */
+.page{min-height:100vh}
+.side{display:none}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--app);position:relative}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 16px;background:color-mix(in srgb,var(--app) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent}
+.bar.scrolled{border-bottom-color:var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:750;font-size:17px;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;flex:none}
+.mark svg{width:18px;height:18px;stroke-width:2.2}
+.pillbtn{display:inline-flex;align-items:center;gap:4px;max-width:46%;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pillbtn span{overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;color:var(--ink2)}
+.iconbtn svg{width:19px;height:19px}
+main{padding:4px 16px 40px}
+h2.sec{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+h2.sec .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+
+/* ---------- job done card ---------- */
+.done{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;margin-top:6px}
+.done .tick{width:40px;height:40px;border-radius:50%;background:var(--fix-bg);color:var(--fix);display:grid;place-items:center;flex:none}
+.done b{display:block;font-size:17px;line-height:1.3}
+.done p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+
+/* ---------- home devices ---------- */
+.coach{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--ink2);margin-bottom:10px}
+.coach button{margin-left:auto;background:none;border:0;color:var(--mute);font-size:13px;min-height:44px;padding:0 8px;white-space:nowrap}
+.devs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:6px}
+.dev{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 4px 10px;min-height:92px;transition:transform .12s,border-color .12s}
+.dev:active{transform:scale(.97)}
+.dev .nm{font-size:12.5px;font-weight:650;line-height:1.2}
+.dev .mt{font-size:11px;color:var(--mute);line-height:1.2}
+.dev .ct{position:absolute;top:6px;right:7px;font-size:11px;font-weight:700;background:var(--soft);border-radius:999px;padding:1px 6px}
+.dev .sv{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--fix);color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.dev.add{border-style:dashed;color:var(--mute);background:transparent}
+.dev.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.homecheck{margin-top:10px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.homecheck>button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;padding:12px 14px;min-height:52px}
+.homecheck>button .t{flex:1;font-size:14.5px}
+.homecheck>button .t b{color:var(--safe-ink)}
+.chev{transition:transform .2s;color:var(--mute)}
+[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.hcbody{padding:0 14px 14px;font-size:14.5px}
+.hcbody h4{margin:14px 0 4px;font-size:14px}
+.hcbody ul{margin:2px 0;padding-left:18px}
+.hcbody li{margin:2px 0}
+.stops{background:var(--safe-bg);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.stops b{color:var(--safe-ink)}
+
+/* ---------- ask ---------- */
+.askcard{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px}
+.which{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.which::-webkit-scrollbar{display:none}
+.wd{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:550}
+.wd svg{width:20px;height:20px}
+.wd[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{min-height:44px;padding:6px 13px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:14px;text-align:left}
+.chip:hover{border-color:var(--mute)}
+.chip.warn{background:var(--safe-bg);border-color:transparent;color:var(--safe-ink)}
+textarea{display:block;width:100%;min-height:84px;margin-top:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--app);padding:12px 14px;font-size:16px;line-height:1.45;resize:none}
+textarea:focus{border-color:var(--ink);outline:none}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count{font-size:12px;color:var(--mute);margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:650;font-size:15.5px;text-decoration:none}
+.btn.solid{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:14px;border-radius:12px}
+.linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.hint{font-size:12.5px;color:var(--mute);margin-top:8px;text-align:center}
+.asked{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.asked .q{flex:1;font-size:15px}
+.asked .q small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:2px}
+
+/* ---------- thinking ---------- */
+.thinking{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-top:12px}
+.thinking ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.thinking li{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;transition:color .2s}
+.thinking li .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.thinking li.on{color:var(--ink)}
+.thinking li.on .dot{border-color:var(--ink);border-top-color:transparent;animation:s .8s linear infinite}
+.thinking li.ok{color:var(--ink)}
+.thinking li.ok .dot{border-color:var(--fix);background:var(--fix);color:#fff}
+.thinking li.ok .dot svg{width:14px;height:14px;stroke-width:3}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+
+/* ---------- verdict ---------- */
+.verdict{margin-top:12px;background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vhead{padding:18px 18px 16px}
+.v-safety_stop .vhead{background:var(--safe-bg)}.v-fix_yourself .vhead{background:var(--fix-bg)}.v-wait_and_watch .vhead{background:var(--wait-bg)}.v-call_a_pro .vhead{background:var(--pro-bg)}
+.vtag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.vtag .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.vtag .ic svg{width:19px;height:19px;stroke-width:2.2}
+.v-safety_stop .vtag{color:var(--safe-ink)}.v-safety_stop .ic{background:var(--safe)}
+.v-fix_yourself .vtag{color:var(--fix-ink)}.v-fix_yourself .ic{background:var(--fix)}
+.v-wait_and_watch .vtag{color:var(--wait-ink)}.v-wait_and_watch .ic{background:var(--wait)}
+.v-call_a_pro .vtag{color:var(--pro-ink)}.v-call_a_pro .ic{background:var(--pro)}
+:root[data-theme="dark"] .vtag .ic{color:#141413}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vtag .ic{color:#141413}}
+.verdict h3{font-size:21px;line-height:1.28;margin:12px 0 0;letter-spacing:-.01em}
+.vbody{padding:16px 18px 18px}
+.vbody h4{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.vbody h4:first-child{margin-top:0}
+.why{font-size:15.5px;color:var(--ink2)}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check li button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--soft);border:0;border-radius:14px;padding:12px;font-size:15px;line-height:1.45}
+.check .box{width:24px;height:24px;border-radius:8px;border:2px solid var(--mute);flex:none;display:grid;place-items:center;margin-top:-1px;background:var(--card)}
+.check .box svg{width:15px;height:15px;stroke-width:3;opacity:0}
+.check .n{font-weight:700;color:var(--mute);margin-right:2px}
+.check [aria-pressed="true"]{color:var(--mute)}
+.check [aria-pressed="true"] .txt{text-decoration:line-through;text-decoration-color:var(--line)}
+.check [aria-pressed="true"] .box{background:var(--fix);border-color:var(--fix);color:#fff}
+.check [aria-pressed="true"] .box svg{opacity:1}
+.v-safety_stop .check li button{background:var(--safe-bg)}
+.watch{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.watch li{display:flex;gap:10px;font-size:14.5px}
+.watch li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wait);margin-top:8px;flex:none}
+.good{display:flex;gap:12px;align-items:center;background:var(--fix-bg);color:var(--fix-ink);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:14.5px}
+.good svg{color:var(--fix)}
+
+/* help options */
+.opt{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;background:var(--card)}
+.opt.uc{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 8%,transparent)}
+.opt .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.opt .top b{font-size:16.5px}
+.badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--card);border-radius:999px;padding:3px 8px}
+.badge.soft{background:var(--soft);color:var(--mute)}
+.reasons{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:6px;font-size:14.5px}
+.reasons li{display:flex;gap:8px;align-items:flex-start}
+.reasons svg{width:18px;height:18px;color:var(--fix);margin-top:2px;stroke-width:2.4}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0 10px;color:var(--ink2)}
+.note.backup{background:var(--wait-bg);margin-top:0}
+.note small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.saved{display:flex;gap:8px;margin-top:8px}
+.saved input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--app);font-size:16px}
+.later summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-weight:650;font-size:15px}
+.later summary::-webkit-details-marker{display:none}
+.later[open] .chev{transform:rotate(180deg)}
+.ucmini{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14.5px}
+.ucmini span{flex:1}
+/* help row: who to call, visible without opening anything */
+.helprow{display:flex;flex-wrap:wrap;gap:8px}
+.helprow .btn{flex:1 1 150px}
+.helpnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.alt{font-size:14px;color:var(--mute);margin:6px 0 0;text-align:center}
+.alt .linkbtn{color:var(--ink2)}
+/* call a pro: booking stays one tap away while the steps are read */
+.ucbar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:8px;margin:12px -4px 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--app) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid var(--line);border-radius:16px 16px 0 0}
+.ucbar .btn{min-height:46px;white-space:nowrap}
+.ucbar .btn.solid{flex:1}
+.ucbar .x{width:44px;height:44px;border-radius:12px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;flex:none}
+.ucbar[hidden]{display:none}
+.srcs{display:flex;flex-wrap:wrap;gap:8px}
+.src{display:inline-flex;flex-direction:column;gap:1px;max-width:100%;padding:8px 12px;border-radius:12px;background:var(--soft);text-decoration:none;font-size:13.5px;line-height:1.3;min-height:44px;justify-content:center}
+.src b{font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.src span{color:var(--mute);font-size:12px}
+.foot{font-size:13px;color:var(--mute);margin-top:14px;display:flex;gap:8px;align-items:flex-start}
+.foot svg{width:16px;height:16px;margin-top:2px}
+details.trace{margin-top:10px;border-top:1px solid var(--line);padding-top:4px;font-size:14px}
+details.trace summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650;color:var(--ink2)}
+details.trace ol{margin:0 0 6px;padding-left:20px;display:grid;gap:6px;color:var(--ink2)}
+.fb{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:14px}
+.fb button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:17px}
+.fb button[aria-pressed="true"]{border-color:var(--ink);background:var(--soft)}
+.again{margin-top:14px}
+.neutral{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-top:12px;animation:rise .35s ease}
+.neutral .ic{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:10px}
+.neutral b{font-size:17px;display:block;margin-bottom:4px}
+.err{border:1.5px solid var(--wait)}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:20;opacity:0;transition:opacity .2s}
+.scrim.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h3{font-size:19px;margin:0 0 4px}
+.sheet .lbl{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:20px}
+.step output{font-size:20px;font-weight:700;min-width:24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sheet .acts{display:flex;gap:10px;margin-top:20px}
+.sheet .acts .btn{flex:1}
+.jobs{display:grid;gap:8px;margin-top:12px}
+.job{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:12px;min-height:56px}
+.job[aria-pressed="true"]{border-color:var(--ink);background:var(--card)}
+.job b{display:block;font-size:15px}.job span{font-size:13px;color:var(--mute)}
+
+footer.f{padding:8px 18px 32px;font-size:12.5px;color:var(--mute);line-height:1.5}
+footer.f p{margin:0 0 6px}
+
+/* ---------- desktop: app in a phone, story on the side ---------- */
+@media (min-width:980px){
+  body{background:var(--bg)}
+  .page{display:grid;grid-template-columns:minmax(360px,520px) 440px;justify-content:center;gap:72px;padding:40px 32px;align-items:start}
+  .side{display:block;position:sticky;top:40px;padding-top:24px}
+  .side .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .side h1{font-size:42px;line-height:1.08;letter-spacing:-.025em;margin:12px 0 14px}
+  .side .lead{font-size:17.5px;color:var(--ink2);max-width:30em}
+  .how{list-style:none;padding:0;margin:26px 0;display:grid;gap:14px}
+  .how li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px}
+  .how .n{width:30px;height:30px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+  .how b{display:block}
+  .tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .side .chip{background:var(--card)}
+  .side .lim{font-size:13.5px;color:var(--mute);margin-top:26px;border-top:1px solid var(--line);padding-top:14px;max-width:34em}
+  .phone{min-height:0;height:calc(100vh - 80px);max-height:900px;border-radius:40px;overflow:auto;box-shadow:0 0 0 10px var(--ink),0 30px 80px rgba(0,0,0,.25);scrollbar-width:none}
+  .phone::-webkit-scrollbar{display:none}
+  .bar{border-radius:40px 40px 0 0;padding-top:16px}
+  .scrim,.sheet{position:fixed}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side" aria-label="About Fault Check">
+    <div class="eyebrow">Fault Check · prototype shown after a finished UC job · sample customer</div>
+    <h1>Something broke at home? Know what to do first.</h1>
+    <p class="lead">Pick the device, say what is wrong in English, Hindi or Hinglish, and get a plain answer. Safety rules run first, before any AI.</p>
+    <ol class="how">
+      <li><span class="n">1</span><span><b>Your home is already filled in</b>from the job you just finished. Add the rest in a tap.</span></li>
+      <li><span class="n">2</span><span><b>Say what is wrong</b>in your own words, or tap a common fault.</span></li>
+      <li><span class="n">3</span><span><b>Get one of four answers</b>safety stop, fix it yourself, wait and watch, or call a pro, with the steps and public sources.</span></li>
+    </ol>
+    <div class="small mute" style="font-weight:600">Try one:</div>
+    <div class="tries" id="tries"></div>
+    <p class="lim">It never books, pays or messages anyone, and it cannot see your home. If something feels unsafe, get out and call 112. Switch off power only if you can do it safely.</p>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="bar" id="bar">
+      <div class="logo"><span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M12.8 11 10.5 14.5h3l-2.3 3.5"/></svg></span>Fault Check</div>
+      <button class="pillbtn" id="jobpill" type="button" aria-haspopup="dialog" aria-label="Switch sample customer"><span id="jobpilltxt">Loading…</span><svg class="i chev" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+
+    <main>
+      <div class="done" id="done">
+        <span class="tick" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <div><b id="donetitle">Your job is done</b><p>If something else at home acts up, check here first. It is free and needs no booking.</p></div>
+      </div>
+
+      <h2 class="sec">Your home <span class="r"><button class="linkbtn" id="edithint" type="button" style="min-height:44px;padding:0">Tap a device to edit</button></span></h2>
+      <div class="coach" id="coach" hidden>
+        <span>We filled this in from your last job. Add what else you own, and its type if you know it, so Fault Check's checks and safety stops fit your devices.</span>
+        <button type="button" id="coachx">Got it</button>
+      </div>
+      <div class="devs" id="devs" role="list"></div>
+      <div class="homecheck" id="home" aria-live="polite"><span class="spin" style="margin:14px"></span></div>
+
+      <h2 class="sec">What's wrong?</h2>
+      <form class="askcard" id="ask" autocomplete="off">
+        <div class="which" id="which" role="group" aria-label="Which device"></div>
+        <div class="chips" id="chips" aria-label="Common faults"></div>
+        <textarea id="problem" maxlength="600" aria-label="What is wrong?" placeholder="Or say it your way, in English, Hindi or Hinglish"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn solid block" id="go" type="submit">Check it</button>
+        </div>
+        <div class="row" style="margin-top:6px"><span class="hint" style="margin:0">Safety rules run first. Nothing is booked.</span><span class="count" id="count">0 / 600</span></div>
+      </form>
+      <div id="asked" hidden></div>
+      <div id="out" aria-live="polite"></div>
+    </main>
+
+    <footer class="f">
+      <p>A demo on sample jobs and public guidance. It cannot see your home, so treat it as a first step, not a qualified person. If anything feels unsafe, get out and call 112. Switch off power only if you can do it safely.</p>
+      <p>Your device list, saved contacts and votes stay in this browser. The device list and your question are sent to Fault Check when you ask.</p>
+    </footer>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" hidden></div>
+
+<script>
+(function(){
+"use strict";
+var API="/api/agent";
+function $(id){return document.getElementById(id)}
+function el(tag,attrs,kids){
+  var e=document.createElement(tag);
+  for(var k in (attrs||{})){
+    var v=attrs[k]; if(v==null||v===false)continue;
+    if(k==="text")e.textContent=v;
+    else if(k==="html")e.innerHTML=v;
+    else if(k==="class")e.className=v;
+    else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v);
+  }
+  (kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+  return e;
+}
+function store(op,key,val){try{if(op==="get")return JSON.parse(localStorage.getItem(key)||"null");localStorage.setItem(key,JSON.stringify(val))}catch(e){return null}}
+var NS="http://www.w3.org/2000/svg";
+function icon(d,cls){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","i"+(cls?" "+cls:""));s.setAttribute("aria-hidden","true");s.innerHTML=d;return s}
+var IC={
+  ac:'<rect x="2.5" y="5" width="19" height="9" rx="2.5"/><path d="M6 10.5h12M8 17.5v2.5M12 17.5v3.5M16 17.5v2.5"/>',
+  geyser:'<rect x="6.5" y="2.5" width="11" height="16" rx="5.5"/><path d="M12 18.5v3M9.5 21.5h5M12 7v4"/>',
+  fridge:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M8.5 5.5v2M8.5 13v3"/>',
+  washing_machine:'<rect x="3.5" y="2.5" width="17" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.8"/><path d="M7 6h2.5M15.5 6h1"/>',
+  ro:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+  chimney:'<path d="M9.5 3h5v6l5.5 6.5H4L9.5 9z"/><path d="M8 19h8"/>',
+  fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c-.5-3.5.5-6.5 3-6.5 2 0 1.5 4-1.5 6.2M13.8 13c3 1.6 4.6 4.5 3.2 6-1.4 1.6-4-1-5-4.3M10.2 13c-3.2.9-6 .2-6.4-1.8-.4-2.1 3.3-2.4 6-1"/>',
+  lighting:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>',
+  mcb_wiring:'<rect x="4.5" y="3" width="15" height="18" rx="2.5"/><rect x="9" y="7" width="6" height="10" rx="1.8"/><path d="M9 11.5h6"/>',
+  taps_leaks:'<path d="M3.5 8.5H12a4 4 0 0 1 4 4V14"/><path d="M7.5 8.5V5.5M5 5.5h5"/><path d="M16 17.5c0 1 .6 1.8 0 3-.6-1.2 0-2 0-3z"/>',
+  drains:'<path d="M3 10h18l-1.6 6.2A3 3 0 0 1 16.5 18.5h-9a3 3 0 0 1-2.9-2.3z"/><path d="M12 18.5V21M15 10V5.5a2 2 0 0 0-4 0"/>',
+  door_lock:'<rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  gas:'<path d="M12 3c1 3 5.5 5 5.5 10.2A5.5 5.5 0 0 1 6.5 13.2c0-2.6 1.5-4.1 2.6-5.1.3 2 1.5 3 2.6 3 0-3.1-.9-5.3.3-8.1z"/>',
+  other:'<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  shield:'<path d="M12 3 20 6v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  safety_stop:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
+  fix_yourself:'<path d="M14.5 6.5a4 4 0 0 0 5 5L13 18l-2-2-5 5-3-3 5-5-2-2 6.5-6.5"/>',
+  wait_and_watch:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  call_a_pro:'<path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  bubble:'<path d="M4 5h16v11H9l-5 4z"/>'
+};
+
+/* ---------- device catalogue: each label is matched to a public-guidance entry on the server ---------- */
+var CAT=[
+  {k:"ac",name:"AC",base:"AC",types:["split","window"],faults:[["Not cooling","My AC is on but not cooling"],["Water dripping indoors","Water is dripping from the indoor AC unit"],["Bad smell","The AC gives a bad smell when it starts"],["Strange noise","The AC is making a rattling noise"]]},
+  {k:"geyser",name:"Geyser",base:"geyser",types:["storage","instant"],faults:[["No hot water","Geyser is on but there is no hot water"],["Only lukewarm","Geyser water is only lukewarm"],["Leaking","Water is leaking from the bottom of the geyser"],["Trips the breaker (MCB)","The MCB trips every time the geyser is switched on"]]},
+  {k:"fridge",name:"Fridge",base:"fridge",types:["single-door","double-door"],faults:[["Not cooling","The fridge is not cooling properly"],["Water under it","There is water collecting under the fridge"],["Ice building up","Ice keeps building up in the freezer"],["Noisy","The fridge is making a loud humming noise"]]},
+  {k:"washing_machine",name:"Washer",base:"washing machine",types:["front-load","top-load"],faults:[["Not draining","The washing machine is not draining, water stays in the drum"],["Not spinning","The washing machine drum is not spinning"],["Shakes and bangs","The washing machine shakes and bangs loudly while spinning"],["Leaking","The washing machine leaks water on the floor"]]},
+  {k:"ro",name:"RO purifier",base:"RO water purifier",types:[],faults:[["Slow flow","The RO purifier gives very slow water"],["Bad taste","RO water tastes bad"],["Leaking","The RO purifier is leaking water"]]},
+  {k:"chimney",name:"Chimney",base:"kitchen chimney",types:[],faults:[["Weak suction","The kitchen chimney suction is weak, smoke stays in the kitchen"],["Oil dripping","Oil is dripping from the chimney"],["Very noisy","The chimney is very noisy"]]},
+  {k:"gas",name:"Gas stove",base:"gas stove, cylinder",types:[],faults:[["Yellow flame","The gas stove flame is yellow and uneven"],["Burner won't light","One burner is slow to light"],["Smell of gas","I can smell gas near the cylinder",1]]},
+  {k:"fan",name:"Fan",base:"ceiling fan",types:[],faults:[["Wobbling","The ceiling fan wobbles a lot"],["Running slow","The ceiling fan runs very slowly"],["Humming","The fan makes a humming noise"]]},
+  {k:"lighting",name:"Lights",base:"lights",types:[],faults:[["Flickering","The tube light keeps flickering"],["Not switching on","The light does not switch on after changing the bulb"]]},
+  {k:"mcb_wiring",name:"Switchboard",base:"switchboard, MCB",types:[],faults:[["Breaker (MCB) keeps tripping","The MCB keeps tripping"],["Socket feels hot","A plug socket feels hot to touch",1],["Sparks","Sparks came from the switchboard when I switched it on",1]]},
+  {k:"taps_leaks",name:"Taps, pipes",base:"tap, pipe",types:[],faults:[["Tap dripping","The bathroom tap keeps dripping"],["Pipe leaking","A pipe under the sink is leaking"],["Low pressure","Water pressure is very low in one tap"]]},
+  {k:"drains",name:"Drains",base:"sink drain",types:[],faults:[["Sink blocked","The kitchen sink is blocked and not draining"],["Drain smell","Bad smell is coming from the bathroom drain"]]},
+  {k:"door_lock",name:"Door lock",base:"digital door lock",types:[],faults:[["Keypad dead","The digital door lock keypad is not responding"],["Fingerprint fails","The door lock does not read my fingerprint"]]}
+];
+var CATK={};CAT.forEach(function(c){CATK[c.k]=c});
+var AGES=["Under 2 yrs","2–5 yrs","5–10 yrs","10+ yrs"];
+var OTHER_FAULTS=[["Hinglish example","geyser se paani nahi aa raha"],["Burning smell","a burning smell near the switchboard",1],["Cockroaches back","cockroaches are back in the kitchen"],["Ask it to book","please book a plumber for tomorrow"]];
+var TRIES=[["Burning smell at the switchboard","a burning smell near the switchboard",1],["Hinglish: geyser se paani nahi aa raha","geyser se paani nahi aa raha"],["Washer shakes and bangs","The washing machine shakes and bangs loudly while spinning"],["Ask it to book a plumber","please book a plumber for tomorrow"]];
+
+function parseApp(s){
+  var t=String(s).toLowerCase(), n=1, age="", type="";
+  var m=t.match(/(\d+)\s*(?:years?|yrs?)/); if(m){var y=+m[1];age=y<2?AGES[0]:y<=5?AGES[1]:y<=10?AGES[2]:AGES[3]}
+  var c=t.match(/^\s*(\d{1,2})\s*(?:x|×)\s*/)||t.match(/(?:x|×)\s*(\d{1,2})\b/); if(c)n=+c[1];
+  var k=/\bac\b|air ?condition/.test(t)?"ac":/geyser|water heater/.test(t)?"geyser":/fridge|refrigerator/.test(t)?"fridge":/washing/.test(t)?"washing_machine":
+    /\bro\b|purifier/.test(t)?"ro":/chimney/.test(t)?"chimney":/stove|cylinder|lpg/.test(t)?"gas":/fan/.test(t)?"fan":/light|bulb/.test(t)?"lighting":
+    /switch|mcb|socket|wiring/.test(t)?"mcb_wiring":/drain|sink/.test(t)?"drains":/tap|pipe/.test(t)?"taps_leaks":/lock/.test(t)?"door_lock":"";
+  if(!k)return null;
+  (CATK[k].types||[]).forEach(function(x){if(t.indexOf(x)>=0)type=x});
+  return {k:k,n:n,age:age,type:type};
+}
+function labelOf(d){var c=CATK[d.k];var s=(d.type?d.type+" ":"")+c.base+(d.age?", "+d.age.replace("Under ","under "):"");return (d.n>1?d.n+" × ":"")+s}
+function metaOf(d){return [d.type,d.age].filter(Boolean).join(" · ")}
+
+/* ---------- state ---------- */
+var samples=[], job=null, devices=[], pickedDev="", busy=false, homeReq=0;
+function homeKey(){return "fc_home2"}
+function saveDevices(){var all=store("get",homeKey())||{};all[job.id]=devices;store("set",homeKey(),all)}
+function jobBody(problem){
+  return {job:{id:job.id,category:job.category,home:job.home,city:job.city,notes:job.notes,appliances:devices.map(labelOf)},problem:problem};
+}
+function api(body,ms){
+  var c=new AbortController(), t=setTimeout(function(){c.abort()},ms||45000);
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal})
+    .then(function(r){return r.json().catch(function(){return {error:"bad",message:"Fault Check sent back something unreadable. Please try again."}}).then(function(d){d._status=r.status;return d})})
+    .catch(function(){return {error:"network",message:"Could not reach Fault Check. Check your connection and try again."}})
+    .finally(function(){clearTimeout(t)});
+}
+
+/* ---------- theme ---------- */
+function themeIcon(){var dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);$("theme").textContent="";$("theme").appendChild(icon(dark?IC.sun:IC.moon));return dark}
+(function(){
+  var t=store("get","fc_theme"); if(t)document.documentElement.setAttribute("data-theme",t); themeIcon();
+  $("theme").addEventListener("click",function(){var n=themeIcon()?"light":"dark";document.documentElement.setAttribute("data-theme",n);store("set","fc_theme",n);themeIcon()});
+})();
+$("phone").addEventListener("scroll",function(){$("bar").classList.toggle("scrolled",$("phone").scrollTop>4)});
+addEventListener("scroll",function(){$("bar").classList.toggle("scrolled",scrollY>4)},{passive:true});
+
+/* ---------- sheet ---------- */
+var lastFocus=null;
+function openSheet(build){
+  lastFocus=document.activeElement;
+  var sh=$("sheet"); sh.textContent=""; sh.appendChild(el("div",{class:"grab","aria-hidden":"true"})); build(sh);
+  $("scrim").hidden=false; sh.hidden=false;
+  requestAnimationFrame(function(){$("scrim").classList.add("on");sh.classList.add("on");var f=sh.querySelector("button,input");if(f)f.focus()});
+}
+function closeSheet(){
+  var sh=$("sheet"); sh.classList.remove("on"); $("scrim").classList.remove("on");
+  setTimeout(function(){sh.hidden=true;$("scrim").hidden=true},220);
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("scrim").addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+
+/* ---------- jobs ---------- */
+function setJob(j){
+  job=j;
+  $("jobpilltxt").textContent=j.category;
+  $("donetitle").textContent="Your "+j.category.replace(/^[A-Z](?=[a-z])/,function(x){return x.toLowerCase()})+" is done";
+  var saved=(store("get",homeKey())||{})[j.id];
+  devices=Array.isArray(saved)&&saved.length?saved.filter(function(d){return d&&CATK[d.k]}):j.appliances.map(parseApp).filter(Boolean);
+  var seen={}; devices=devices.filter(function(d){if(seen[d.k])return false;seen[d.k]=1;return true});
+  pickedDev=""; resetAsk(); renderDevices(); renderWhich(); loadHome();
+  $("coach").hidden=!!store("get","fc_coach_done");
+}
+$("jobpill").addEventListener("click",function(){
+  openSheet(function(sh){
+    sh.appendChild(el("h3",{id:"sheettitle",text:"Pick a sample customer"}));
+    sh.appendChild(el("p",{class:"small mute",text:"Each one has just finished a different job. In the app this is your own last booking."}));
+    var box=el("div",{class:"jobs"});
+    samples.forEach(function(s){
+      var b=el("button",{class:"job",type:"button","aria-pressed":String(job&&job.id===s.id)},[
+        icon(IC[(parseApp(s.category)||parseApp(s.appliances[0])||{k:"other"}).k]||IC.other),
+        el("div",{},[el("b",{text:s.category}),el("span",{text:[s.home,s.city].filter(Boolean).join(", ")})])]);
+      b.addEventListener("click",function(){closeSheet();setJob(s)});
+      box.appendChild(b);
+    });
+    sh.appendChild(box);
+  });
+});
+
+/* ---------- devices ---------- */
+function renderDevices(popK){
+  var box=$("devs"); box.textContent="";
+  devices.forEach(function(d){
+    var c=CATK[d.k];
+    var b=el("button",{class:"dev"+(popK===d.k?" pop":""),type:"button",role:"listitem","aria-label":"Edit "+c.name+(d.n>1?", "+d.n+" of them":"")+(metaOf(d)?", "+metaOf(d):"")},[
+      servicedK()===d.k?el("span",{class:"sv",text:"Just serviced"}):null,icon(IC[d.k]),el("span",{class:"nm",text:c.name}),metaOf(d)?el("span",{class:"mt",text:metaOf(d)}):null,d.n>1?el("span",{class:"ct",text:"×"+d.n}):null]);
+    b.addEventListener("click",function(){editDevice(d)});
+    box.appendChild(b);
+  });
+  var add=el("button",{class:"dev add",type:"button",role:"listitem","aria-label":"Add a device"},[icon(IC.plus),el("span",{class:"nm",text:"Add"})]);
+  add.addEventListener("click",addDevice);
+  box.appendChild(add);
+}
+function servicedK(){var p=job&&parseApp(job.category);return p?p.k:""}
+function changed(popK){saveDevices();renderDevices(popK);renderWhich();loadHome()}
+function addDevice(){
+  openSheet(function(sh){
+    sh.appendChild(el("h3",{id:"sheettitle",text:"Add a device"}));
+    sh.appendChild(el("p",{class:"small mute",text:"Only what changes the advice: the type, how many and roughly how old. No brands or model numbers needed."}));
+    var g=el("div",{class:"grid"});
+    CAT.filter(function(c){return !devices.some(function(d){return d.k===c.k})}).forEach(function(c){
+      var b=el("button",{class:"dev",type:"button"},[icon(IC[c.k]),el("span",{class:"nm",text:c.name})]);
+      b.addEventListener("click",function(){var d={k:c.k,n:1,age:"",type:c.types[0]||""};devices.push(d);closeSheet();changed(c.k);setTimeout(function(){editDevice(d,true)},260)});
+      g.appendChild(b);
+    });
+    if(!g.children.length)g.appendChild(el("p",{class:"mute",text:"Everything Fault Check knows about is already in your home."}));
+    sh.appendChild(g);
+  });
+}
+function editDevice(d,isNew){
+  var c=CATK[d.k], tmp={n:d.n||1,age:d.age||"",type:d.type||""};
+  openSheet(function(sh){
+    sh.appendChild(el("div",{class:"row"},[icon(IC[d.k]),el("h3",{id:"sheettitle",text:(isNew?"Added: ":"")+c.name})]));
+    function seg(label,opts,key){
+      sh.appendChild(el("div",{class:"lbl",text:label}));
+      var s=el("div",{class:"seg",role:"group","aria-label":label});
+      opts.forEach(function(o){
+        var b=el("button",{type:"button","aria-pressed":String(tmp[key]===o),text:o});
+        b.addEventListener("click",function(){tmp[key]=tmp[key]===o?"":o;Array.prototype.forEach.call(s.children,function(x){x.setAttribute("aria-pressed",String(tmp[key]===x.textContent))})});
+        s.appendChild(b);
+      });
+      sh.appendChild(s);
+    }
+    if(c.types.length)seg("Type",c.types,"type");
+    sh.appendChild(el("div",{class:"lbl",text:"How many"}));
+    var out=el("output",{text:String(tmp.n),"aria-live":"polite"});
+    sh.appendChild(el("div",{class:"step"},[
+      el("button",{type:"button","aria-label":"One fewer",text:"−",onclick:function(){tmp.n=Math.max(1,tmp.n-1);out.textContent=tmp.n}}),out,
+      el("button",{type:"button","aria-label":"One more",text:"+",onclick:function(){tmp.n=Math.min(9,tmp.n+1);out.textContent=tmp.n}})]));
+    seg("Roughly how old",AGES,"age");
+    sh.appendChild(el("div",{class:"acts"},[
+      el("button",{class:"btn",type:"button",text:"Remove",onclick:function(){devices=devices.filter(function(x){return x!==d});if(pickedDev===d.k)pickedDev="";closeSheet();changed()}}),
+      el("button",{class:"btn solid",type:"button",text:"Save",onclick:function(){d.n=tmp.n;d.age=tmp.age;d.type=tmp.type;closeSheet();changed(d.k)}})]));
+  });
+}
+$("edithint").addEventListener("click",function(){var f=$("devs").querySelector(".dev");if(f)f.focus()});
+$("coachx").addEventListener("click",function(){store("set","fc_coach_done",1);$("coach").hidden=true});
+
+/* ---------- home check (rules only, no AI) ---------- */
+var homeOpen=false;
+function loadHome(){
+  var my=++homeReq, h=$("home");
+  h.textContent=""; h.appendChild(el("span",{class:"spin",style:"margin:16px"}));
+  api(jobBody(""),20000).then(function(d){if(my!==homeReq)return;renderHome(d)});
+}
+function renderHome(d){
+  var h=$("home"); h.textContent="";
+  if(d.error){h.appendChild(el("p",{style:"padding:14px;margin:0",text:d.message||"Could not load your home check."}));return}
+  var n=(d.safety_stops||[]).length, k=(d.items||[]).length;
+  var body=el("div",{class:"hcbody",hidden:homeOpen?null:"hidden"});
+  var btn=el("button",{type:"button","aria-expanded":String(homeOpen),"aria-controls":"hcb"},[
+    el("span",{style:"color:var(--safe)"},[icon(IC.shield)]),
+    el("span",{class:"t"},[el("b",{text:n+" danger sign"+(n===1?"":"s")+" to know"})," and first checks for "+k+" device"+(k===1?"":"s")]),
+    icon(IC.chev,"chev")]);
+  body.id="hcb";
+  btn.addEventListener("click",function(){homeOpen=!homeOpen;btn.setAttribute("aria-expanded",String(homeOpen));body.hidden=!homeOpen});
+  var st=el("div",{class:"stops"},[el("b",{text:"Stop and get out if you notice"}),el("ul",{},(d.safety_stops||[]).map(function(t){return el("li",{text:t})}))]);
+  body.appendChild(st);
+  (d.items||[]).forEach(function(it){
+    body.appendChild(el("h4",{text:it.appliance.replace(/ \((.*)\)/,"")}));
+    body.appendChild(el("div",{class:"small mute",text:"Often goes wrong: "+(it.likely_faults||[]).join("; ")}));
+    body.appendChild(el("ul",{},(it.first_checks||[]).map(function(t){return el("li",{text:t})})));
+  });
+  h.appendChild(btn); h.appendChild(body);
+}
+
+/* ---------- ask ---------- */
+function renderWhich(){
+  var w=$("which"); w.textContent="";
+  devices.concat([{k:"other"}]).forEach(function(d){
+    var name=d.k==="other"?"Something else":CATK[d.k].name;
+    var b=el("button",{class:"wd",type:"button","aria-pressed":String(pickedDev===d.k)},[icon(IC[d.k]),name]);
+    b.addEventListener("click",function(){pickedDev=pickedDev===d.k?"":d.k;renderWhich();renderChips();if(pickedDev&&pickedDev!=="other")$("problem").setAttribute("placeholder","What is wrong with the "+CATK[pickedDev].name.toLowerCase()+"? Any language is fine");else $("problem").setAttribute("placeholder","Or say it your way, in English, Hindi or Hinglish")});
+    w.appendChild(b);
+  });
+  renderChips();
+}
+function renderChips(){
+  var c=$("chips"); c.textContent="";
+  var list=pickedDev&&pickedDev!=="other"?CATK[pickedDev].faults:OTHER_FAULTS;
+  if(!pickedDev)c.appendChild(el("span",{class:"small mute",style:"width:100%",text:"Pick a device above for its common faults, or try one of these:"}));
+  list.forEach(function(f){
+    c.appendChild(el("button",{class:"chip"+(f[2]?" warn":""),type:"button",text:f[0],"aria-label":f[1],onclick:function(){$("problem").value=f[1];upd();ask()}}));
+  });
+}
+function upd(){$("count").textContent=$("problem").value.length+" / 600"}
+$("problem").addEventListener("input",upd);
+$("ask").addEventListener("submit",function(e){e.preventDefault();ask()});
+var KWD={ac:/\bac\b|a\/c|air ?con/i,geyser:/geyser|geezer|heater|गीजर/i,fridge:/fridge|frige|refrigerator|freezer|फ्रिज/i,washing_machine:/washing|washer|machine/i,ro:/\bro\b|purifier/i,chimney:/chimney|चिमनी/i,gas:/gas|stove|cylinder|burner|chulha/i,fan:/fan|pankha/i,lighting:/light|bulb|tube/i,mcb_wiring:/mcb|switch|socket|wiring|plug/i,taps_leaks:/tap|pipe|nal/i,drains:/drain|sink|nali/i,door_lock:/lock/i};
+function withDevice(p){
+  if(!pickedDev||pickedDev==="other"||KWD[pickedDev].test(p))return p;
+  return CATK[pickedDev].name+": "+p;
+}
+function resetAsk(){
+  $("ask").hidden=false; $("asked").hidden=true; $("out").textContent=""; $("problem").value=""; upd();
+}
+
+var thinkTimers=[];
+function thinking(devName){
+  var steps=["Checking built-in safety rules","Reading public guidance"+(devName?" for your "+devName:""),"Writing your answer"];
+  var li=steps.map(function(s,i){return el("li",{class:i===0?"on":""},[el("span",{class:"dot"}),s])});
+  var box=el("div",{class:"thinking",role:"status"},[el("span",{class:"spin",style:"position:absolute;opacity:0","aria-hidden":"true"}),el("ol",{},li)]);
+  box.style.position="relative";
+  function adv(i){if(li[i-1]){li[i-1].className="ok";li[i-1].firstChild.appendChild(icon(IC.check))}if(li[i])li[i].className="on"}
+  thinkTimers=[setTimeout(function(){adv(1)},700),setTimeout(function(){adv(2)},1900)];
+  return box;
+}
+function scrollToEl(e){
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches, ph=$("phone");
+  if(ph.scrollHeight>ph.clientHeight+4){ph.scrollTo({top:e.offsetTop-70,behavior:reduce?"auto":"smooth"})}
+  else e.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+function ask(){
+  var raw=$("problem").value.trim(), out=$("out");
+  if(busy||!job)return;
+  if(!raw){out.textContent="";out.appendChild(el("div",{class:"neutral",text:"Tap a common fault, or type what is wrong first."}));$("problem").focus();return}
+  var p=withDevice(raw);
+  busy=true; $("go").disabled=true;
+  $("ask").hidden=true;
+  var askedBox=$("asked"); askedBox.textContent=""; askedBox.hidden=false;
+  askedBox.appendChild(el("div",{class:"asked"},[el("div",{class:"q"},[el("small",{text:"You said"}),raw]),
+    el("button",{class:"linkbtn",type:"button",text:"Edit",onclick:function(){if(busy)return;$("ask").hidden=false;askedBox.hidden=true;out.textContent="";$("problem").focus()}})]));
+  out.textContent="";
+  var devName=pickedDev&&pickedDev!=="other"?CATK[pickedDev].name.toLowerCase():"";
+  out.appendChild(thinking(devName));
+  scrollToEl(askedBox);
+  api(jobBody(p)).then(function(d){
+    thinkTimers.forEach(clearTimeout);
+    busy=false; $("go").disabled=false; out.textContent="";
+    if(d.error){
+      var quota=d.error==="rate_limited"||d.error==="daily_cap"||d.error==="quota";
+      out.appendChild(el("div",{class:"neutral err",role:"alert"},[el("b",{text:quota?"Fault Check is at its limit for now":"Something went wrong"}),el("p",{text:d.message||"Please try again."}),
+        quota?null:el("button",{class:"btn sm",type:"button",text:"Try again",onclick:function(){$("ask").hidden=false;ask()}})]));
+      return;
+    }
+    out.appendChild(d.kind==="refusal"?refusalCard(d):verdictCard(d,raw));
+    if(d.kind!=="refusal"&&ucBar)out.appendChild(ucBar);
+    out.appendChild(el("button",{class:"btn block again",type:"button",text:"Check something else",onclick:function(){resetAsk();scrollToEl($("ask"))}}));
+  });
+}
+
+/* the server adds backup_note when the backup AI answered; it sits above the answer so it is read first */
+function backupNote(d){
+  return d.backup_note?el("div",{class:"note backup",role:"status"},[el("small",{text:"Backup AI in use"}),d.backup_note]):null;
+}
+function refusalCard(d){
+  return el("div",{class:"neutral"},[backupNote(d),el("div",{class:"ic"},[icon(IC.info)]),el("b",{text:"That is outside what Fault Check does"}),el("p",{text:d.message}),
+    el("p",{class:"small mute",text:"Fault Check only helps you decide what to do when something breaks. Booking, payments and messages stay in the app's usual screens."})]);
+}
+
+/* ---------- verdict ---------- */
+var LABEL={safety_stop:"Safety stop",fix_yourself:"Fix it yourself",wait_and_watch:"Wait and watch",call_a_pro:"Call a pro"};
+var STEP={read_job_record:"Your job",get_safety_stops:"Safety check",lookup_public_guidance:"Public guidance",classify_verdict:"The answer",save_household_note:"Saving a contact"};
+var WORDS={safety_stop:"safety stop",fix_yourself:"fix it yourself",wait_and_watch:"wait and watch",call_a_pro:"call a pro"};
+function plain(t){return String(t||"").replace(/safety_stop|fix_yourself|wait_and_watch|call_a_pro/g,function(m){return WORDS[m]}).replace(/_/g," ")}
+function household(trade){var h=store("get","fc_household")||{};return h[trade]||""}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}}
+function an(t){return /^[aeiou]/i.test(t)?"an":"a"}
+
+function checklist(steps){
+  return el("ol",{class:"check"},steps.map(function(s,i){
+    var b=el("button",{type:"button","aria-pressed":"false"},[el("span",{class:"box"},[icon(IC.check)]),el("span",{class:"txt"},[el("span",{class:"n",text:(i+1)+"."}),s])]);
+    b.addEventListener("click",function(){b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"))});
+    return el("li",{},[b]);
+  }));
+}
+
+var ucBar=null;
+function ucMini(d,trade){return el("div",{class:"ucmini"},[el("span",{text:"UC "+trade+"s are in the app if you need one."}),el("button",{class:"linkbtn",type:"button",text:"Book",onclick:function(){bookSheet(d,trade)}})])}
+/* "Not now" folds the card for this answer only: the next fault gets a fresh offer. */
+function ucCard(d,trade,strong){
+  var c=el("div",{class:"opt uc",id:"uccard"});
+  c.appendChild(el("div",{class:"top"},[el("b",{text:"Book "+an(trade)+" "+trade+" on UC"}),strong?el("span",{class:"badge",text:"Suggested"}):null]));
+  c.appendChild(el("ul",{class:"reasons"},[
+    el("li",{},[icon(IC.check),"Your Fault Check note goes with the booking, so you don't explain the fault twice."]),
+    el("li",{},[icon(IC.check),"UC lists a service guarantee of up to 30 days and damage cover of up to ₹10,000 on many jobs (terms vary; cover needs online payment)."])]));
+  c.appendChild(el("div",{class:"row"},[
+    el("button",{class:"btn solid",type:"button",style:"flex:1",text:"Book on UC",onclick:function(){bookSheet(d,trade)}}),
+    el("button",{class:"linkbtn",type:"button",text:"Not now",onclick:function(){c.replaceWith(ucMini(d,trade));if(ucBar)ucBar.hidden=true}})]));
+  return c;
+}
+/* Safety stop and wait-and-watch: UC and the household's go-to side by side, after the steps, not folded away. */
+function helpBlock(d,trade,title){
+  var wrap=el("div",{}), pc=personCard(d,trade), person=el("button",{class:"btn",type:"button","aria-expanded":"false",text:household(trade)?"Your usual contact ("+household(trade)+")":"Your usual contact"});
+  pc.hidden=true;
+  person.addEventListener("click",function(){pc.hidden=!pc.hidden;person.setAttribute("aria-expanded",String(!pc.hidden))});
+  wrap.appendChild(el("h4",{text:title}));
+  var row=el("div",{class:"helprow"});
+  if(d.uc_option&&d.uc_option.shown&&trade)row.appendChild(el("button",{class:"btn",type:"button",text:"Book "+an(trade)+" "+trade+" on UC",onclick:function(){bookSheet(d,trade)}}));
+  row.appendChild(person); wrap.appendChild(row);
+  if(d.uc_option&&d.uc_option.shown&&trade)wrap.appendChild(el("p",{class:"helpnote",text:"On UC, your Fault Check note goes with the booking."}));
+  wrap.appendChild(pc);
+  return wrap;
+}
+/* Call a pro: a bar pinned to the bottom of the screen while the answer is on it. It hides when the full UC card is in view. */
+function makeUcBar(d,trade){
+  var bar=el("div",{class:"ucbar",role:"region","aria-label":"Get it fixed"},[
+    el("button",{class:"btn solid",type:"button",text:"Book on UC","aria-label":"Book "+an(trade)+" "+trade+" on UC",onclick:function(){bookSheet(d,trade)}}),
+    el("button",{class:"btn",type:"button",text:"Your usual contact",onclick:function(){var p=document.getElementById("personcard");if(p)scrollToEl(p)}}),
+    el("button",{class:"x",type:"button","aria-label":"Hide this bar",text:"×",onclick:function(){bar.hidden=true;bar.dataset.closed="1"}})]);
+  setTimeout(function(){
+    var card=document.getElementById("uccard"); if(!card||!("IntersectionObserver" in window))return;
+    new IntersectionObserver(function(es){if(!bar.dataset.closed&&document.getElementById("uccard"))bar.hidden=es[0].isIntersecting}).observe(card);
+  },0);
+  return bar;
+}
+function bookSheet(d,trade){
+  openSheet(function(sh){
+    sh.appendChild(el("h3",{id:"sheettitle",text:"Book "+an(trade)+" "+trade}));
+    sh.appendChild(el("p",{class:"mute",text:"In the app, this opens the "+trade+" booking with your note already attached. This demo stops here: nothing is booked, paid or sent."}));
+    if(d.tell_your_person)sh.appendChild(el("div",{class:"note"},[el("small",{text:"Note that goes with the booking"}),d.tell_your_person]));
+    sh.appendChild(el("div",{class:"acts"},[el("button",{class:"btn solid",type:"button",text:"OK",onclick:closeSheet})]));
+  });
+}
+function personCard(d,trade){
+  var saved=trade?household(trade):"";
+  var c=el("div",{class:"opt",id:"personcard"});
+  c.appendChild(el("div",{class:"top"},[el("b",{text:saved?"Or go to "+saved:"Or go to your usual "+(trade?trade+" contact":"contact")})]));
+  c.appendChild(el("p",{class:"small mute",text:"Landlord, society desk, brand service or your own pro. Renting? Fixed fittings are often the landlord's to fix, so check with them first."}));
+  if(d.tell_your_person){
+    c.appendChild(el("div",{class:"note"},[el("small",{text:"What to tell them"}),d.tell_your_person]));
+    var cp=el("button",{class:"btn sm",type:"button",text:"Copy the note"});
+    cp.addEventListener("click",function(){(navigator.clipboard?navigator.clipboard.writeText(d.tell_your_person):Promise.reject()).then(function(){cp.textContent="Copied"},function(){cp.textContent="Copy not available"})});
+    c.appendChild(cp);
+  }
+  if(trade){
+    var inp=el("input",{type:"text",maxlength:"60",placeholder:"Landlord, society desk, brand or a name",value:saved,"aria-label":"Your usual contact for "+trade});
+    c.appendChild(el("div",{class:"small mute",style:"margin-top:12px",text:"Save who you usually call for "+trade+" jobs (kept in this browser only)"}));
+    c.appendChild(el("div",{class:"saved"},[inp,el("button",{class:"btn sm",type:"button",text:"Save",onclick:function(ev){var h=store("get","fc_household")||{};h[trade]=inp.value.trim().slice(0,60);store("set","fc_household",h);ev.currentTarget.textContent="Saved"}})]));
+  }
+  return c;
+}
+
+function verdictCard(d,problem){
+  var v=d.verdict, uc=d.uc_option||{}, trade=uc.trade||(d.household_note&&d.household_note.trade)||"";
+  var c=el("section",{class:"verdict v-"+v,"aria-label":"Answer: "+(LABEL[v]||v)});
+  c.appendChild(el("div",{class:"vhead"},[el("span",{class:"vtag"},[el("span",{class:"ic"},[icon(IC[v]||IC.info)]),LABEL[v]||v]),el("h3",{text:d.headline})]));
+  var b=el("div",{class:"vbody"}); c.appendChild(b);
+  if(d.backup_note)b.appendChild(backupNote(d));
+  if(v==="safety_stop"){
+    b.appendChild(el("h4",{text:"Do this now"})); b.appendChild(checklist(d.steps||[]));
+    b.appendChild(el("h4",{text:"Why"})); b.appendChild(el("p",{class:"why",text:d.reasoning}));
+  }else{
+    b.appendChild(el("p",{class:"why",text:d.reasoning}));
+    b.appendChild(el("h4",{text:"What to do now"})); b.appendChild(checklist(d.steps||[]));
+  }
+  if((d.watch_for||[]).length){b.appendChild(el("h4",{text:v==="wait_and_watch"?"Call someone if you see":"Watch for"}));b.appendChild(el("ul",{class:"watch"},d.watch_for.map(function(t){return el("li",{text:t})})))}
+
+  /* help: how strongly UC is suggested depends on the answer.
+     Fix it yourself: the steps lead, with one quiet text link for people who would rather not do it.
+     Call a pro: full UC card after the steps, plus a bar pinned to the bottom so booking is one tap from anywhere.
+     Safety stop and wait-and-watch: a visible row after the steps, UC and your own person side by side.
+     Same fault back after the job: no new booking offer, raise it on that booking first. */
+  ucBar=null;
+  if(v==="fix_yourself"){
+    b.appendChild(el("div",{class:"good"},[icon(IC.check),el("span",{text:"No visit needed for now. These steps often solve this."})]));
+    b.appendChild(el("button",{class:"btn block",type:"button",style:"margin-top:10px",text:"Tried these and it's still not right?",onclick:function(){
+      resetAsk(); $("problem").value="I tried these steps and it is still not fixed: "+problem; upd(); scrollToEl($("ask")); $("problem").focus();
+    }}));
+    b.appendChild(el("p",{class:"alt"},["Rather not do it yourself? ",el("button",{class:"linkbtn",type:"button",text:"Book a pro on UC",onclick:function(){bookSheet(d,"pro")}})]));
+  }else if(v==="call_a_pro"){
+    b.appendChild(el("h4",{text:"Get it fixed"}));
+    if(uc.shown&&trade){b.appendChild(ucCard(d,trade,true)); ucBar=makeUcBar(d,trade)}
+    else b.appendChild(el("div",{class:"note"},[el("small",{text:"Same fault after your job?"}),"Raise it on that booking first, before paying anyone new."]));
+    b.appendChild(personCard(d,trade));
+  }else if(v==="safety_stop"){
+    b.appendChild(helpBlock(d,trade,"Once you are safe: get it checked"));
+  }else{
+    b.appendChild(helpBlock(d,trade,"If it gets worse"));
+  }
+
+  if((d.sources||[]).length){
+    b.appendChild(el("h4",{text:"Based on public guidance"}));
+    b.appendChild(el("div",{class:"srcs"},d.sources.map(function(s){return el("a",{class:"src",href:s.url,target:"_blank",rel:"noopener noreferrer"},[el("b",{text:s.title}),el("span",{text:host(s.url)})])})));
+  }
+  var layer=d.safety_layer, foot="Written by an AI from the public guidance, then checked against built-in safety rules. It cannot see your home.";
+  if(layer==="code")foot="A fixed safety rule matched your words, so this came straight from the rules. No AI was involved.";
+  else if(layer==="model")foot="The AI flagged a possible danger in your words, so the safety steps come first.";
+  else if(layer==="backstop")foot="The AI's own answer pointed to danger, so a final check moved it to the safety steps.";
+  b.appendChild(el("div",{class:"foot"},[icon(IC.shield),el("span",{text:foot})]));
+  b.appendChild(el("details",{class:"trace"},[el("summary",{text:"How it decided"}),
+    el("ol",{},(d.trace||[]).map(function(t){return el("li",{},[el("b",{text:(STEP[t.tool]||"Step")+": "}),plain(t.note)])}))]));
+
+  var fb=el("div",{class:"fb"},[el("span",{style:"flex:1",text:"Was this right?"})]);
+  var up=el("button",{type:"button","aria-pressed":"false","aria-label":"Yes, this was right",text:"👍"});
+  var dn=el("button",{type:"button","aria-pressed":"false","aria-label":"No, this was not right",text:"👎"});
+  function vote(x){var all=store("get","fc_fb")||[];all.push({t:Date.now(),verdict:v,problem:problem.slice(0,120),vote:x});store("set","fc_fb",all.slice(-50));up.setAttribute("aria-pressed",String(x==="up"));dn.setAttribute("aria-pressed",String(x==="down"));fb.firstChild.textContent="Thanks, saved in this browser."}
+  up.addEventListener("click",function(){vote("up")});dn.addEventListener("click",function(){vote("down")});
+  fb.appendChild(up);fb.appendChild(dn);b.appendChild(fb);
+  return c;
+}
+
+/* ---------- side panel examples (desktop) ---------- */
+TRIES.forEach(function(t){
+  $("tries").appendChild(el("button",{class:"chip"+(t[2]?" warn":""),type:"button",text:t[0],onclick:function(){if(busy)return;resetAsk();pickedDev="";renderWhich();$("problem").value=t[1];upd();ask()}}));
+});
+
+/* ---------- start ---------- */
+fetch(API+"?samples=1").then(function(r){return r.json()}).then(function(d){
+  samples=d.samples||[]; if(!samples.length)throw 0;
+  var last=store("get","fc_job"); var j=samples.filter(function(s){return s.id===last})[0]||samples[0];
+  setJob(j);
+}).catch(function(){
+  $("home").textContent="Could not load the sample jobs. Please refresh the page.";
+});
+var _setJob=setJob; setJob=function(j){store("set","fc_job",j.id);_setJob(j)};
+})();
+</script>
+</body>
+</html>

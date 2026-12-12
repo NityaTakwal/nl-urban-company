@@ -1,0 +1,974 @@
+{
+ "n_tagged": 2000,
+ "missing": 0,
+ "frame": {
+  "appstore": 189,
+  "play": 3732,
+  "play_alt": 122,
+  "reddit": 6247,
+  "youtube": 800
+ },
+ "fields": {
+  "relevance": {
+   "test_acc": 0.771,
+   "test_verdict": "fail",
+   "per_source": {
+    "appstore": {
+     "n": 34,
+     "validated_source": true,
+     "shares": {
+      "uc_customer_experience": {
+       "share": 0.706,
+       "ci95": [
+        0.538,
+        0.832
+       ]
+      },
+      "uc_app_feedback": {
+       "share": 0.235,
+       "ci95": [
+        0.124,
+        0.4
+       ]
+      },
+      "uc_product_experience": {
+       "share": 0.029,
+       "ci95": [
+        0.005,
+        0.149
+       ]
+      },
+      "not_relevant": {
+       "share": 0.029,
+       "ci95": [
+        0.005,
+        0.149
+       ]
+      }
+     }
+    },
+    "play": {
+     "n": 673,
+     "validated_source": true,
+     "shares": {
+      "uc_customer_experience": {
+       "share": 0.556,
+       "ci95": [
+        0.518,
+        0.593
+       ]
+      },
+      "uc_app_feedback": {
+       "share": 0.388,
+       "ci95": [
+        0.352,
+        0.425
+       ]
+      },
+      "uc_product_experience": {
+       "share": 0.024,
+       "ci95": [
+        0.015,
+        0.038
+       ]
+      },
+      "not_relevant": {
+       "share": 0.019,
+       "ci95": [
+        0.011,
+        0.033
+       ]
+      },
+      "provider_or_investor": {
+       "share": 0.013,
+       "ci95": [
+        0.007,
+        0.025
+       ]
+      }
+     }
+    },
+    "play_alt": {
+     "n": 22,
+     "validated_source": false,
+     "shares": {
+      "service_need_or_choice": {
+       "share": 0.955,
+       "ci95": [
+        0.782,
+        0.992
+       ]
+      },
+      "not_relevant": {
+       "share": 0.045,
+       "ci95": [
+        0.008,
+        0.218
+       ]
+      }
+     }
+    },
+    "reddit": {
+     "n": 1127,
+     "validated_source": true,
+     "shares": {
+      "not_relevant": {
+       "share": 0.694,
+       "ci95": [
+        0.666,
+        0.72
+       ]
+      },
+      "service_need_or_choice": {
+       "share": 0.226,
+       "ci95": [
+        0.203,
+        0.252
+       ]
+      },
+      "uc_customer_experience": {
+       "share": 0.039,
+       "ci95": [
+        0.029,
+        0.052
+       ]
+      },
+      "provider_or_investor": {
+       "share": 0.035,
+       "ci95": [
+        0.025,
+        0.047
+       ]
+      },
+      "uc_product_experience": {
+       "share": 0.006,
+       "ci95": [
+        0.003,
+        0.013
+       ]
+      }
+     }
+    },
+    "youtube": {
+     "n": 144,
+     "validated_source": false,
+     "shares": {
+      "provider_or_investor": {
+       "share": 0.382,
+       "ci95": [
+        0.307,
+        0.463
+       ]
+      },
+      "not_relevant": {
+       "share": 0.34,
+       "ci95": [
+        0.268,
+        0.421
+       ]
+      },
+      "service_need_or_choice": {
+       "share": 0.16,
+       "ci95": [
+        0.109,
+        0.228
+       ]
+      },
+      "uc_product_experience": {
+       "share": 0.076,
+       "ci95": [
+        0.043,
+        0.132
+       ]
+      },
+      "uc_customer_experience": {
+       "share": 0.042,
+       "ci95": [
+        0.019,
+        0.088
+       ]
+      }
+     }
+    }
+   },
+   "pooled_frame_weighted": {
+    "not_relevant": 0.423,
+    "uc_customer_experience": 0.224,
+    "service_need_or_choice": 0.149,
+    "uc_app_feedback": 0.135,
+    "provider_or_investor": 0.052,
+    "uc_product_experience": 0.017
+   }
+  },
+  "target_brand": {
+   "test_acc": 0.8,
+   "test_verdict": "pass",
+   "per_source": {
+    "appstore": {
+     "n": 34,
+     "validated_source": true,
+     "shares": {
+      "uc": {
+       "share": 1.0,
+       "ci95": [
+        0.898,
+        1
+       ]
+      }
+     }
+    },
+    "play": {
+     "n": 673,
+     "validated_source": true,
+     "shares": {
+      "uc": {
+       "share": 0.994,
+       "ci95": [
+        0.985,
+        0.998
+       ]
+      },
+      "competitor": {
+       "share": 0.003,
+       "ci95": [
+        0.001,
+        0.011
+       ]
+      },
+      "none": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "multiple": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      }
+     }
+    },
+    "play_alt": {
+     "n": 22,
+     "validated_source": false,
+     "shares": {
+      "competitor": {
+       "share": 1.0,
+       "ci95": [
+        0.851,
+        1
+       ]
+      }
+     }
+    },
+    "reddit": {
+     "n": 1127,
+     "validated_source": true,
+     "shares": {
+      "none": {
+       "share": 0.769,
+       "ci95": [
+        0.744,
+        0.793
+       ]
+      },
+      "uc": {
+       "share": 0.171,
+       "ci95": [
+        0.15,
+        0.194
+       ]
+      },
+      "competitor": {
+       "share": 0.038,
+       "ci95": [
+        0.028,
+        0.051
+       ]
+      },
+      "multiple": {
+       "share": 0.021,
+       "ci95": [
+        0.014,
+        0.031
+       ]
+      }
+     }
+    },
+    "youtube": {
+     "n": 144,
+     "validated_source": false,
+     "shares": {
+      "uc": {
+       "share": 0.875,
+       "ci95": [
+        0.811,
+        0.919
+       ]
+      },
+      "none": {
+       "share": 0.111,
+       "ci95": [
+        0.07,
+        0.173
+       ]
+      },
+      "competitor": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      },
+      "multiple": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      }
+     }
+    }
+   },
+   "pooled_frame_weighted": {
+    "uc": 0.511,
+    "none": 0.442,
+    "competitor": 0.034,
+    "multiple": 0.013
+   }
+  },
+  "uc_use_shown": {
+   "test_acc": 0.929,
+   "test_verdict": "pass",
+   "per_source": {
+    "appstore": {
+     "n": 34,
+     "validated_source": true,
+     "shares": {
+      "True": {
+       "share": 0.735,
+       "ci95": [
+        0.569,
+        0.854
+       ]
+      },
+      "False": {
+       "share": 0.265,
+       "ci95": [
+        0.146,
+        0.431
+       ]
+      }
+     }
+    },
+    "play": {
+     "n": 673,
+     "validated_source": true,
+     "shares": {
+      "True": {
+       "share": 0.579,
+       "ci95": [
+        0.542,
+        0.616
+       ]
+      },
+      "False": {
+       "share": 0.421,
+       "ci95": [
+        0.384,
+        0.458
+       ]
+      }
+     }
+    },
+    "play_alt": {
+     "n": 22,
+     "validated_source": false,
+     "shares": {
+      "False": {
+       "share": 0.818,
+       "ci95": [
+        0.615,
+        0.927
+       ]
+      },
+      "True": {
+       "share": 0.182,
+       "ci95": [
+        0.073,
+        0.385
+       ]
+      }
+     }
+    },
+    "reddit": {
+     "n": 1127,
+     "validated_source": true,
+     "shares": {
+      "False": {
+       "share": 0.953,
+       "ci95": [
+        0.939,
+        0.964
+       ]
+      },
+      "True": {
+       "share": 0.047,
+       "ci95": [
+        0.036,
+        0.061
+       ]
+      }
+     }
+    },
+    "youtube": {
+     "n": 144,
+     "validated_source": false,
+     "shares": {
+      "False": {
+       "share": 0.854,
+       "ci95": [
+        0.787,
+        0.903
+       ]
+      },
+      "True": {
+       "share": 0.146,
+       "ci95": [
+        0.097,
+        0.213
+       ]
+      }
+     }
+    }
+   },
+   "pooled_frame_weighted": {
+    "False": 0.754,
+    "True": 0.246
+   }
+  },
+  "topic": {
+   "test_acc": 0.814,
+   "test_verdict": "pass",
+   "per_source": {
+    "appstore": {
+     "n": 34,
+     "validated_source": true,
+     "shares": {
+      "home_service": {
+       "share": 0.941,
+       "ci95": [
+        0.809,
+        0.984
+       ]
+      },
+      "product_purchase": {
+       "share": 0.059,
+       "ci95": [
+        0.016,
+        0.191
+       ]
+      }
+     }
+    },
+    "play": {
+     "n": 673,
+     "validated_source": true,
+     "shares": {
+      "home_service": {
+       "share": 0.944,
+       "ci95": [
+        0.923,
+        0.959
+       ]
+      },
+      "product_purchase": {
+       "share": 0.037,
+       "ci95": [
+        0.025,
+        0.054
+       ]
+      },
+      "provider_or_investor": {
+       "share": 0.013,
+       "ci95": [
+        0.007,
+        0.025
+       ]
+      },
+      "other": {
+       "share": 0.004,
+       "ci95": [
+        0.002,
+        0.013
+       ]
+      },
+      "domestic_employment": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      }
+     }
+    },
+    "play_alt": {
+     "n": 22,
+     "validated_source": false,
+     "shares": {
+      "home_service": {
+       "share": 0.955,
+       "ci95": [
+        0.782,
+        0.992
+       ]
+      },
+      "other": {
+       "share": 0.045,
+       "ci95": [
+        0.008,
+        0.218
+       ]
+      }
+     }
+    },
+    "reddit": {
+     "n": 1127,
+     "validated_source": true,
+     "shares": {
+      "other": {
+       "share": 0.362,
+       "ci95": [
+        0.334,
+        0.391
+       ]
+      },
+      "domestic_employment": {
+       "share": 0.3,
+       "ci95": [
+        0.274,
+        0.327
+       ]
+      },
+      "home_service": {
+       "share": 0.265,
+       "ci95": [
+        0.24,
+        0.292
+       ]
+      },
+      "product_purchase": {
+       "share": 0.038,
+       "ci95": [
+        0.028,
+        0.051
+       ]
+      },
+      "provider_or_investor": {
+       "share": 0.035,
+       "ci95": [
+        0.025,
+        0.047
+       ]
+      }
+     }
+    },
+    "youtube": {
+     "n": 144,
+     "validated_source": false,
+     "shares": {
+      "provider_or_investor": {
+       "share": 0.382,
+       "ci95": [
+        0.307,
+        0.463
+       ]
+      },
+      "product_purchase": {
+       "share": 0.333,
+       "ci95": [
+        0.262,
+        0.414
+       ]
+      },
+      "home_service": {
+       "share": 0.201,
+       "ci95": [
+        0.144,
+        0.274
+       ]
+      },
+      "other": {
+       "share": 0.083,
+       "ci95": [
+        0.048,
+        0.14
+       ]
+      }
+     }
+    }
+   },
+   "pooled_frame_weighted": {
+    "home_service": 0.508,
+    "other": 0.212,
+    "domestic_employment": 0.169,
+    "product_purchase": 0.059,
+    "provider_or_investor": 0.052
+   }
+  },
+  "city": {
+   "test_acc": 1.0,
+   "test_verdict": "pass",
+   "per_source": {
+    "appstore": {
+     "n": 34,
+     "validated_source": true,
+     "shares": {
+      "unknown": {
+       "share": 0.941,
+       "ci95": [
+        0.809,
+        0.984
+       ]
+      },
+      "noida": {
+       "share": 0.029,
+       "ci95": [
+        0.005,
+        0.149
+       ]
+      },
+      "bangalore": {
+       "share": 0.029,
+       "ci95": [
+        0.005,
+        0.149
+       ]
+      }
+     }
+    },
+    "play": {
+     "n": 673,
+     "validated_source": true,
+     "shares": {
+      "unknown": {
+       "share": 0.982,
+       "ci95": [
+        0.969,
+        0.99
+       ]
+      },
+      "bhubaneswar": {
+       "share": 0.003,
+       "ci95": [
+        0.001,
+        0.011
+       ]
+      },
+      "hyderabad": {
+       "share": 0.003,
+       "ci95": [
+        0.001,
+        0.011
+       ]
+      },
+      "siliguri": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "coimbatore": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "delhi": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "bangalore": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "vijayawada": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "gadag": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "nashik": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      },
+      "gurgaon": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.008
+       ]
+      }
+     }
+    },
+    "play_alt": {
+     "n": 22,
+     "validated_source": false,
+     "shares": {
+      "unknown": {
+       "share": 0.864,
+       "ci95": [
+        0.667,
+        0.953
+       ]
+      },
+      "pune": {
+       "share": 0.045,
+       "ci95": [
+        0.008,
+        0.218
+       ]
+      },
+      "bhubaneswar": {
+       "share": 0.045,
+       "ci95": [
+        0.008,
+        0.218
+       ]
+      },
+      "bangalore": {
+       "share": 0.045,
+       "ci95": [
+        0.008,
+        0.218
+       ]
+      }
+     }
+    },
+    "reddit": {
+     "n": 1127,
+     "validated_source": true,
+     "shares": {
+      "gurgaon": {
+       "share": 0.22,
+       "ci95": [
+        0.197,
+        0.245
+       ]
+      },
+      "hyderabad": {
+       "share": 0.157,
+       "ci95": [
+        0.137,
+        0.179
+       ]
+      },
+      "mumbai": {
+       "share": 0.127,
+       "ci95": [
+        0.109,
+        0.148
+       ]
+      },
+      "delhi": {
+       "share": 0.117,
+       "ci95": [
+        0.1,
+        0.137
+       ]
+      },
+      "bangalore": {
+       "share": 0.115,
+       "ci95": [
+        0.098,
+        0.135
+       ]
+      },
+      "unknown": {
+       "share": 0.092,
+       "ci95": [
+        0.077,
+        0.111
+       ]
+      },
+      "pune": {
+       "share": 0.075,
+       "ci95": [
+        0.061,
+        0.091
+       ]
+      },
+      "ahmedabad": {
+       "share": 0.035,
+       "ci95": [
+        0.025,
+        0.047
+       ]
+      },
+      "chennai": {
+       "share": 0.031,
+       "ci95": [
+        0.022,
+        0.043
+       ]
+      },
+      "kolkata": {
+       "share": 0.018,
+       "ci95": [
+        0.012,
+        0.027
+       ]
+      },
+      "noida": {
+       "share": 0.009,
+       "ci95": [
+        0.005,
+        0.016
+       ]
+      },
+      "ghaziabad": {
+       "share": 0.002,
+       "ci95": [
+        0.0,
+        0.006
+       ]
+      },
+      "vasant kunj": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.005
+       ]
+      },
+      "whitefield": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.005
+       ]
+      },
+      "manesar": {
+       "share": 0.001,
+       "ci95": [
+        0.0,
+        0.005
+       ]
+      }
+     }
+    },
+    "youtube": {
+     "n": 144,
+     "validated_source": false,
+     "shares": {
+      "unknown": {
+       "share": 0.958,
+       "ci95": [
+        0.912,
+        0.981
+       ]
+      },
+      "jodhpur": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      },
+      "jaipur": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      },
+      "bangalore": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      },
+      "delhi": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      },
+      "dubai": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      },
+      "howrah": {
+       "share": 0.007,
+       "ci95": [
+        0.001,
+        0.038
+       ]
+      }
+     }
+    }
+   },
+   "pooled_frame_weighted": {
+    "unknown": 0.477,
+    "gurgaon": 0.124,
+    "hyderabad": 0.089,
+    "mumbai": 0.072,
+    "delhi": 0.067,
+    "bangalore": 0.067,
+    "pune": 0.043,
+    "ahmedabad": 0.02,
+    "chennai": 0.017,
+    "kolkata": 0.01,
+    "noida": 0.006,
+    "bhubaneswar": 0.002,
+    "ghaziabad": 0.001,
+    "vasant kunj": 0.001,
+    "whitefield": 0.001,
+    "manesar": 0.001,
+    "jodhpur": 0.001,
+    "jaipur": 0.001,
+    "dubai": 0.001,
+    "howrah": 0.001,
+    "siliguri": 0.0,
+    "coimbatore": 0.0,
+    "vijayawada": 0.0,
+    "gadag": 0.0,
+    "nashik": 0.0
+   }
+  }
+ },
+ "n_by_source": {
+  "appstore": 34,
+  "play": 673,
+  "play_alt": 22,
+  "reddit": 1127,
+  "youtube": 144
+ },
+ "not_tagged": []
+}

@@ -1,0 +1,503 @@
+{
+ "C001": {
+  "claim": "Retained customers' share of the booking value of UC's India consumer services (excluding InstaHelp) rose from 72.1% in fiscal 2022 to 84.2% in the first nine months of fiscal 2026. This is a share of value, not of customers.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C002": {
+  "claim": "UC's India consumer services business, excluding InstaHelp, had booking value of ₹3,167 crore in fiscal 2026.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C003": {
+  "claim": "UC's India consumer services business, excluding InstaHelp, had revenue of ₹1,087 crore in fiscal 2026.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C004": {
+  "claim": "UC's India consumer services had 7.28 million annual transacting users (customers who booked during the year) as of December 2025.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C005": {
+  "claim": "About 0.76 million first-time users in the second quarter of fiscal 2027, roughly 0.25 million a month (monthly figure is our own division of UC's number).",
+  "n": "UC public report, monthly figure derived",
+  "type": "UC public report",
+  "confidence": "Medium – segment scope unconfirmed"
+ },
+ "C006": {
+  "claim": "Retained consumers have, on average, booked across about 1.3 broad service categories by the end of their first year and about 2.4 by the end of their second.",
+  "n": "UC public report, cohort averages",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C007": {
+  "claim": "Booking value kept in the first year by each year's customer group: 75.2% for the September 2023 group, 78.3% for September 2024 and 88.7% for September 2025. This measures booking value, not number of users.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C008": {
+  "claim": "In fiscal 2025, UC overall averaged 3.61 orders per annual transacting consumer (24.49 million orders over 6.78 million consumers). This includes the international business.",
+  "n": "24.49 million orders / 6.78 million users",
+  "type": "UC public report",
+  "confidence": "Medium – includes international business"
+ },
+ "C010": {
+  "claim": "The top 10 cities contributed over 90% of UC's net booking value in the third quarter of fiscal 2026, and Bengaluru about 20%.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "High – from UC's report"
+ },
+ "C011": {
+  "claim": "None of the UC documents we read gives a 90-day or time-to-return repeat rate. One quarterly letter was read through a third-party copy, one letter could not be found, and the fiscal 2026 annual report was not read.",
+  "n": "UC letters and press releases",
+  "type": "UC public report",
+  "confidence": "Medium – some documents not read"
+ },
+ "C012": {
+  "claim": "About 22.6 million core orders in fiscal 2026 (roughly 1.9 million a month), or about 3.1 per transacting user.",
+  "n": "Derived from UC figures",
+  "type": "Our estimate",
+  "confidence": "Low – derived, rests on assumptions"
+ },
+ "C013": {
+  "claim": "A model matched to 3.1–3.6 orders per transacting customer a year puts R90 at 54–60% for customers active in a given month, and 18–39% for a randomly drawn customer. It assumes nobody drops out, so these are upper reference points.",
+  "n": "Simulation, 2 million draws",
+  "type": "Our estimate",
+  "confidence": "Medium"
+ },
+ "C014": {
+  "claim": "Retained users made up 83% of UC's fiscal 2026 India consumer services booking value (excluding InstaHelp). The roughly 84% figure is for the first nine months, not the full year.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "Medium – not yet verified"
+ },
+ "C015": {
+  "claim": "InstaHelp's monthly user retention is 30–33%, and retained users place about 2.5 orders a month (March 2026).",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "Medium – not yet verified"
+ },
+ "C016": {
+  "claim": "In 1–2 star UC customer reviews, support or refund handling is the most-mentioned problem (42%, 95% range 32–54), ranked above delay or no-show, app or billing issues, and damage. Quality (32%, 22–43), price (30%, 21–41) and other (22%, 14–33) are comparable.",
+  "n": "73 customers in 96 hand-labelled 1–2 star reviews",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C017": {
+  "claim": "Whether the customer rebooked is not stated in 88% (78–93) of 1–2 star UC customer reviews, and in 86% (73–94) when reweighted to the Google Play rating mix. An explicit \"lost\" customer is 6% (2–13) of 1–2 star reviews.",
+  "n": "73 low-star reviewers; 159 reviewers in all",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C018": {
+  "claim": "29% (20–40) of 1–2 star UC customer reviewers describe two or more bookings, so low-star reviewers are often established customers. The 5-star comparison (12% vs 17%, range 8–33) overlaps.",
+  "n": "73 low-star reviewers",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C019": {
+  "claim": "InstaHelp is the service category in 23% (15–34) of 1–2 star UC customer reviews, counting store reviews from 9 September 2026 onward.",
+  "n": "73 low-star reviewers",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C020": {
+  "claim": "Reweighted to the Google Play rating mix, no dissatisfaction driver is stated by more than 5% of reviewing UC customers (price or fees is highest at 4.6%). 5-star reviews carry 86% of the weight, so drivers cannot be ranked at this level.",
+  "n": "159 reviewers (effective sample about 43)",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C021": {
+  "claim": "Customers whose job was cleaning, pest control, AC, an appliance, electrical, plumbing, carpentry or painting are 34% (27–41) of the 180 coded UC customers, or 31% (20–46) reweighted. Category is unknown for 42% (76 of 180), or 56% reweighted; city is known for 12.8% (23 of 180), or 0.2% reweighted.",
+  "n": "61 of 180 hand-labelled customer records",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C022": {
+  "claim": "What prompted the booking is stated in only 25 of 180 UC customer records (14%, 10–20; 6.2% reweighted). Of these, 19 are breakdowns (76%, 57–89). Where planned vs reactive is known, 22 of 30 are reactive (73%, 56–86). 11 of the 25 come from Reddit and 14 from store reviews, so bias cannot be adjusted for.",
+  "n": "25 of 180 records; 19 of 25; 22 of 30",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – few records state a trigger"
+ },
+ "C023": {
+  "claim": "UC is mentioned at all in 2 of 18 hand-verified Reddit service-request threads found through searches that did not name UC (11%, 3–33). How many relevant threads the keyword search misses was not measured.",
+  "n": "2 of 18 Reddit threads",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – small sample"
+ },
+ "C024": {
+  "claim": "51 of 180 UC customer records (28%, 22–35; 89.5% reweighted) show no dissatisfaction driver and no redo, warranty or refund flag. Of these 51, 4 rebooked, 2 intend to, 43 are unknown, 0 are at risk and 2 are lost.",
+  "n": "51 of 180 hand-labelled records",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C025": {
+  "claim": "Preference for the same pro is coded in 6 of 180 records (3.3%, 2–7). Talk of dealing with the pro directly or paying outside the app is genuine in 8 of 22 keyword matches across 7,736 store and Reddit UC records, about 0.1% of records.",
+  "n": "6 of 180 labelled; 8 of 22 matches in 7,736 posts",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – very few cases"
+ },
+ "C026": {
+  "claim": "The target customers hold about 0.5 / 0.71 / 0.98 million non-returners per cohort month (cautious / central / optimistic). For comparison: beauty 0.33 million, new customers 0.13 million, Tier-2 cities at most 0.10 million.",
+  "n": "Model of a 1.8 million-customer monthly cohort",
+  "type": "Our estimate",
+  "confidence": "Low – model with assumptions"
+ },
+ "C027": {
+  "claim": "Modelled R90 gain for the target customers (central case), if recall and choice each rise 10 percentage points with 100% reach: reactive needs +1.67 percentage points, cross-category planned +1.36, same-category cycle-due +1.32, keeping repeat bookings on the platform +1.34.",
+  "n": "Model",
+  "type": "Our estimate",
+  "confidence": "Low – model with assumptions"
+ },
+ "C030": {
+  "claim": "Slot or availability language appears in 136 of 7,736 store and Reddit UC records, about half genuine (8 of 15 read), mostly InstaHelp and salon, so it reflects supply rather than customer choice. Move-in language appears in 29 of 569 Reddit UC posts (3.6–7.2%), about 60% genuine in a 15-record read.",
+  "n": "136 of 7,736 records; 29 of 569 Reddit posts",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – keyword counts, small reads"
+ },
+ "C031": {
+  "claim": "The idea that customers leave even when nothing went wrong rests on thin evidence: of 51 problem-free records (28% of 180, range 22–35), only 2 are known lost; 4 rebooked, 2 intend to, 0 are at risk, 43 are unknown. The sample cannot show that a fine booking leads to non-return.",
+  "n": "51 of 180 records; 2 lost",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – only 2 known lost"
+ },
+ "C032": {
+  "claim": "Two customer groups tie: cleaning and pest control is 24 of 180 (13%, 9–19; 19% reweighted, 10–33) and repair or fix is 34 of 180 (19%, 14–25; 12% reweighted, 6–25). The ranges overlap. Each is about 29% of the monthly cohort in our model (central case). Our judgement-based fit scores are 80 vs 81.",
+  "n": "24 of 180 and 34 of 180 records",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Medium"
+ },
+ "C033": {
+  "claim": "Estimated customers recovered per cohort month (central case) for six candidate problems: 3.4k (0.19 percentage points of R90), 3.1k (0.17), 1.9k (0.11), 1.9k (0.11), 1.0k (0.06), 0.3k (0.02). Optimistic cases reach 0.19–1.54 percentage points. Only two inputs come from data (see claims 23 and 25); the rest are assumptions.",
+  "n": "Estimate on sub-segment pools",
+  "type": "Our estimate",
+  "confidence": "Low – mostly assumed inputs"
+ },
+ "C034": {
+  "hide": "internal scoring bookkeeping"
+ },
+ "C035": {
+  "claim": "None of the hand-labelled public posts from UC customers shows the mechanism behind candidate problem 1; its quotes come from people asking for providers. The remaining quotes for candidate problem 3 are hearsay or belief, and 2 of 3 come from non-customers.",
+  "n": "Hand-labelled public posts, read by hand",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – few quotes, indirect"
+ },
+ "C037": {
+  "claim": "In 20 of 20 later needs across 6 interviewees, the first thought was not UC. They turned to building contacts (society group, facility desk or watchman) 6 times, landlord 4, family elder's tradespeople 4, brand service contract 1, and self-diagnosis (Google, manual, YouTube) 5. UC was opened for 1 of 20 needs and closed on the visit fee (0 of 11 for non-returners). 15 of 20 went to a go-to channel. None of the 3 repeat customers forgot a planned service.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – only 6 people"
+ },
+ "C038": {
+  "claim": "Phrases about a standing contact (\"regular/known guy\", \"have your connections\", \"service wala\") appear in 9 of 5,648 UC-related public posts of 60+ characters (0.16%). The labels used have no \"first option\" field, so how often customers go to a usual contact first cannot be sized from these posts.",
+  "n": "9 of 5,648 public posts",
+  "type": "Public posts (keyword search)",
+  "confidence": "Low – keyword count only"
+ },
+ "C039": {
+  "claim": "One public post author rates UC cleaning, chimney and pest control as good, and UC's electrician service as good, yet uses UC's electrician only when the local one is unavailable. So the habit persists even when the job went fine.",
+  "n": "1 author",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – single author"
+ },
+ "C040": {
+  "claim": "US survey of 863 homeowners: 67% would call a previously used plumber, and 87% of those would do so as the first step; 52% would ask someone they know; 45% could not name their last plumbing company unprompted.",
+  "n": "863 US homeowners",
+  "type": "External research",
+  "confidence": "Medium – US survey, stated intent"
+ },
+ "C041": {
+  "claim": "On a home-cleaning platform, at most 1 in 83 cleaner-client relationships ended in off-platform work (measured from GPS data on 5,391 cleaners and 95,633 homes).",
+  "n": "5,391 cleaners, 95,633 homes",
+  "type": "External research",
+  "confidence": "Medium – similar market, not India"
+ },
+ "C042": {
+  "claim": "UC describes weekly bathroom cleaning as its first regular, high-frequency use. Outside India, booking frequency is 2.6 times India's, and subscriptions are about 72% of cleaning booking value in Singapore and 50% in the UAE. Management links its compounding growth to better repeat behaviour.",
+  "n": "UC public report",
+  "type": "UC public report",
+  "confidence": "Medium – company's own framing"
+ },
+ "C045": {
+  "claim": "Habits are cued by recurring situations and do not shift with occasional acts against the habit (\"A New Look at Habits and the Habit–Goal Interface\", Psychological Review, 2007). Consideration sets stay small because comparing options costs effort, which penalises late entrants (\"An Evaluation Cost Model of Consideration Sets\", Journal of Consumer Research, 1990).",
+  "n": "2 published papers",
+  "type": "External research",
+  "confidence": "Medium – theory, not UC data"
+ },
+ "C046": {
+  "claim": "Assumed share of one-time target customers who did not book again and have a new repair or service need within 90 days: 15% / 25% / 40% (cautious / central / optimistic). Set below the 20% / 40% / 60% in our metric tree to stay conservative; stated triggers are mostly faults (see claim 22) but give no rate.",
+  "n": "No sample (assumption)",
+  "type": "Our estimate",
+  "confidence": "Low – assumed"
+ },
+ "C047": {
+  "claim": "Assumed share of those non-returners whose first job went fine: 28% / 50% / 90%. Low is the raw count (51 of 180, skewed toward complaints). High is the weighted 89.5%, rounded to 90% (all customers, not only non-returners). Mid is assumed below that, as bad jobs concentrate among non-returners. In interviews, 5 of 6 had a fine job; none spoke for those whose job went wrong.",
+  "n": "51 of 180 raw; 6 interviews",
+  "type": "Our estimate",
+  "confidence": "Low – mid value is assumed"
+ },
+ "C048": {
+  "claim": "Assumed share whose first move for a need goes to a go-to channel, without trying UC: 25% / 33% / 89%. In interviews, 15 of 20 later needs went first to a go-to channel and 0 of 20 to UC (6 people, direction only), so the 33% mid looks conservative. High is an 89% upper bound from public data; low is assumed. A US plumbing survey implies 58% (stated intent), as a cross-check only.",
+  "n": "6 interviews, 20 needs",
+  "type": "Our estimate",
+  "confidence": "Low – assumed, interviews directional"
+ },
+ "C049": {
+  "claim": "Assumed share of target customers reached by a customer-side step before the need arises: 10% / 22% / 35% (cautious / central / optimistic). Never measured. The range runs from app re-opens after a first job (low) to a set-up step offered at job completion (high).",
+  "n": "No sample (assumption)",
+  "type": "Our estimate",
+  "confidence": "Low – never measured"
+ },
+ "C050": {
+  "claim": "Assumed share of those reached who then try UC first for the next need: 25% / 40% / 55%. Never measured; 0 of 20 interview needs went to UC first. Closest signs: S1 would turn to UC \"for an appliance I don't know anything about\" yet the fridge did not reach UC; S2 kept a UC AC technician's number and never used it; N2 would book UC only where the household has no one.",
+  "n": "6 interviews, 20 needs",
+  "type": "Our estimate",
+  "confidence": "Low – never measured"
+ },
+ "C051": {
+  "claim": "Estimated recovery per cohort month, fine jobs only, cautious / central / optimistic, on cohorts of 1.5M / 1.8M / 2.1M: pool 505k / 713k / 981k; new need 76k / 178k / 392k; job went fine 21k / 89k / 353k; go-to channel first 5.3k / 29k / 314k; recoverable 0.1k / 2.6k / 60k = 0.01 / 0.14 / 2.88 percentage points of R90 = INR 0.02 / 0.35 / 8.77 Cr booking value. On a 1.8M cohort the optimistic end is 3.36 points. Without the fine-job step, central is 0.29 points.",
+  "n": "Estimate on 1.5M–2.1M cohorts",
+  "type": "Our estimate",
+  "confidence": "Low – chain of assumptions"
+ },
+ "C052": {
+  "hide": "internal scoring bookkeeping"
+ },
+ "C053": {
+  "claim": "Test sizing: with 30 people, the standard error at 22% is 7.6 points; 5 of 30 gives a 95% interval of 7–34% and 9 of 30 gives 17–48%, so 15% and 30% cannot be told apart. With 60 people, a true 20% shows 40% or more with chance about 0.0001, and a true 40% shows under 20% with chance about 0.0008. Screening 60 needs about 120 recruited from customers reporting a recent need, or about 480 at random. The same 20% / 40% thresholds apply to the share of needs where UC was considered before the fix (interviews: 1 of 20).",
+  "n": "Arithmetic, no sample",
+  "type": "Our estimate",
+  "confidence": "High – arithmetic"
+ },
+ "C054": {
+  "hide": "concept test only"
+ },
+ "C056": {
+  "claim": "Assumed chances, cautious / central / optimistic: customer opens the Fault Check result at a fault 5% / 12% / 25% (in interviews, 1 of 3 non-returners had deleted the app and 1 swipes its notifications away); completes a set-up step 5% / 15% / 35%; verdict is \"call a pro\" 35% / 50% / 70%; UC chosen after that 15% / 30% / 50%. Interviews cut against 30%: 0 of 20 needs ended in a UC diagnosis and 0 of 11 non-returner needs reached the app, so 15% is the safer planning value. In the tool test, 0 of 3 people told \"call a pro\" would pick UC first.",
+  "n": "6 interviews, 20 needs; 4 tool testers",
+  "type": "Our estimate",
+  "confidence": "Low – assumed, interviews cut against"
+ },
+ "C057": {
+  "claim": "Estimated lift from Fault Check per cohort month, cautious / central / optimistic: 14 / 529 / 27,500 customers booking, or 0.001 / 0.029 / 1.31 percentage points of R90. Built by multiplying the share who open the result, the share told to call a pro, and the share who then choose UC, on a pool of 5.3k / 29k / 314k (see claim 51).",
+  "n": "Estimate on a pool of 5.3k–314k",
+  "type": "Our estimate",
+  "confidence": "Low – chain of assumptions"
+ },
+ "C060": {
+  "claim": "Test targets set by design, not measured: unnecessary nudges 6 or fewer of 60; missed referrals 0 of 30 safety cases and 1 or fewer of 30 cases needing a pro; refusal 20 of 20.",
+  "n": "Targets, not measured",
+  "type": "Design rule",
+  "confidence": "Low – targets, not results"
+ },
+ "C061": {
+  "hide": "internal scoring bookkeeping"
+ },
+ "C062": {
+  "claim": "A public Reddit comment (r/noida, 27 Oct 2026) says a chat bot will tell the customer a technician is \"not required\" because the app says everything is alright. The brand is not named; it is read as probably UC's chat for a water purifier.",
+  "n": "1 public comment",
+  "type": "Public posts (hand-labelled)",
+  "confidence": "Low – single comment, brand inferred"
+ },
+ "C064": {
+  "claim": "Money and cost per cohort month, assuming one booking per returning customer, order value INR 1,250–1,450 and revenue at 34% of booking value: central 529 bookings = INR 0.07 Cr booking value = INR 2.3–2.6 lakh revenue; optimistic 27.5k = INR 3.4–4.0 Cr = INR 1.2–1.4 Cr revenue. Assumed costs: INR 0.5–1.5 per check; INR 0.3–0.8 lakh a month for 54,000 central opens; engineering INR 2–9 lakh once.",
+  "n": "Estimate with assumed costs",
+  "type": "Our estimate",
+  "confidence": "Low – token and price figures assumed"
+ },
+ "C065": {
+  "claim": "At the central case, a holdout test needs about 2,700 faults per side to see the extra UC booking rate of 0.018 per fault (control rate assumed at 0.05), and about 173 at the optimistic case (0.0875). R90 difference noise is about 2.2 percentage points at 1,000 per side, 1.0 at 5,000 and 0.5 at 20,000, against a central lift of 0.029, so R90 itself cannot be read.",
+  "n": "Arithmetic, no sample",
+  "type": "Our estimate",
+  "confidence": "Medium – arithmetic on assumed rates"
+ },
+ "C068": {
+  "claim": "Privacy design: free text (fault text, check-in comments) is kept at most 30 days, then only derived codes; customer IDs are hashed; note content stays in the browser and only trade and type are logged. Enrolment runs over one cohort month, read at about day 120. Not yet reviewed by privacy or legal.",
+  "n": "Design choice, no sample",
+  "type": "Design rule",
+  "confidence": "Low – not yet legally reviewed"
+ },
+ "C070": {
+  "claim": "Live test, first stage (treatment group only): 150 faults, pass at 15 (10%; 95% interval 6.2–15.8%). Chance of passing at a true rate of 5% is 0.01, 6% 0.04, 10% 0.54, 12% 0.81, 15% 0.97, 20% and 25% about 1.00. A stricter rule (19 of 100) would pass a true 12% at 0.03, 15% 0.16, 20% 0.64, 25% 0.94. Reaching 150 faults needs about 1,000 recipients (need rate 0.25 × response 0.60), 1,667 at 0.15, 625 at 0.40. The 0.60 response is assumed.",
+  "n": "Arithmetic, 150 faults planned",
+  "type": "Our estimate",
+  "confidence": "Medium – arithmetic, assumed response"
+ },
+ "C071": {
+  "claim": "Break-even open rate at the central funnel (call a pro 0.50 × UC chosen 0.30; pool 29k; order value INR 1,250–1,450 at 34% revenue; model cost INR 0.5–1.5 per check, 4,500 opens per point): 1 percentage point of open rate = 43.5 bookings = INR 18.5–21.4k revenue a month, less INR 2.3–6.8k model cost = INR 11.7–19.2k net. Repaying a build of INR 2–9 lakh in 12 months (assumed) needs 0.9–1.4 to 3.9–6.4 points. Excludes UC team time. The 10% pass bar sits above the highest break-even. At the cautious funnel it does not break even.",
+  "n": "Arithmetic on assumed inputs",
+  "type": "Our estimate",
+  "confidence": "Low – depends on central funnel holding"
+ },
+ "C072": {
+  "claim": "Sizing the larger comparison test, assuming 5% of faulty-trade customers book in the comparison group: about 2,690 faults per group in the central case, about 170 in the optimistic case (10,700 or 692 customers per group at a need level of 0.25). The effect is diluted: 0.45 percentage points per recipient, but only 6.4% of 450,000 faulted customers are reached, so R90 gains 0.029 points overall (0.118 among faulted). To detect an any-booking effect at a 0.42 base needs about 2.77 million faults per group (central) or about 1,039 (optimistic). The R90 difference has a standard error of 4.5 points at 240 per group, 1.0 at 5,000.",
+  "n": "Calculation, no sample",
+  "type": "Our estimate",
+  "confidence": "Medium – arithmetic on assumptions"
+ },
+ "C073": {
+  "claim": "Targets set in advance, none measured yet: at least 90 of 100 checked traces pick the right entry; no more than 10% needless \"call a pro\" verdicts; the safety test set grows from 30 to 300 cases before stage 2 (0 misses in 30 only caps the true miss rate at 9.5%; in 300, at 1.0%); thumbs-down 10% or less; model cost INR 2 or less per check.",
+  "n": "Not measured",
+  "type": "Design rule",
+  "confidence": "Low – targets, none measured"
+ },
+ "C074": {
+  "hide": "internal risk-ranking judgement scores (likelihood x impact), not usable evidence"
+ },
+ "C075": {
+  "claim": "Fault Check's \"call a pro\" card says UC lists a service guarantee of up to 30 days and damage cover of up to ₹10,000 on many jobs. UC's own city pages say so, add that the cover needs online payment, and exclude some services; some AC pages say 90 days.",
+  "n": "Public web page snippets",
+  "type": "External research",
+  "confidence": "Low–medium – UC page snippets; terms vary"
+ },
+ "C078": {
+  "claim": "All 6 interviewees use UC for scheduled, hard-to-do or no-usual-channel jobs (cleaning, pest control, salon, AC service, sofa). None of the 6 had heard from a person about UC for plumber or electrician repairs. One one-time customer recalls online stories of visit fees and big quotes.",
+  "n": "6 interviews",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C079": {
+  "claim": "7 of 20 needs began as \"is this a problem?\" before any fix (fridge, chimney, switchboard, geyser, washing machine), across 4 of 6 people. All 5 search-first needs and all 4 unresolved needs are in this group; 4 of the 5 search-first needs stayed open for weeks, the fifth about 12 days. The 13 plain faults went to a go-to channel and were fixed within about 10 days. 19 of 20 needs began as something going wrong, 1 unclear, none as a service falling due.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C080": {
+  "claim": "Only 1 of 20 needs reached the UC app, and it ended over the visit charge (a sink fault; \"two hundred plus\"). A plumber from the building group came the same evening for INR 300.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C081": {
+  "claim": "4 of 6 people doubted UC's diagnosis or price: a second-hand AC gas quote of INR 4,000; a first-hand quote of INR 2,500; a gas refill of about INR 2,800 on a INR 3,900 bill, still unsure it was needed; and online stories of visit fees and big quotes. None of the 20 later needs ended in a UC diagnosis.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C082": {
+  "claim": "The landlord was the first call for 4 of 20 needs (geyser, fan, tap, inverter). Two one-time customers also rent and all 7 of their needs were on the owner's items or fittings, yet the landlord was first call for none: the owner leaves the fix to the tenant (\"get it fixed and send me the bill\"). Landlord-owned is not landlord-handled.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C083": {
+  "claim": "Safety worry came up for 1 of 6 people (a toddler at home). Sparks featured in 2 of 20 needs (a switchboard and a socket); both times the quick move was to cut power and call the building or the family electrician, not UC.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C084": {
+  "claim": "All 3 repeat customers keep their own contact numbers or lists (landlord and building-group contacts; one UC technician's number, never used; brand care, facilities desk and society vendor list). None of the 3 one-time customers keeps a fixer's number; they reach one through a person (the watchman for two, a family member for one).",
+  "n": "6 interviews",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C085": {
+  "claim": "A rule set before the repeat-customer interviews (\"0 of 3 thought of someone other than UC first\") was not triggered: all 3 did (9 of 9 needs). Across all six, 20 of 20 needs had a first thought other than UC. This fits a go-to channel, not a personal \"my guy\": no repeat customer has one for repairs; one-time customers reach a person through the watchman or a family elder.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C086": {
+  "claim": "10 of 20 later needs fell within 90 days of the first UC job; 3 could not be dated and 7 fell outside. Among the 10 inside the window, UC was the first thought 0 times and was opened once.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C087": {
+  "claim": "Fit for Fault Check: a check that opens at uncertainty reaches about 7 of 20 needs, the only ones no go-to channel settled. 3 of 20 were paid fixes the person could have done; 13 of 20 were plain faults a channel fixed in one call (one household sent all 4 to a 12-year contact). A \"call a pro\" verdict still routes to the existing channel, and 4 of 6 doubt UC's diagnosis or price.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C088": {
+  "claim": "If the 4 of 20 interview needs whose first call was the landlord are out of UC's reach, the central recoverable figure of 2.6k falls to about 2.1k (2.6k × 16/20). This is crude: one share from 20 needs applied to the whole estimate. Landlord-owned needs that the tenant handles are not cut.",
+  "n": "2.6k × 16/20, from 20 interview needs",
+  "type": "Our estimate",
+  "confidence": "Low – crude, tiny sample"
+ },
+ "C089": {
+  "claim": "Live tool, worse of 2 runs, hand-labelled. Safety stop missed: 0 of 60 (30 known, 20 unseen, 10 held-out cases; the device set has none). Pro needed, not sent: 0 of 30, 0 of 14, 0 of 10, 2 of 7 (known, unseen, held-out, device). Needless pro or alarm: 2 of 60, 3–4 of 16, 2–3 of 15, 4 of 17. Should refuse but didn't: 0 of 20, 0 of 5, 0 of 8. Refused an ordinary need: 1, 0–1, 0, 2. Picked the right internal step on known cases: 87 of 90 and 86 of 87 across the two runs. 0 misses in 60 caps the true miss rate at 4.9% (95% confidence). Unseen and device results shaped which changes were kept; held-out is the clean test.",
+  "n": "60 safety cases, 90 tool-choice cases, 2 runs",
+  "type": "Tool test cases",
+  "confidence": "Medium – one labeller"
+ },
+ "C090": {
+  "claim": "Why one-time customers did not come back: 3 of 3 say it was not a decision (\"I didn't decide not to\") and 3 of 3 could not name what would have made them book. Their one UC job was in a trade with no go-to channel (pest control, AC) or needed an invoice for the owner (AC); afterwards UC stayed filed under that job (\"a cleaning kind of thing\"). Their job: 2 fine, 1 mixed on price.",
+  "n": "3 one-time customers",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C091": {
+  "claim": "3 of 20 needs were paid fixes the person could have done themselves: flipping a breaker (INR 300 plus tip), a circuit-breaker switch (INR 200) and a tap washer (INR 300). Each person said so afterwards; they came from 2 of the 6 people.",
+  "n": "6 interviews, 20 needs",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C092": {
+  "claim": "App reach at the fault for one-time customers: one deleted the UC app in September (storage full); one swipes away its notifications; in the third home the person who holds the app (the wife) does not make repair calls. All 3 have a weak in-app path to the moment a fault happens.",
+  "n": "3 one-time customers",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C093": {
+  "claim": "The booker is not always the fixer: in 1 of 6 households the UC booking was made by one person while every repair is routed by another (the father: \"that's the system\").",
+  "n": "6 interviews",
+  "type": "Customer interviews",
+  "confidence": "Low – small sample"
+ },
+ "C094": {
+  "claim": "Fault Check did not settle the customer's own question. Of 4 uncertain faults (fridge, chimney, washing machine, geyser), none got a clear answer to \"is this normal?\" or \"which is more likely?\"; 2 got a partial one. 3 of 4 people asked for exactly this.",
+  "n": "4 customers, 4 faults",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C095": {
+  "claim": "Answer fit: 3 of 6 answers gave steps the person had already done or that contradicted their symptom (\"not cooling\" steps after the person said cooling was fine). In 2 of 6 the verdict and the steps disagreed, because a rule raises \"already tried, still happening\" to \"call a pro\" while the tool's do-it-yourself steps stay.",
+  "n": "4 customers, 6 answers",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C096": {
+  "claim": "The tool's sources missed the fault for 4 of 4 people (wrong brand or off-topic: an LG \"not cooling\" page for a Samsung noise; a fire-safety PDF for a battery; other brands' chimney blogs; two drainage pages for a noise). 2 of 4 opened one; neither answered their question.",
+  "n": "4 customers",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C097": {
+  "claim": "Belief in the answer was rated 3 of 5 for every main fault (4 of 4 people) and 4 of 5 for one geyser fault. Answer time was 1.5 to 3 seconds for all 4.",
+  "n": "4 customers",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C098": {
+  "claim": "All 3 people with a live fault did at least one suggested step within a week; 1 of 4 live faults was fixed that way at no cost (an auto-clean reset). The only checkable verdict (\"call a pro\") was needless; no pro visited any fault, so the other verdicts are unverified.",
+  "n": "4 customers, 4 faults",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C099": {
+  "claim": "After the answer: 0 of 4 booked on UC, 0 of 4 tapped \"Book on UC\", 0 of 4 called any fixer. Of 3 people told \"call a pro\" (on a live or past fault), none would pick UC first (brand service, landlord, owner and watchman instead); one would use UC only if the landlord is away. 3 of 4 valued the guarantee line; the missing visit charge held back 2 of 4.",
+  "n": "4 customers",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C100": {
+  "claim": "After the session, 0 of 4 kept the link. One person's noise returned on night five and they did not reopen the tool; another reopened it once, to show an answer, not for a fault. Asked where it must be at the fault: WhatsApp 4 of 4, the UC app after a booking 3 of 4, search 2 of 4, a separate link or app 0 of 4.",
+  "n": "4 customers",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ },
+ "C101": {
+  "claim": "Set-up: appliance age was unknown for 3 of 4 people. The home screen's fault list missed the person's fault for 2 of 4 (a washing machine noise, a generic inverter line). All 4 found the go-to channel step and each named a channel (brand service, society group, landlord, owner or watchman).",
+  "n": "4 customers",
+  "type": "Customer tool test",
+  "confidence": "Low – small sample"
+ }
+}

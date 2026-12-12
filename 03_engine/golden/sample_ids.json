@@ -1,0 +1,1202 @@
+[
+{
+"id": "as_14708502781",
+"stratum": "store_3"
+},
+{
+"id": "rd_p_1rnuck7",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_n522xdf",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_5afa444d-4e1d-4703-874b-bfd8b48301ca",
+"stratum": "store_2"
+},
+{
+"id": "gp_c77649b6-abd6-4d4f-87ad-d428e757cd76",
+"stratum": "store_3"
+},
+{
+"id": "gp_e04dc957-0cb6-4514-9a28-54f294ca7891",
+"stratum": "store_3"
+},
+{
+"id": "gp_f614e03a-2859-4e0b-9b6b-5e0fe3d427ee",
+"stratum": "store_1"
+},
+{
+"id": "rd_c_oedfkrj",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_990f4968-ffe2-45ce-8662-c4f66b147f29",
+"stratum": "store_2"
+},
+{
+"id": "rd_p_1vbn4n9",
+"stratum": "reddit_uc"
+},
+{
+"id": "as_14788415814",
+"stratum": "store_1"
+},
+{
+"id": "gp_d1f59869-4462-4c2a-b6a6-6c2438735d7d",
+"stratum": "store_2"
+},
+{
+"id": "gp_f475981f-f46c-4a6c-8abf-6be6c72ad685",
+"stratum": "store_5"
+},
+{
+"id": "gp_95e8f751-fb5d-4912-b70d-d146f3d9e49c",
+"stratum": "store_4"
+},
+{
+"id": "gp_70f0833f-addc-4a6b-9ad9-2b8663d190a5",
+"stratum": "store_5"
+},
+{
+"id": "gp_724fa0c0-8f1e-4a9b-908d-0bc7bfb46690",
+"stratum": "store_2"
+},
+{
+"id": "gp_322173c7-8bdc-496b-8cb0-cbb60574a55a",
+"stratum": "store_2"
+},
+{
+"id": "gp_42b2f830-302c-4361-a46d-f5320c0a286f",
+"stratum": "store_5"
+},
+{
+"id": "gp_5599a6f5-7087-4f34-b5f7-170b76f79b4c",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1oudqx2",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_20502623-20f1-4049-8d64-5749cd812aa2",
+"stratum": "store_2"
+},
+{
+"id": "gp_64bd5024-c3cd-4149-8a91-85ee43a29999",
+"stratum": "store_5"
+},
+{
+"id": "gp_5bc2d6be-ea5e-469d-a991-849a96b06b86",
+"stratum": "store_3"
+},
+{
+"id": "gp_68d71c46-4e85-4679-8ec4-0466ff5f1e60",
+"stratum": "store_1"
+},
+{
+"id": "gp_b9cd2c24-ab29-4b6b-ac08-76dac3782395",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1tih1vv",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_f2309e7e-4404-47e2-a3f9-6123945b9e75",
+"stratum": "store_2"
+},
+{
+"id": "rd_p_1txvsv6",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_17ae5275-a1c5-4e23-a8d9-8a54c16a5357",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1rs2rf5",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_7ac41b05-adc8-49c1-a7e5-2e302088b806",
+"stratum": "store_4"
+},
+{
+"id": "gp_30b92575-c40f-4378-87b7-c0dea15af19b",
+"stratum": "store_1"
+},
+{
+"id": "gp_f66c2cc5-d0b4-4d0c-af86-146c7ee05fac",
+"stratum": "store_3"
+},
+{
+"id": "gp_9fac028b-1e39-4ccf-9833-a4e9d40d9266",
+"stratum": "store_4"
+},
+{
+"id": "gp_3bac09e2-eb9a-4e36-953d-682adc088b27",
+"stratum": "store_4"
+},
+{
+"id": "gp_d19dab4c-3356-4909-beef-2d5261bd0c87",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1qve4t6",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_f930cd3f-6db7-4886-b348-8b97291c01ce",
+"stratum": "store_3"
+},
+{
+"id": "gp_90336807-fb85-4085-be6b-7f52244ea1df",
+"stratum": "store_3"
+},
+{
+"id": "gp_640ef7b2-5032-4793-a6e3-40069ad71526",
+"stratum": "store_4"
+},
+{
+"id": "gp_3c97b6db-eb9e-40f6-a764-f87278c48358",
+"stratum": "store_1"
+},
+{
+"id": "gp_2108f329-25f9-4145-8169-439a7f97252e",
+"stratum": "store_4"
+},
+{
+"id": "gp_19098e65-eced-497f-b516-3797db0985bb",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1t0b051",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_b450bd73-debd-435d-8fe7-f145ee23bb97",
+"stratum": "store_1"
+},
+{
+"id": "gp_f1022933-e62f-4d87-b269-b88629b4a639",
+"stratum": "store_1"
+},
+{
+"id": "gp_c1d9a7ec-7615-45a4-b91e-4dee0dd03ea5",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1ue9zff",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1vtl1p0",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_52f34eb7-a801-47bf-9e1d-bfb725fe7dae",
+"stratum": "store_5"
+},
+{
+"id": "gp_46a0fe82-d5c9-4e79-92b5-971fa1c9e64c",
+"stratum": "store_3"
+},
+{
+"id": "gp_99226311-a2f2-4ecf-b1ed-7d28518cd95e",
+"stratum": "store_5"
+},
+{
+"id": "gp_0370c516-50c1-4aff-bfa8-c8c7d61e489d",
+"stratum": "store_1"
+},
+{
+"id": "gp_bed5644c-fcc1-4bf4-a2e4-ec8bf8f89a22",
+"stratum": "store_3"
+},
+{
+"id": "gp_dffca5a0-ff3e-4d70-9ef1-2ace5faeed37",
+"stratum": "store_2"
+},
+{
+"id": "gp_9717b73f-1280-4ce8-bb84-ccea692e4a06",
+"stratum": "store_3"
+},
+{
+"id": "gp_9396c87b-ceb6-4bc4-bd75-361c0a415b53",
+"stratum": "store_4"
+},
+{
+"id": "gp_c0da7e50-83bf-42c8-a0b2-a3fc1237854d",
+"stratum": "store_5"
+},
+{
+"id": "gp_7446bf5e-2943-434e-a653-ed59e622525e",
+"stratum": "store_3"
+},
+{
+"id": "as_14737043785",
+"stratum": "store_4"
+},
+{
+"id": "gp_23c15fe3-2513-4125-a7ea-722ed5df488a",
+"stratum": "store_5"
+},
+{
+"id": "as_14732204372",
+"stratum": "store_2"
+},
+{
+"id": "gp_62ee6c84-d87b-4cad-9bce-41142db9861b",
+"stratum": "store_1"
+},
+{
+"id": "gp_c0a9b8be-675a-4913-a33f-52c8c3a26f0c",
+"stratum": "store_1"
+},
+{
+"id": "gp_90820d41-7a1d-4b55-904e-23a5f40fe2fb",
+"stratum": "store_4"
+},
+{
+"id": "gp_320a65dd-a855-4753-aff8-904de0ebca2f",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1mv6pu3",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_084c6a52-5d77-442a-a371-15b5692bf57a",
+"stratum": "store_2"
+},
+{
+"id": "gp_3600f60b-4332-48f8-a8d6-a2286ab73a53",
+"stratum": "store_5"
+},
+{
+"id": "as_14732579456",
+"stratum": "store_2"
+},
+{
+"id": "gp_7eb30d18-dfb4-4100-9df1-62679d20f2ab",
+"stratum": "store_4"
+},
+{
+"id": "gp_83167e88-7e8e-486d-bece-40cd482e501b",
+"stratum": "store_3"
+},
+{
+"id": "gp_17f1f4a9-9bfc-4a83-8ed5-954452d5ae45",
+"stratum": "store_4"
+},
+{
+"id": "gp_bafb5aac-dc0a-45fd-9846-33a11734bcb5",
+"stratum": "store_1"
+},
+{
+"id": "as_14704587855",
+"stratum": "store_4"
+},
+{
+"id": "gp_de6fe195-7b60-4682-aa19-444c4d2ffc89",
+"stratum": "store_1"
+},
+{
+"id": "gp_72691238-692e-4b28-a7ed-94ecf421d30d",
+"stratum": "store_3"
+},
+{
+"id": "gp_5afc2d29-9a01-4df5-bbc0-6f606b35f28e",
+"stratum": "store_1"
+},
+{
+"id": "gp_a363e2b0-15b8-41c4-bb1d-de0ba3b948dc",
+"stratum": "store_2"
+},
+{
+"id": "rd_p_1pfova4",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_9acc49cc-32d9-464c-871c-c78e6797e934",
+"stratum": "store_3"
+},
+{
+"id": "gp_0e5c0a17-bee0-412b-86e3-a37a3438b382",
+"stratum": "store_5"
+},
+{
+"id": "gp_b752ba1e-fa7c-41a1-a8a0-be3326574bd0",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1rggg4j",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1m8jvoh",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_f6770156-393d-4bb9-b9cd-efb9f324df0f",
+"stratum": "store_3"
+},
+{
+"id": "gp_389dc6c1-4e43-4f2f-8ce4-16eb0ff8feee",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1pop077",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_7e0fef5f-1131-4d1e-943a-6b21357eac61",
+"stratum": "store_5"
+},
+{
+"id": "gp_a48e26d5-9ffd-48fa-8023-fa680e9e3f6a",
+"stratum": "store_4"
+},
+{
+"id": "rd_c_mgatexp",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1sn3387",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_35e73f0c-0196-4105-8956-25e1a27693d4",
+"stratum": "store_5"
+},
+{
+"id": "gp_f5f3df00-5e0b-4888-bb8f-b1f422a3e1e2",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1usdwn8",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_ca844021-8d9e-4b71-b937-ef6765c51edb",
+"stratum": "store_5"
+},
+{
+"id": "gp_89ae082e-8964-45f6-8b4d-839a123d5451",
+"stratum": "store_1"
+},
+{
+"id": "gp_a70cc35a-9b11-4b6b-b915-3f6b7b2cd1ab",
+"stratum": "store_3"
+},
+{
+"id": "gp_4e08ba4b-925b-4688-b782-aa621d57d54f",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1iwrsa8",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1vak3yn",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_624f00c7-f7e1-43e7-a585-0eeae57af1e7",
+"stratum": "store_5"
+},
+{
+"id": "gp_18749d74-0cc6-435d-a8a7-a6d409ac7467",
+"stratum": "store_4"
+},
+{
+"id": "rd_c_oxo77to",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1q5dkqx",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1kaukdd",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_4890438f-eac2-42e5-a97d-0d990a6e42ee",
+"stratum": "store_3"
+},
+{
+"id": "gp_0b9a3d04-39b9-4470-aa98-ade4f12faa98",
+"stratum": "store_3"
+},
+{
+"id": "gp_628c8aeb-8eff-4153-a10c-11c2255544c8",
+"stratum": "store_3"
+},
+{
+"id": "gp_e4c40ef3-12ea-44ed-b6af-d6b88744b451",
+"stratum": "store_2"
+},
+{
+"id": "gp_160202ef-b42c-478d-a5fe-9041b0347b56",
+"stratum": "store_3"
+},
+{
+"id": "gp_08232744-ce69-48c2-8313-b6cc05eeff6c",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1o06yo5",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_58660c88-3944-4a01-99cf-6926cd488118",
+"stratum": "store_3"
+},
+{
+"id": "gp_00f09e15-674e-4e06-800d-394b9f0c8dec",
+"stratum": "store_1"
+},
+{
+"id": "gp_b6cc70b2-074a-4127-a159-0f57b771bca0",
+"stratum": "store_2"
+},
+{
+"id": "gp_a5549538-5739-415c-9b03-78cf5a9002ee",
+"stratum": "store_2"
+},
+{
+"id": "rd_p_1xh0fop",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_c460ba68-0fc7-43df-a11c-5bf68a90b219",
+"stratum": "store_1"
+},
+{
+"id": "gp_a02f5ed3-218f-43b7-830c-ed72f7a427ad",
+"stratum": "store_2"
+},
+{
+"id": "gp_c889c7fd-0f41-4038-ac1e-f4f7096014cc",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1rs2vn5",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_89c7ba6e-a9b0-4846-99d4-d7c0b58f706f",
+"stratum": "store_5"
+},
+{
+"id": "gp_5cec0e30-685e-4d4d-85a3-b72169d0dde0",
+"stratum": "store_4"
+},
+{
+"id": "gp_4d09a575-6a11-4ed6-a14b-28f4e78b431e",
+"stratum": "store_5"
+},
+{
+"id": "rd_c_nlzbhxw",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_a5e26f01-9f63-4b59-a128-a5b01e1bbc22",
+"stratum": "store_5"
+},
+{
+"id": "as_14737403942",
+"stratum": "store_2"
+},
+{
+"id": "gp_36e21dbc-008b-4bfd-9737-d37753eea451",
+"stratum": "store_4"
+},
+{
+"id": "gp_2060ae74-c82b-4367-b89a-f5dff42063f1",
+"stratum": "store_3"
+},
+{
+"id": "gp_5a699a88-5f42-4b84-b057-5a534d5b86cd",
+"stratum": "store_3"
+},
+{
+"id": "gp_47dcddbe-c227-438d-9a0c-f92defc3bc1d",
+"stratum": "store_5"
+},
+{
+"id": "gp_6f0d4600-6435-4280-96d4-b922e8805558",
+"stratum": "store_3"
+},
+{
+"id": "gp_9706c902-1fe7-4a25-ba0f-75f63dc5f7dc",
+"stratum": "store_2"
+},
+{
+"id": "gp_69674708-2593-4f50-a17a-094d852e1a34",
+"stratum": "store_2"
+},
+{
+"id": "gp_1dba0814-b152-4c17-ae82-080aa57e9362",
+"stratum": "store_5"
+},
+{
+"id": "gp_8b80ed48-5079-4c59-a2c6-4879a380d091",
+"stratum": "store_3"
+},
+{
+"id": "gp_d67969dd-0aa9-48c5-8b0a-af3f10388b0b",
+"stratum": "store_4"
+},
+{
+"id": "gp_ce54a7bf-b9f8-4264-ba8f-3220857f4e24",
+"stratum": "store_2"
+},
+{
+"id": "gp_436c2a77-7e43-455c-b622-b6bce55566ce",
+"stratum": "store_3"
+},
+{
+"id": "gp_792f73b7-9df5-46af-bd88-56e736edd90a",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1m8u8lh",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_nmc7y5s",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_ab2bf36c-fad0-4089-8d17-42fac06c92bb",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1wpsw8s",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_e258312c-8721-4ac9-b407-720c9b635140",
+"stratum": "store_1"
+},
+{
+"id": "gp_75ea086a-67fd-464c-bfc7-2550df30daef",
+"stratum": "store_2"
+},
+{
+"id": "gp_37543b12-9a57-4860-b000-f7a5c26e8779",
+"stratum": "store_4"
+},
+{
+"id": "gp_a2eef4a4-ead6-4fd6-a84e-77a560ac7bff",
+"stratum": "store_5"
+},
+{
+"id": "gp_d3ee5c13-482c-45a1-aafd-e67afae7de4a",
+"stratum": "store_3"
+},
+{
+"id": "gp_a640b2ef-8d0b-418d-9cf2-93484f6b22b8",
+"stratum": "store_2"
+},
+{
+"id": "gp_bb9cf471-6254-4fdc-81b0-50dc8b161c32",
+"stratum": "store_3"
+},
+{
+"id": "gp_d7e7bf55-396c-47a9-8fea-a170e59dcb4f",
+"stratum": "store_2"
+},
+{
+"id": "gp_7c2213e1-5638-401b-8485-2f3b77ac0b48",
+"stratum": "store_1"
+},
+{
+"id": "gp_a363b32f-5cc3-4f04-86f7-6a19f2ed53c5",
+"stratum": "store_5"
+},
+{
+"id": "gp_6510a54b-a47c-40c7-8472-1767f3439dff",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1sl3zpw",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_699c43c8-8fba-43ed-93f9-19bcee78b63c",
+"stratum": "store_5"
+},
+{
+"id": "gp_20ba1343-7f84-4be6-915c-9cfc1b5cd491",
+"stratum": "store_2"
+},
+{
+"id": "gp_6d7958b4-56dc-4f88-9e5f-4714c362f0e4",
+"stratum": "store_3"
+},
+{
+"id": "gp_9902f51b-34c1-407b-92ab-7bf7ec17c855",
+"stratum": "store_2"
+},
+{
+"id": "gp_17f7d0d3-4b8d-454e-b84a-425f23e972eb",
+"stratum": "store_4"
+},
+{
+"id": "gp_b0905d84-60d2-428d-80aa-04472772f8af",
+"stratum": "store_2"
+},
+{
+"id": "gp_7a9e6c4b-0c80-4cf2-942a-bcc5f74605ad",
+"stratum": "store_2"
+},
+{
+"id": "gp_7698823d-f0b6-46fc-bbb7-0b3fab91be1e",
+"stratum": "store_4"
+},
+{
+"id": "gp_5854dd14-7afd-4c77-95d5-cf18f005f766",
+"stratum": "store_2"
+},
+{
+"id": "gp_d71a9f26-f5e4-427e-9d29-5643ab304b72",
+"stratum": "store_2"
+},
+{
+"id": "gp_3d4b8698-8f8e-45ac-a46f-22464b5d59d5",
+"stratum": "store_2"
+},
+{
+"id": "gp_9dc0d726-aa1f-4188-bf5b-1524336122c4",
+"stratum": "store_4"
+},
+{
+"id": "gp_1582a389-8d4d-4897-a402-7e0162b6a92b",
+"stratum": "store_1"
+},
+{
+"id": "gp_261c33cb-df66-4c63-ab2c-db244fb6be50",
+"stratum": "store_3"
+},
+{
+"id": "gp_d122dad4-2cb3-40d9-a94e-97198f2e2580",
+"stratum": "store_2"
+},
+{
+"id": "gp_45c54374-690a-4b88-bbe4-fc18e5d29d63",
+"stratum": "store_4"
+},
+{
+"id": "gp_5fbfe844-6eee-49a6-a39d-6606ea393cf8",
+"stratum": "store_5"
+},
+{
+"id": "gp_4377a966-f9b2-49d0-96de-ef9c10d52ac6",
+"stratum": "store_5"
+},
+{
+"id": "rd_c_omcfflv",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1twa1hq",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_dd1593da-b311-40a6-acad-1c98eedafe5b",
+"stratum": "store_1"
+},
+{
+"id": "gp_9595ea58-ed84-4952-84bf-cab9b1262fb5",
+"stratum": "store_5"
+},
+{
+"id": "gp_fcc8e916-becc-4f19-bf10-d9551ca6f618",
+"stratum": "store_3"
+},
+{
+"id": "rd_c_p0mpjei",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1ks2l7i",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_d5c8f8c4-917a-4a32-84eb-3efe59cf579a",
+"stratum": "store_1"
+},
+{
+"id": "gp_c9b2aa69-da80-4379-b784-e048bc775262",
+"stratum": "store_2"
+},
+{
+"id": "rd_c_nik8c36",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_2b1396cb-413e-4d46-b9ca-7f7829cda94b",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1j3hz69",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_acdc6b20-23a8-48c6-bfc2-e38735cb8875",
+"stratum": "store_5"
+},
+{
+"id": "gp_bfc07609-19af-4add-990c-abc3ac10915e",
+"stratum": "store_5"
+},
+{
+"id": "gp_4cb0d99b-09da-4d24-8a14-e250c14a63fa",
+"stratum": "store_4"
+},
+{
+"id": "gp_e0b114b8-5b02-4248-a2c6-4b9e05ade185",
+"stratum": "store_5"
+},
+{
+"id": "gp_19fcb13c-5034-4c93-a1fc-1f9c26a6bbcb",
+"stratum": "store_1"
+},
+{
+"id": "gp_104aed97-b0d0-4388-b526-13d24ad831f6",
+"stratum": "store_1"
+},
+{
+"id": "rd_p_1pw4lxm",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_7945c68b-3a74-4d6a-b025-a4706e14adc0",
+"stratum": "store_3"
+},
+{
+"id": "gp_650294b6-3f2a-4d36-8a43-c77ad44f3924",
+"stratum": "store_1"
+},
+{
+"id": "as_14783819505",
+"stratum": "store_3"
+},
+{
+"id": "gp_bf93c25b-33ef-4bbf-abcd-c9865ed4f3de",
+"stratum": "store_2"
+},
+{
+"id": "rd_c_o4e0usa",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_pbe56nk",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_ac64f695-59e5-4727-bac1-b08c453a8f79",
+"stratum": "store_1"
+},
+{
+"id": "gp_fa61367f-58a7-436b-870c-562d8b396137",
+"stratum": "store_5"
+},
+{
+"id": "gp_c78f54bd-9651-4097-a9c5-409fcfd69983",
+"stratum": "store_1"
+},
+{
+"id": "gp_4952c45f-5804-4499-b6e8-c99774f00022",
+"stratum": "store_3"
+},
+{
+"id": "gp_26df5563-481c-4259-9aa3-7cc952f10c6b",
+"stratum": "store_1"
+},
+{
+"id": "gp_699993c0-7cfd-4250-b1bb-36fdb038e887",
+"stratum": "store_1"
+},
+{
+"id": "gp_037af11f-ec3a-4b12-bdb8-808fe15ddb76",
+"stratum": "store_1"
+},
+{
+"id": "gp_0d75cc47-42b4-4eba-b588-ad47fca80873",
+"stratum": "store_2"
+},
+{
+"id": "gp_e88366f7-e169-4154-8ea0-b4f0629e085e",
+"stratum": "store_5"
+},
+{
+"id": "gp_9dd75434-579f-48d7-9061-c115e763c130",
+"stratum": "store_2"
+},
+{
+"id": "gp_258240a1-7583-4203-b242-9eaea6613080",
+"stratum": "store_4"
+},
+{
+"id": "gp_4c484f8b-b42e-4971-b01d-0ee95399c802",
+"stratum": "store_2"
+},
+{
+"id": "rd_p_1rz99wr",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_78fa8f2f-f359-4fb5-b4cd-d5a871f5a3ed",
+"stratum": "store_1"
+},
+{
+"id": "gp_791d6292-cf3b-476a-be05-8b44efb9d1de",
+"stratum": "store_2"
+},
+{
+"id": "rd_p_1vhpn5d",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_dd89d399-c434-4af2-87a2-7748783957ba",
+"stratum": "store_4"
+},
+{
+"id": "gp_168f5167-0af4-447f-bd04-8f1ed930af1e",
+"stratum": "store_2"
+},
+{
+"id": "gp_74c157fb-2277-44ba-b201-19031bd0b616",
+"stratum": "store_5"
+},
+{
+"id": "gp_0682c822-a027-4de5-81c2-8ae20fc03b11",
+"stratum": "store_4"
+},
+{
+"id": "gp_a6d6b07f-9355-43c0-8411-14120f61cd5f",
+"stratum": "store_2"
+},
+{
+"id": "gp_c0fe2377-cab9-45a9-a2e6-5bed5fd01bfc",
+"stratum": "store_2"
+},
+{
+"id": "gp_9f70f976-ff93-4230-95fb-a3257fe3609c",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1uldt5u",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1t2pamz",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_cdce26db-ad1c-4571-b2eb-453ce7db242e",
+"stratum": "store_2"
+},
+{
+"id": "rd_c_negy8u3",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_23f3df4e-3dd4-489d-9c9f-f05184fc2470",
+"stratum": "store_3"
+},
+{
+"id": "gp_0b267a52-c452-41e4-b7c2-7b26b0fc758b",
+"stratum": "store_1"
+},
+{
+"id": "gp_5010c928-53f3-40ce-a72e-60a3d6ca15c8",
+"stratum": "store_4"
+},
+{
+"id": "gp_76f4519c-fb63-40af-bef9-e7ff59d7a5c6",
+"stratum": "store_2"
+},
+{
+"id": "gp_f14b6506-d7c1-48a3-9614-54d6e0ceae3c",
+"stratum": "store_4"
+},
+{
+"id": "gp_87320d97-6ea2-4f1a-bad9-def1d712cfce",
+"stratum": "store_1"
+},
+{
+"id": "gp_f01b5d6e-fe38-4d4c-805f-ce6689f8c768",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1rw3obh",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1m8u8b0",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_c769b12e-9987-4257-94ee-c22eae0641ae",
+"stratum": "store_4"
+},
+{
+"id": "gp_8645c949-b1d0-4e3a-8818-ef63e1cbce3d",
+"stratum": "store_3"
+},
+{
+"id": "gp_d83c4135-0b7b-4c83-8f97-dee32fdc539e",
+"stratum": "store_1"
+},
+{
+"id": "gp_ddba1687-8f1b-47c7-954b-189f4bb961b0",
+"stratum": "store_1"
+},
+{
+"id": "gp_3c6a7b81-b4a2-4801-8d65-09aad9079b98",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1uwx3zl",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_fd64eda2-8812-4a2f-9f20-bf380e702557",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1udo2lv",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_f9eae25b-b1a0-490a-b765-eadbf61b22ff",
+"stratum": "store_1"
+},
+{
+"id": "gp_856d93ba-a115-4f37-b136-7eb20be43b06",
+"stratum": "store_5"
+},
+{
+"id": "gp_d019863b-1ad1-407c-80d4-ef82dd90c9cb",
+"stratum": "store_4"
+},
+{
+"id": "gp_6c82148a-61f6-459d-8bbb-1caa8f3abebf",
+"stratum": "store_5"
+},
+{
+"id": "gp_ded77645-e980-427f-883b-1509bdf2156d",
+"stratum": "store_5"
+},
+{
+"id": "gp_11014226-ae76-4a3f-ab59-1304c1acd1a3",
+"stratum": "store_5"
+},
+{
+"id": "as_14733410954",
+"stratum": "store_3"
+},
+{
+"id": "gp_4a0bccfb-7e4e-4ff4-bb3b-b1fc83ce3c3a",
+"stratum": "store_4"
+},
+{
+"id": "as_14788327681",
+"stratum": "store_1"
+},
+{
+"id": "gp_d190d3d0-e6d4-4019-910b-7edec3487454",
+"stratum": "store_4"
+},
+{
+"id": "gp_4775eaab-f77d-4e24-b3f4-1c89e608ea30",
+"stratum": "store_3"
+},
+{
+"id": "rd_p_1vld98r",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_536efe03-f4a0-437d-92b1-b49991997040",
+"stratum": "store_1"
+},
+{
+"id": "as_14737198836",
+"stratum": "store_2"
+},
+{
+"id": "gp_40b0f17b-42aa-46a9-b175-0397c7dd112a",
+"stratum": "store_3"
+},
+{
+"id": "rd_p_1vf5due",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_61160cf2-87d2-4814-a815-829b53c59306",
+"stratum": "store_3"
+},
+{
+"id": "rd_p_1wxabo4",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_bb4194b3-630a-439d-b136-513f1becb60f",
+"stratum": "store_1"
+},
+{
+"id": "gp_ae95c3fd-f7d1-4e9c-bdf1-8d3ae27615e3",
+"stratum": "store_1"
+},
+{
+"id": "gp_ad3844b2-fed1-42ee-8c31-384452595ae1",
+"stratum": "store_4"
+},
+{
+"id": "gp_5a02299c-6794-42c8-b4e2-92c2032fdeb5",
+"stratum": "store_5"
+},
+{
+"id": "rd_p_1tkv5yd",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_cf370375-77c6-46d4-a3c0-0c05f18dc1dd",
+"stratum": "store_2"
+},
+{
+"id": "gp_b7650d31-97cb-45b8-9b96-23cf5ddf7216",
+"stratum": "store_4"
+},
+{
+"id": "gp_a7fe21ad-6c85-415b-875e-c9ffb3908e29",
+"stratum": "store_1"
+},
+{
+"id": "as_14789073334",
+"stratum": "store_5"
+},
+{
+"id": "rd_c_otzd09s",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_a4e6313a-798e-434c-bcbc-c157572f21cb",
+"stratum": "store_2"
+},
+{
+"id": "gp_610b5f8f-4732-4d48-b4c0-cee0a3d27c19",
+"stratum": "store_5"
+},
+{
+"id": "gp_43d0253d-827f-4d73-b9cb-fe6b857c5bfd",
+"stratum": "store_1"
+},
+{
+"id": "gp_dcf27a11-a242-492b-b2f6-a6179a6887a5",
+"stratum": "store_5"
+},
+{
+"id": "gp_a87ed5e6-a0f1-4136-932b-3e30a90dd7a4",
+"stratum": "store_3"
+},
+{
+"id": "gp_eb11e18b-794e-4a21-9c85-486b3bba09fa",
+"stratum": "store_4"
+},
+{
+"id": "gp_a6b35c0c-7861-45a1-9db5-bf5f1537d81a",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1slki0m",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_b8135f8f-4ce9-4b99-8d55-8e7c42f62ad9",
+"stratum": "store_4"
+},
+{
+"id": "gp_da336f4d-05e8-4244-8ac4-615b604c11ea",
+"stratum": "store_5"
+},
+{
+"id": "gp_1e321c4f-725f-4345-9458-ed658fee5e32",
+"stratum": "store_3"
+},
+{
+"id": "gp_5bc893e9-ac31-4524-bea2-a97be13ef7e3",
+"stratum": "store_5"
+},
+{
+"id": "gp_5cb4ec24-abd4-4b8e-9144-07a05dd8a502",
+"stratum": "store_2"
+},
+{
+"id": "gp_52fae500-6257-4790-bd7e-df68dcaa13e8",
+"stratum": "store_4"
+},
+{
+"id": "gp_71a00b10-72bf-44f9-908c-fd573d35a460",
+"stratum": "store_4"
+},
+{
+"id": "rd_p_1rp1n96",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_n0yhfz2",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_cbdb29ba-6b29-467a-92b7-45acb0734656",
+"stratum": "store_5"
+},
+{
+"id": "gp_3bb9bd47-b121-41ea-a634-7ea94bd1fbd3",
+"stratum": "store_2"
+},
+{
+"id": "gp_6a1bcad9-bd73-4a36-8b3f-43942e2c56e9",
+"stratum": "store_3"
+},
+{
+"id": "rd_c_lvhkkr5",
+"stratum": "reddit_uc"
+},
+{
+"id": "gp_f1066b84-09dd-4bb4-9d28-fd7e6c4f0333",
+"stratum": "store_4"
+},
+{
+"id": "gp_ab9d1507-e334-4cb4-bc8e-8a309fcda047",
+"stratum": "store_3"
+},
+{
+"id": "gp_c502cc7f-59d2-4eae-9fc6-c1cfed53d372",
+"stratum": "store_3"
+},
+{
+"id": "as_14711988233",
+"stratum": "store_3"
+},
+{
+"id": "gp_d457bf3e-4aed-431d-bc98-dfde6487659e",
+"stratum": "store_3"
+},
+{
+"id": "gp_3706e08e-e404-4073-b0e4-07e7d168d6a4",
+"stratum": "store_3"
+},
+{
+"id": "gp_7862e2a9-cafa-47f6-bd45-2032e39e36d5",
+"stratum": "store_2"
+}
+]

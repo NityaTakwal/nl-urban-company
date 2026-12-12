@@ -1,0 +1,79 @@
+# Teardown inventory: post-booking and next-need features (UC and alternatives)
+
+Access date for all rows: 2026-11-28. Scope: public, logged-out pages, app-store listings, press. No UC app or logged-in pages were used.
+
+## How to read this
+- **Evidence grade**: `fetched` = page text read via fetch this session. `search-snippet` = only a search-tool summary of the page was seen (many UC, NoBrokerHood, HiCare, Kent pages returned HTTP 403 to fetch). `unverified` = claim could not be confirmed; do not rely on it.
+- **Lever type**: `allowed` = customer-side feature. `OOB-money` = discount, coupon, membership, pricing, AMC/plan purchase. `OOB-pro` = changes how professionals are managed or paid.
+- "Not found in X" means absent from the page text seen, not that the feature does not exist.
+- Metric note: redos, warranty claims and refunded bookings do not count toward the metric, so guarantee features are context, not levers.
+- Source-identity warning: `urban.co/en-gb/...` and `urban.co/hero/...` pages belong to Urban, a UK company, not Urban Company (India). They were excluded.
+
+## Inventory table
+
+| feature | product | stage | description | evidence URL | grade | lever type |
+|---|---|---|---|---|---|---|
+| Request same professional for future service | Urban Company (UC) | next-need | UC AC-service pages answer an FAQ saying customers can request the same professional for future services if satisfied. No dedicated "favourites" screen found. | https://www.urbancompany.com/ahmedabad-ac-service-repair/ac-repair-near-me | search-snippet | allowed |
+| Preferred-pro rebooking, earlier slots for repeat customers | UC | next-need | UC engineering post describes preferred partner-customer pairings; repeat customers see earlier slots (reduced travel buffer, up to 3h normally). Post names no app screen, no reminders, no history. | https://medium.com/uc-engineering/enabling-platform-stickiness-through-rebooking-ebafecb82cb4 | fetched | customer side allowed; the slot reservation and leave-slot opt-in are OOB-pro |
+| Reserved next-day rebook slots; partner opt-in for repeat requests on leave slots | UC | next-need | Hours held on partner calendars for rebooking; partners choose whether to take repeat requests in leave slots. | same Medium URL | fetched | OOB-pro |
+| Booking confirmation by SMS/email with date, time, technician | UC | pre/during | Blog on what happens after booking an AC service lists confirmations. Only notification type found; not a recurring reminder. | https://www.urbancompany.com/blog/what-happens-after-you-book-an-urban-company-ac-service | search-snippet | allowed |
+| Service guarantee (30-day or 90-day, varies by page) and up to INR 10,000 damage cover | UC | post-job | Kolkata AC pages say 90-day guarantee plus INR 10k insurance; other AC/fridge pages say 30-day; Delhi NCR washing-machine page says 90-day. Terms inconsistent across pages. Claims count as warranty and are excluded from the metric. | https://www.urbancompany.com/ar/kolkata-ac-service-repair-dum-dum ; https://urbancompany.com/delhi-ncr-washing-machine-repair-sector-3-gurgaon | search-snippet | allowed (context only) |
+| Native RO purifier: IoT filter and water-quality tracking in app | UC (Native) | next-need | App Store listing: IoT-enabled real-time tracking of water and filter quality; claims no service for 3 years. Launch blog says 2 years (conflict between the two). | https://apps.apple.com/app/id1032480595 ; https://www.urbancompany.com/blog/urban-company-launches-native-a-range-of-smart-ro-water-purifiers-which-need-no-servicing-for-2-years | fetched (listing) / search-snippet (blog) | tracking signal allowed |
+| Native variable AMC (pay per filter change, unlimited repair visits) | UC (Native) | next-need | Native FAQ per search summary. | https://www.urbancompany.com/ar/agra | search-snippet | OOB-money |
+| UC Plus membership | UC | next-need | Paid membership; discount cap policy of 4x subscription cost (2020 policy page). Benefit and price figures conflict across third-party sites. | https://urbancompany.com/subscription-fair-usage/india | search-snippet | OOB-money |
+| Water-purifier check-up and filter service offered as bookable items | UC | next-need | City pages list check-up at INR 249-299 and "regular maintenance" options. No reminder found. | https://www.urbancompany.com/visakhapatnam | search-snippet | allowed (catalogue item) |
+| Multi-category catalogue and Instant services (under 30 min) shown in one app | UC | discovery/next-need | App Store lists cleaning, pest, salon, spa, repairs, painting, Native, househelp, instant services. Listing description text does not mention rebooking, reminders, history or chat (it does show a 4.8 rating and "4.8+ rated" professionals). Absence applies to the store description only; in-app features are not visible from a logged-out listing. | https://apps.apple.com/app/id1032480595 | fetched | allowed |
+| InstaHelp (housekeeping in 10-15 min; excluded from metric) | UC InstaHelp | next-need | Highest-frequency offering and a source of new users to core services, per shareholder letter summary. Same-helper prompt reported by one customer only. | https://investorrelations.urbancompany.com/announcements-and-highlights/urban-company’s-‘instahelp’-crosses-1-million-monthly-delivered-bookings ; https://nsearchives.nseindia.com/corporate/URBANCO_16102026160706_Urban_Company_Shareholders_Letter_Q2_FY27.pdf | search-snippet; same-helper claim unverified | allowed |
+| Service-due reminder for AC, pest, cleaning | UC | next-need | Not found in the UC app listing or the pages seen. Absence of evidence only. | https://apps.apple.com/app/id1032480595 | unverified | n/a |
+| Resident directory with Daily Help: verified staff, ratings and reviews, call from app | MyGate | discovery | Daily Help rated and reviewable; Local Services (plumbers, carpenters, electricians) listed with call button. Ratings/reviews stated only for Daily Help; no post-service features described. | https://mygate.com/blog/feature-in-focus/directory/ | fetched | allowed |
+| Local and Home Services marketplace: verified vendors, resident reviews, transparent pricing | MyGate Premium | discovery/pre | App Store listing: book electricians, plumbers, pest control, appliance repair; resident reviews. | https://apps.apple.com/in/app/mygate-premium/id1101762651?l=hi | fetched | allowed |
+| RWA vendor oversight: rate vendors, track AMCs and contracts, helpdesk tickets with complaint history | MyGate Premium | post-job (RWA side) | Aimed at committees, not individual households. | same MyGate App Store URL | fetched | allowed (RWA-side) |
+| Domestic help attendance, work history, ratings, monthly pay | MyGate Premium | during/post | Covers the domestic-helper alternative. | same MyGate App Store URL | fetched | allowed |
+| Daily Help section with verified professionals inside the society | NoBrokerHood | discovery | Blog describes in-society Daily Help; reviews/rating claims come from a NoBrokerHood forum ad. | https://www.nobrokerhood.com/blog/gated-society-pre-approvals-and-daily-help-management/ | search-snippet | allowed |
+| Local search with ratings and reviews | Justdial | discovery | App Store: local search with ratings, reviews. Home trades not named in excerpts seen. One user review calls listings unreliable. | https://apps.apple.com/in/app/justdial-jd/id624946027 | search-snippet | allowed |
+| Home services booking (cleaning, salon, repairs); starts at INR 359 per vendor blog | NoBroker | pre/post | Self-published ranking; one Trustpilot complaint on refund. Post-service features not found. | https://www.nobroker.in/blog/home-service-app/ ; https://www.trustpilot.com/review/nobroker.in?page=6 | search-snippet | allowed |
+| Choose preferred beauty professional every booking | Yes Madam | pre/next-need | App Store: "selecting your preferred beauty professional for every booking". Wording does not say "previous". | https://apps.apple.com/us/app/-/id1352802457 | fetched | allowed |
+| Ratings and reviews section | Yes Madam | post-job | 4.8 from 1.1K ratings. | same URL | fetched | allowed |
+| Multisession monthly planning with bulk discount; packages up to 60% off | Yes Madam | next-need | Plan monthly services in advance; framed as discounts. Wallet and reminders not found. | same URL | fetched | OOB-money |
+| Loyalty wallet and favourite-professional rebook (company quote) | Yes Madam | post-job | Inc42 brand-labs quote only; not seen in app listing. | https://inc42.com/?p=539193 | unverified | OOB-money (wallet) |
+| Recurring bookings (daily, weekly, custom), no setup charge; pause/reschedule | Pronto | next-need | Cadence-based re-booking without a fee. No favourite-helper or history in listing. | https://apps.apple.com/in/app/pronto-house-help-in-10-mins/id6743402816 | fetched | allowed |
+| Ratings and feedback after every visit (internal quality monitoring) | Pronto | post-job | How the customer rates is not described. | same URL | fetched | allowed |
+| Book hourly or schedule ahead; reschedule up to 30 min before start | Snabbit | pre | No same-helper option, history, subscription, or notifications in the listing text. A review quote asking for the same person and mentions of packs were seen only via a search summary, not re-captured (unverified). | https://apps.apple.com/app/id6575381655 | fetched | allowed; packs (unverified) would be OOB-money |
+| Annual maintenance contract with scheduled visits (4D approach, digital monitoring) | HiCare (pest specialist) | next-need | Fixed yearly cost; reminders and warranty terms not found. | https://hicare.in/blog/benefits-of-choosing-a-hicare-annual-maintenance-contract | search-snippet | OOB-money |
+| Preventive-service plan (Mr Right Plus) and star rating of professional | Mr Right | post-job | Per search summary of listing; which App Store id belongs to Mr Right was not confirmed. | https://www.newswire.com/news/mrright-services-launches-mobile-app-to-hire-home-service | search-snippet | Plus plan OOB-money |
+| Neighbour/WhatsApp-group recommendation | Referral channel | discovery/next-need | Traditional channel is the apartment WhatsApp group and a technician number passed between neighbours, per ET survey coverage (commercial source, ProNearMe). No rigorous channel-share survey found. | https://www.inkl.com/news/trust-is-no-longer-free-indian-consumers-are-willing-to-pay-extra-says-survey | search-snippet | allowed |
+| Filter-change alarm (about 700 hours) and indicator lights | Kent, Aquaguard (device) | next-need | Device-side service-due signal. | https://www.kent.co.in/blog/maintaining-your-ro-water-purifier/amp | search-snippet | allowed |
+| DIY AC filter cleaning guide | UC article (DIY alternative) | next-need | UC publishes DIY guidance, so DIY is a substitute for filter cleaning. | https://www.urbancompany.com/articles/how-to-clean-ac-filter | search-snippet | allowed |
+| Housejoy | Housejoy | n/a | Last documented contraction 2017-18; current status not verified. Excluded from the count. | https://en.wikipedia.org/wiki/Housejoy | unverified | n/a |
+| Belita | Belita | n/a | Acquired by Enrich Salon in 2016; current app unverified. Excluded from the count. | https://yourstory.com/2016/07/enrich-salon-acquires-belita-salon | unverified | n/a |
+| Sulekha | Sulekha | discovery | Search mostly returned US/Canada site; India home-service features not confirmed. | https://apps.apple.com/in/app/sulekha/id1040464537 | unverified | n/a |
+
+## Coverage check against "Done when"
+- UC inventoried with URLs: yes (mix of fetched and snippet grades; UC web pages returned HTTP 403 to fetch).
+- Alternatives with verified features and URLs: MyGate, NoBrokerHood (snippet), Justdial (snippet), NoBroker (snippet), Yes Madam, Pronto, Snabbit, HiCare (snippet), referrals, Kent device alarms, DIY article. That is 7+ with usable evidence. Housejoy, Belita, Sulekha, Mr Right identity are weak and not counted.
+- UC reminders, history, cross-sell, chat, referral: not found in public pages read; marked unverified rather than assumed.
+
+## Gaps: next-need moments with no evidence of a product
+Each gap states only what was not found in the pages read (listed per bullet). Absence is not proof; bullets 7-9 are hypotheses. The 2022 UC Medium post is stale for feature-existence claims and is not used as evidence of absence.
+1. Service-due reminder for AC, pest, or cleaning: not found in pages read (UC App Store listing text https://apps.apple.com/app/id1032480595; UC AC and Native city pages and the post-booking blog, seen only as search summaries). Logged-out pages cannot show in-app notifications. Device alarms were found for purifiers (Kent, Native).
+2. Cross-category household "what is due next" view: not found in any listing read. Single-category cadence booking does exist (Pronto recurring https://apps.apple.com/in/app/pronto-house-help-in-10-mins/id6743402816; Yes Madam multisession https://apps.apple.com/us/app/-/id1352802457; AMC visits for HiCare/Native).
+3. MyGate: the directory blog (https://mygate.com/blog/feature-in-focus/directory/) does not describe Local Services reviews, but the Premium listing says resident reviews exist for Local & Home Services (https://apps.apple.com/in/app/mygate-premium/id1101762651?l=hi). Post-service follow-up (e.g. a prompt to rebook the same vendor): not found in either page.
+4. Snabbit: no same-helper option or history in the listing text https://apps.apple.com/app/id6575381655 (review quote asking for continuity is unverified).
+5. Pronto listing has recurring slots but no favourite helper or visit history: https://apps.apple.com/in/app/pronto-house-help-in-10-mins/id6743402816.
+6. Same-pro request on UC: found only as an FAQ answer in a search snippet; no surfaced "book again with X" prompt in pages read: https://www.urbancompany.com/ahmedabad-ac-service-repair/ac-repair-near-me.
+7. Hypothesis: seasonal triggers (pre-summer AC, monsoon pest, Diwali) appear in articles (see category_cycles.md); no product push of them found in pages read. No dedicated search for this was run.
+8. Hypothesis: MyGate Local Services and Justdial (rows above) list vendors with calls/reviews, but no product found that records a household's own past vendor; WhatsApp is the channel per a commercial survey (search summary only: https://www.inkl.com/news/trust-is-no-longer-free-indian-consumers-are-willing-to-pay-extra-says-survey).
+9. Hypothesis, no URL: reactive categories (plumber, electrician, carpenter) have no sourced cycle (see category_cycles.md); no search run for products converting a past visit into a preventive check.
+10. Unverified (page returned 403, seen via search summary): UC guarantee terms vary by page (30 vs 90 days): https://www.urbancompany.com/ar/kolkata-ac-service-repair-dum-dum.
+
+## Revisions after review r1
+
+| finding | action |
+|---|---|
+| R1-03 | Fixed: gap 3 reworded; blog silent on Local Services reviews, Premium listing says resident reviews exist; only post-service follow-up not found. |
+| R1-04 | Fixed: dropped "only inside paid AMCs"; gap 2 now claims only absence of a cross-category household view and cites Pronto, Yes Madam, AMCs. UC bathroom-cleaning pilot (from uc_disclosures.md) not added here. |
+| R1-05 | Fixed: review quote and pack claim downgraded to unverified; "change" replaced with "reschedule"; gap 4 limited to listing text. |
+| R1-06 | Fixed: removed "or ratings"; added listing-only caveat. |
+| R1-07 | Fixed: Gaps heading retitled; 2022 Medium post marked stale and not used as absence evidence; gaps 1 and 6 reworded with pages read. |
+| R1-08 | Fixed: gaps 7-9 labelled hypotheses; gap 8 now acknowledges MyGate and Justdial; no searches were run for 7 and 9, stated. |
+| Other absence claims | Gap 10 marked unverified (403). Coverage-check and "UC reminders not found" row already graded unverified. |

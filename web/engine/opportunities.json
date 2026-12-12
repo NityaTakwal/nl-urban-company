@@ -1,0 +1,285 @@
+{
+  "status": "provisional",
+  "updated": "2026-12-10",
+  "note": "Provisional rows derived from 03_engine/golden/sample_estimates.json (hand-labelled coded sample) and 04_explore/nsm_synthesis.md. The analyst will replace this file. Schema: see the comment at the top of the script in web/engine/index.html.",
+  "guardrail": "How often people need a service is not a lever. Pushing it up means nudging people to book things they do not need. It is tracked as a guardrail, with redo, warranty and refund rates, which must stay flat.",
+  "rows": [
+    {
+      "id": "support_refund",
+      "status": "provisional",
+      "title": "Fix support and refunds after a bad job",
+      "what": "When a job goes wrong, customers cannot reach support or get their money back. This is the complaint unhappy UC customers make most often.",
+      "node": "C90",
+      "node_detail": "Keeps the customer for their next need after a bad job",
+      "evidence": {
+        "label": "Unhappy (1–2★) UC customers who cite it",
+        "share": 0.4247,
+        "ci95": [
+          0.318,
+          0.539
+        ],
+        "n": 73
+      },
+      "adjusted": {
+        "label": "All reviewing UC customers, Play-weighted",
+        "share": 0.029,
+        "ci95": [
+          0.006,
+          0.129
+        ],
+        "n": 159,
+        "n_eff": 43.3
+      },
+      "also": {
+        "label": "Reddit UC customers",
+        "share": 0.19,
+        "ci95": [
+          0.077,
+          0.4
+        ],
+        "n": 21
+      },
+      "caveat": "Ranked above delay, app and damage, but tied with quality and price. On core services only, with no redo or refund case, it is 37% (likely 24–52%) across 43 posts.",
+      "filter": {
+        "coded": "uc_1_2",
+        "driver": "support_or_refund"
+      },
+      "source": "C016"
+    },
+    {
+      "id": "quality",
+      "status": "provisional",
+      "title": "Make professional quality reliable",
+      "what": "The job itself was poor, or the professional behaved badly. Second most cited by unhappy customers, and the most often stated on Reddit, though the Reddit intervals overlap.",
+      "node": "C90",
+      "node_detail": "Turns a completed booking into a reason to come back",
+      "evidence": {
+        "label": "Unhappy (1–2★) UC customers who cite it",
+        "share": 0.315,
+        "ci95": [
+          0.22,
+          0.429
+        ],
+        "n": 73
+      },
+      "adjusted": {
+        "label": "All reviewing UC customers, Play-weighted",
+        "share": 0.031,
+        "ci95": [
+          0.007,
+          0.131
+        ],
+        "n": 159,
+        "n_eff": 43.3
+      },
+      "also": {
+        "label": "Reddit UC customers",
+        "share": 0.333,
+        "ci95": [
+          0.172,
+          0.546
+        ],
+        "n": 21
+      },
+      "caveat": "Tied with support and refunds: the two intervals overlap.",
+      "filter": {
+        "coded": "uc_1_2",
+        "driver": "quality"
+      },
+      "source": "C016"
+    },
+    {
+      "id": "established",
+      "status": "provisional",
+      "title": "Protect customers who already book often",
+      "what": "Many unhappy reviewers are not first-timers. They describe two or more bookings, so a bad job puts an existing habit at risk.",
+      "node": "C90",
+      "node_detail": "Keeps existing repeat customers capturing their next need with UC",
+      "evidence": {
+        "label": "Unhappy (1–2★) UC customers describing 2+ bookings",
+        "share": 0.288,
+        "ci95": [
+          0.197,
+          0.4
+        ],
+        "n": 73
+      },
+      "adjusted": {
+        "label": "All reviewing UC customers, Play-weighted",
+        "share": 0.179,
+        "ci95": [
+          0.093,
+          0.318
+        ],
+        "n": 159,
+        "n_eff": 43.3
+      },
+      "also": {
+        "label": "Reddit UC customers",
+        "share": 0.286,
+        "ci95": [
+          0.138,
+          0.5
+        ],
+        "n": 21
+      },
+      "caveat": "A post only counts when it states the repeat use, so this is a floor.",
+      "filter": {
+        "coded": "uc_1_2",
+        "episodes": "two_or_more"
+      },
+      "source": "C018"
+    },
+    {
+      "id": "first_app",
+      "status": "provisional",
+      "title": "Be the first app people open when something breaks",
+      "what": "Where customers say what prompted a booking, it is usually a breakdown. Winning that moment decides whether the need comes to UC at all.",
+      "node": "C90",
+      "node_detail": "Consideration: is UC thought of at the moment of need?",
+      "evidence": {
+        "label": "UC customers whose stated trigger was a breakdown",
+        "share": 0.76,
+        "ci95": [
+          0.566,
+          0.885
+        ],
+        "n": 25
+      },
+      "adjusted": null,
+      "also": {
+        "label": "Reddit threads asking for a repair person that mention UC at all (read by hand)",
+        "share": 0.111,
+        "ci95": [
+          0.031,
+          0.328
+        ],
+        "n": 18
+      },
+      "caveat": "Only 25 of 180 coded UC customers state a trigger. Public posts favour problems, so this over-states breakdowns.",
+      "filter": {
+        "coded": "uc",
+        "trigger": "breakdown_or_fault"
+      },
+      "source": "nsm_synthesis §3"
+    },
+    {
+      "id": "on_time",
+      "status": "provisional",
+      "title": "Turn up on time, every time",
+      "what": "The professional came late or did not come at all.",
+      "node": "C90",
+      "node_detail": "Conversion: does the need end in a completed booking?",
+      "evidence": {
+        "label": "Unhappy (1–2★) UC customers who cite it",
+        "share": 0.205,
+        "ci95": [
+          0.129,
+          0.312
+        ],
+        "n": 73
+      },
+      "adjusted": {
+        "label": "All reviewing UC customers, Play-weighted",
+        "share": 0.022,
+        "ci95": [
+          0.004,
+          0.118
+        ],
+        "n": 159,
+        "n_eff": 43.3
+      },
+      "also": {
+        "label": "Reddit UC customers",
+        "share": 0.095,
+        "ci95": [
+          0.027,
+          0.289
+        ],
+        "n": 21
+      },
+      "caveat": "Ranked below support and refunds. No professional being available at all is counted as 'other', not here.",
+      "filter": {
+        "coded": "uc_1_2",
+        "driver": "delay_or_no_show"
+      },
+      "source": "C016"
+    },
+    {
+      "id": "price",
+      "status": "provisional",
+      "title": "Make price and fees feel fair",
+      "what": "The price, a fee or an extra charge felt too high.",
+      "node": "C90",
+      "node_detail": "Choice: UC or a local professional for the next need",
+      "evidence": {
+        "label": "Unhappy (1–2★) UC customers who cite it",
+        "share": 0.301,
+        "ci95": [
+          0.208,
+          0.414
+        ],
+        "n": 73
+      },
+      "adjusted": {
+        "label": "All reviewing UC customers, Play-weighted",
+        "share": 0.046,
+        "ci95": [
+          0.013,
+          0.154
+        ],
+        "n": 159,
+        "n_eff": 43.3
+      },
+      "also": {
+        "label": "Reddit UC customers",
+        "share": 0.19,
+        "ci95": [
+          0.077,
+          0.4
+        ],
+        "n": 21
+      },
+      "caveat": "Highest of all drivers once reweighted, but every reweighted interval overlaps, so no ranking.",
+      "filter": {
+        "coded": "uc_1_2",
+        "driver": "price_or_fees"
+      },
+      "source": "C016, C020"
+    },
+    {
+      "id": "instahelp",
+      "status": "provisional",
+      "title": "Fix InstaHelp, and count it separately",
+      "what": "Nearly a quarter of unhappy reviews are about InstaHelp (quick home help). An InstaHelp order is worth about a tenth of a core order, so it should not hide core repeat.",
+      "node": "R90",
+      "node_detail": "Reported with and without InstaHelp in the 90-day repeat rate",
+      "evidence": {
+        "label": "Unhappy (1–2★) UC customers writing about InstaHelp",
+        "share": 0.233,
+        "ci95": [
+          0.151,
+          0.342
+        ],
+        "n": 73
+      },
+      "adjusted": {
+        "label": "All reviewing UC customers, Play-weighted",
+        "share": 0.067,
+        "ci95": [
+          0.023,
+          0.182
+        ],
+        "n": 159,
+        "n_eff": 43.3
+      },
+      "also": null,
+      "caveat": "Store reviews in the sample all date from 9 September 2026 on, so this reflects recent months only.",
+      "filter": {
+        "coded": "uc_1_2",
+        "category": "instahelp"
+      },
+      "source": "C019"
+    }
+  ]
+}

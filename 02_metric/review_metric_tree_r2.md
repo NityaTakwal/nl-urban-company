@@ -1,0 +1,33 @@
+# Review r2: verification of metric_tree_v1_2
+
+Method: read v1.2 in full, read and reran `tree_model.py`, checked ledger rows A004, A006, A008, A010, A011, C014, C015 (plus C011 and PM_LOG for cross-references). Rerun output matches every number in v1.2 §2 (blended 42.1% / 38.8%; sub-cohort 32.7 / 44.8 / 34.7%; by-category table) and §6 (all ten tornado rows; scenario band 16.6-75.4%). Extra reruns: category mix alone 41.0% to 43.2% (matches §6); alpha 0.5 gives 34.7% (matches A010); alpha 1 gives 39.1%. By hand: new-share range 0.25M × 0.65-0.85 ÷ 1.5-2.1M = 8-14% (matches); InstaHelp 0.45 × 0.12 = 5.4%; dropout 1 − 42.1/54 = 22% and 1 − 42.1/60 = 30% (arithmetic correct); ledger ranges for A004, A006, A010, A011 equal the script constants. No doc-vs-script number mismatch found.
+
+## Verdicts
+
+| finding | verdict | reason |
+|---|---|---|
+| R1-02 category numbers (high) | closed | Core categories now listed (§0); per-category conversion p→λ before averaging; per-category by-cell R90 computed (§2); mix varied alone in the tornado (41.0-43.2%, small vs p_same 13.1 pp). Residual wording issue: the by-category table is mainly the p_same assumption restated, because cross/reactive rates are flat across anchors (R2-05). |
+| R1-10 need overlap (med) | closed | Rule is in §1 and in the script docstring: reactive = outside the anchor category, same-category reactive sits inside p_c; the multiplier is not applied to p_c. |
+| V-01 alpha hardcoded (high) | closed | A010 with range 1-2-5, in scenarios and the tornado (5.2 pp, rank 7); alpha 0.5 reported (34.7%). Residual judgement flagged as R2-03 (low). |
+| V-02 average-then-log (med) | closed | Script converts per category (`lam_same = -ln(1 - p_same)` inside the category loop) and blends per-cell R90; renormalisation of shares (84% / 124%) documented in §4. |
+| V-03 multiplier (med) | closed | In §3 node table, A006 ledger, script; applied to cross and reactive only, with a reason. |
+| V-04 InstaHelp as Poisson (med) | partly closed | Now an availability × adoption path with its own ledger row (A011) and range, and it appears in the tornado (5.5 pp) and both-ways reporting. But §8 says "calibrated to D15/D32 logic" and no calibration arithmetic exists in the doc or script (only a code comment); see R2-02. |
+| V-05 new share (low) | closed | 8-11-14% reproduces from stated inputs; A004 updated. |
+| V-06 A008 rule (low) | partly closed | Rule stated (mid ± 7 pp) but its justification ("where the frequency reference with 22-30% dropout and the node model agree") is circular; see R2-01. |
+| V-07 gap to reference (low) | partly closed | Gap quantified (22-30%), arithmetic right, but the dropout figure is derived from the node mid itself, so it is not independent evidence; see R2-01. |
+| V-08 refund rule, PM_LOG (low) | closed | Rule labelled "interpretation, not in the brief" with bias direction in §0; PM_LOG records the three interpretations. |
+
+No high-severity finding remains open.
+
+## New issues in v1.2
+
+| id | severity | where | issue | evidence | suggested fix |
+|---|---|---|---|---|---|
+| R2-01 | med | §5, A008 | Circular reconciliation. The dropout range is back-solved so that the reference equals the node mid (1 − 42.1/54, 1 − 42.1/60); saying the two "agree" under that dropout is a tautology. It also ignores that the node model already thins bookings by recall, choice and completion, so the gap versus a frequency model calibrated to realised UC orders is a calibration gap, not necessarily dropout. A008's 35-50% band is therefore mid ± 7 pp by fiat. | §5 text; A008 ledger text. | Present the 22-30% as "the gap to be explained", list candidate causes (dropout, size bias in reference, thinning), and label A008 as a judgement band. Or calibrate one or two inputs (recent-repeat recall, need multiplier) so the model reproduces 3.1-3.6 orders per user, then report the resulting mid. |
+| R2-02 | med | §1, A011 | InstaHelp path lacks a shown calibration and applies the same 5.4% to every sub-cohort. D15 says ~45% of new users in co-located micro-markets enter via InstaHelp, so new-customer adoption likely differs from recent repeaters. Rough plausibility check (not in the doc): ~6.2M InstaHelp orders per quarter at ~2.5 orders per retained user (D32) points to well under 1M monthly users, so ~0.1M cohort adopters per 90 days is not obviously off, but monthly retention of 30-33% (C015) means "adopters book often" overstates habit; only the first booking counts for R90, so it should not be used as support. | tree_model.py IH_AVAIL / IH_ADOPT; v1.2 §1 bullet; §8. | Show a one-paragraph calibration against D15/D32 with its assumptions; allow adoption to differ by sub-cohort (new higher where co-located); drop the habit sentence or restate it. |
+| R2-03 | low | §6, A010 | The reason for excluding alpha 0.5 (cells already split by tenure and category) is argued, not evidenced: within-category, within-tenure booking rates still vary widely. With alpha 0.5 the blended R90 is 34.7%, just below the A008 band, and the baseline model's own shape range is 0.3-1.0. | §6 prose; baseline_model.py shape parameter. | Either extend A010 to 0.5-5 or fit alpha so the cell reproduces the baseline model's dispersion; say which. |
+| R2-04 | low | §6 p_same row | The p_same sensitivity scales every category by 0.7 / 1.25 (script `p_same_scale`), not the A007 low/high ranges; at ×1.25 beauty exceeds its stated high (0.75 × 1.25 = 0.94 vs 0.90). The 13.1 pp swing is partly a different range from the one in the ledger. | tornado row label "p_same, all categories x0.7 / x1.25 (A007)"; §4 ranges. | Label as an alternative stress, or run the A007 lo/hi per category and report both. |
+| R2-05 | low | §2 by-category table | Cross-category and reactive rates, recall, and choice are identical across anchor categories, so differences across rows come only from p_same. Fine as an assumption, but the table can read as category-specific evidence. | script loop uses flat rates per sub-cohort. | Add a note under the table; consider category-specific cross/reactive rates once the corpus gives direction. |
+| R2-06 | low | §7 evidence note vs ledger | §7 says the absence of a disclosed 90-day rate was checked in the Q4 FY26 letter and Q1 FY27 press release; the ledger row C011 still says those letters are "not yet read". | C011 row text. | Update C011 (and its confidence) to match, or soften §7. |
+
+Counts: 10 verdicts (R1-02, R1-10, V-01 to V-08): 7 closed, 3 partly closed (V-04, V-06, V-07), 0 open. New issues: 0 high, 2 med, 4 low. C014 and C015 are labelled medium confidence, pending verify, and are used only as context, which is appropriate.

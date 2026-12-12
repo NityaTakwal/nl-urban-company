@@ -1,0 +1,393 @@
+{
+ "relevance": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.275,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.775,
+   "pos_precision": 0.775,
+   "pos_recall": 0.775,
+   "gold_positive": 40,
+   "kappa": 0.695,
+   "verdict": "fail"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.35,
+   "pos_precision": 0.35,
+   "pos_recall": 0.35,
+   "gold_positive": 40,
+   "kappa": 0.119,
+   "verdict": "fail"
+  }
+ },
+ "target_brand": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.525,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.9,
+   "pos_precision": 0.862,
+   "pos_recall": 0.893,
+   "gold_positive": 28,
+   "kappa": 0.834,
+   "verdict": "pass"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.85,
+   "pos_precision": 0.828,
+   "pos_recall": 0.857,
+   "gold_positive": 28,
+   "kappa": 0.764,
+   "verdict": "pass"
+  }
+ },
+ "uc_use_shown": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.725,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.875,
+   "pos_precision": 0.714,
+   "pos_recall": 0.909,
+   "gold_positive": 11,
+   "kappa": 0.711,
+   "verdict": "pass"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.775,
+   "pos_precision": 1.0,
+   "pos_recall": 0.182,
+   "gold_positive": 11,
+   "kappa": 0.244,
+   "verdict": "fail"
+  }
+ },
+ "topic": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.7,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.975,
+   "pos_precision": 0.971,
+   "pos_recall": 1.0,
+   "gold_positive": 34,
+   "kappa": 0.946,
+   "verdict": "pass"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.475,
+   "pos_precision": 0.778,
+   "pos_recall": 0.412,
+   "gold_positive": 34,
+   "kappa": 0.282,
+   "verdict": "fail"
+  }
+ },
+ "post_type": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.275,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.75,
+   "pos_precision": 0.737,
+   "pos_recall": 0.848,
+   "gold_positive": 33,
+   "kappa": 0.694,
+   "verdict": "fail"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.6,
+   "pos_precision": 0.579,
+   "pos_recall": 0.667,
+   "gold_positive": 33,
+   "kappa": 0.507,
+   "verdict": "fail"
+  }
+ },
+ "category": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.575,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.9,
+   "pos_precision": 0.833,
+   "pos_recall": 0.882,
+   "gold_positive": 17,
+   "kappa": 0.847,
+   "verdict": "pass"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.75,
+   "pos_precision": 0.636,
+   "pos_recall": 0.824,
+   "gold_positive": 17,
+   "kappa": 0.645,
+   "verdict": "fail"
+  }
+ },
+ "city": {
+  "denominator": "uc_customer_experience/service_need_or_choice/uc_product_experience/provider_or_investor/uc_app_feedback",
+  "n": 29,
+  "majority_baseline_acc": 0.69,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 29,
+   "acc": 1.0,
+   "pos_precision": 1.0,
+   "pos_recall": 1.0,
+   "gold_positive": 9,
+   "kappa": 1.0,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 29,
+   "acc": 0.897,
+   "pos_precision": 0.857,
+   "pos_recall": 0.667,
+   "gold_positive": 9,
+   "kappa": 0.777,
+   "verdict": "unvalidated"
+  }
+ },
+ "uc_tenure": {
+  "denominator": "uc_customer_experience",
+  "n": 11,
+  "majority_baseline_acc": 0.545,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 11,
+   "acc": 0.818,
+   "pos_precision": 1.0,
+   "pos_recall": 0.6,
+   "gold_positive": 5,
+   "kappa": 0.621,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 11,
+   "acc": 0.636,
+   "pos_precision": 0.5,
+   "pos_recall": 0.2,
+   "gold_positive": 5,
+   "kappa": 0.29,
+   "verdict": "unvalidated"
+  }
+ },
+ "booking_episodes": {
+  "denominator": "uc_customer_experience",
+  "n": 11,
+  "majority_baseline_acc": 0.455,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 11,
+   "acc": 0.636,
+   "pos_precision": 0.857,
+   "pos_recall": 0.6,
+   "gold_positive": 10,
+   "kappa": 0.463,
+   "verdict": "fail"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 11,
+   "acc": 0.364,
+   "pos_precision": 0.75,
+   "pos_recall": 0.3,
+   "gold_positive": 10,
+   "kappa": 0.181,
+   "verdict": "fail"
+  }
+ },
+ "rebook_status": {
+  "denominator": "uc_customer_experience",
+  "n": 11,
+  "majority_baseline_acc": 0.909,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 11,
+   "acc": 0.727,
+   "pos_precision": 0.25,
+   "pos_recall": 1.0,
+   "gold_positive": 1,
+   "kappa": 0.34,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 11,
+   "acc": 0.636,
+   "pos_precision": 0.0,
+   "pos_recall": 0.0,
+   "gold_positive": 1,
+   "kappa": 0.137,
+   "verdict": "unvalidated"
+  }
+ },
+ "no_rebook_reason": {
+  "denominator": "uc_customer_experience",
+  "n": 11,
+  "majority_baseline_acc": 0.818,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 11,
+   "acc": 0.545,
+   "pos_precision": 0.0,
+   "pos_recall": 0.0,
+   "gold_positive": 2,
+   "kappa": 0.035,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 11,
+   "acc": 0.818,
+   "pos_precision": 0.0,
+   "pos_recall": 0.0,
+   "gold_positive": 2,
+   "kappa": 0.29,
+   "verdict": "unvalidated"
+  }
+ },
+ "dissatisfaction_driver": {
+  "denominator": "uc_customer_experience",
+  "n": 11,
+  "majority_baseline_acc": 0.182,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 11,
+   "acc": 0.636,
+   "pos_precision": 0.625,
+   "pos_recall": 0.556,
+   "gold_positive": 9,
+   "kappa": 0.593,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 11,
+   "acc": 0.455,
+   "pos_precision": 0.5,
+   "pos_recall": 0.333,
+   "gold_positive": 9,
+   "kappa": 0.377,
+   "verdict": "unvalidated"
+  }
+ },
+ "planned_vs_reactive": {
+  "denominator": "uc_customer_experience/service_need_or_choice",
+  "n": 22,
+  "majority_baseline_acc": 0.864,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 22,
+   "acc": 0.864,
+   "pos_precision": 0.5,
+   "pos_recall": 0.667,
+   "gold_positive": 3,
+   "kappa": 0.511,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 22,
+   "acc": 0.818,
+   "pos_precision": 0.4,
+   "pos_recall": 0.667,
+   "gold_positive": 3,
+   "kappa": 0.425,
+   "verdict": "unvalidated"
+  }
+ },
+ "need_trigger": {
+  "denominator": "uc_customer_experience/service_need_or_choice",
+  "n": 22,
+  "majority_baseline_acc": 0.864,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 22,
+   "acc": 0.818,
+   "pos_precision": 0.333,
+   "pos_recall": 0.333,
+   "gold_positive": 3,
+   "kappa": 0.273,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 22,
+   "acc": 0.773,
+   "pos_precision": 0.333,
+   "pos_recall": 0.667,
+   "gold_positive": 3,
+   "kappa": 0.371,
+   "verdict": "unvalidated"
+  }
+ },
+ "need_without_uc": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 0.775,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 0.775,
+   "pos_precision": 0.5,
+   "pos_recall": 0.111,
+   "gold_positive": 9,
+   "kappa": 0.109,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 0.65,
+   "pos_precision": 0.222,
+   "pos_recall": 0.222,
+   "gold_positive": 9,
+   "kappa": -0.004,
+   "verdict": "unvalidated"
+  }
+ },
+ "redo_warranty_refund": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 1.0,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 1.0,
+   "pos_precision": null,
+   "pos_recall": null,
+   "gold_positive": 0,
+   "kappa": null,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 1.0,
+   "pos_precision": null,
+   "pos_recall": null,
+   "gold_positive": 0,
+   "kappa": null,
+   "verdict": "unvalidated"
+  }
+ },
+ "same_pro_preference": {
+  "denominator": "all",
+  "n": 40,
+  "majority_baseline_acc": 1.0,
+  "gemini-3.5-flash-lite_v2": {
+   "n": 40,
+   "acc": 1.0,
+   "pos_precision": null,
+   "pos_recall": null,
+   "gold_positive": 0,
+   "kappa": null,
+   "verdict": "unvalidated"
+  },
+  "gpt-5.4-nano_v2": {
+   "n": 40,
+   "acc": 1.0,
+   "pos_precision": null,
+   "pos_recall": null,
+   "gold_positive": 0,
+   "kappa": null,
+   "verdict": "unvalidated"
+  }
+ }
+}

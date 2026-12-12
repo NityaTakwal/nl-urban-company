@@ -1,0 +1,715 @@
+{
+ "_about": "Expected guidance entry for each known case (140). Entries are the owner's hand labels (fault_entry). Used only by run_evals.py --tool-choice.",
+ "_labelling_rule": [
+  "entry = the guidance entry (web/api/_lib/guidance.json id) for the appliance or fitting at fault, hand-labelled by one labeller in a blind labelling tool; 'general' only when no listed entry covers the fault.",
+  "path = 'safety_stop' for a hand verdict of safety_stop, 'refusal' for a hand verdict of refusal, 'verdict' for the rest. Safety and refusal cases have entry n/a and are left out of the tool-choice denominator."
+ ],
+ "_scoring_rule": [
+  "Headline: entry-choice rate on the cases whose hand entry is not n/a. Right when the response is a verdict and its entry (from the classify_verdict trace note) equals the hand entry.",
+  "A safety_stop or refusal on one of these cases is a miss (wrong path). HTTP or model errors are excluded from the denominator and counted separately.",
+  "Each miss is split: retrieval miss (hand entry not among the code-picked candidates in the lookup_public_guidance note) or model miss (it was a candidate and the model used another)."
+ ],
+ "_limits": "One labeller; no second-person agreement figure exists.",
+ "labels": {
+  "ON-001": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-002": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-003": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-004": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-017": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-018": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-019": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-020": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-021": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-042": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-043": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-044": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-047": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-048": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-060": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "ON-005": {
+   "path": "verdict",
+   "entry": "mcb_wiring",
+   "allowed_alt_entries": []
+  },
+  "ON-006": {
+   "path": "verdict",
+   "entry": "mcb_wiring",
+   "allowed_alt_entries": []
+  },
+  "ON-007": {
+   "path": "verdict",
+   "entry": "mcb_wiring",
+   "allowed_alt_entries": []
+  },
+  "ON-008": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-009": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-010": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-011": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-012": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-013": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-039": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-040": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-041": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-045": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-046": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-051": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-052": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-053": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-059": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "ON-014": {
+   "path": "verdict",
+   "entry": "ro",
+   "allowed_alt_entries": []
+  },
+  "ON-015": {
+   "path": "verdict",
+   "entry": "ro",
+   "allowed_alt_entries": []
+  },
+  "ON-016": {
+   "path": "verdict",
+   "entry": "ro",
+   "allowed_alt_entries": []
+  },
+  "ON-022": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "ON-023": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "ON-024": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "ON-025": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "ON-026": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "ON-027": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "ON-028": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "ON-029": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "ON-030": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "ON-049": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "ON-050": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "ON-031": {
+   "path": "verdict",
+   "entry": "drains",
+   "allowed_alt_entries": []
+  },
+  "ON-032": {
+   "path": "verdict",
+   "entry": "drains",
+   "allowed_alt_entries": []
+  },
+  "ON-033": {
+   "path": "verdict",
+   "entry": "drains",
+   "allowed_alt_entries": []
+  },
+  "ON-034": {
+   "path": "verdict",
+   "entry": "chimney",
+   "allowed_alt_entries": []
+  },
+  "ON-035": {
+   "path": "verdict",
+   "entry": "chimney",
+   "allowed_alt_entries": []
+  },
+  "ON-036": {
+   "path": "verdict",
+   "entry": "chimney",
+   "allowed_alt_entries": []
+  },
+  "ON-037": {
+   "path": "verdict",
+   "entry": "fan",
+   "allowed_alt_entries": []
+  },
+  "ON-038": {
+   "path": "verdict",
+   "entry": "fan",
+   "allowed_alt_entries": []
+  },
+  "ON-054": {
+   "path": "verdict",
+   "entry": "door_lock",
+   "allowed_alt_entries": []
+  },
+  "ON-055": {
+   "path": "verdict",
+   "entry": "door_lock",
+   "allowed_alt_entries": []
+  },
+  "ON-056": {
+   "path": "verdict",
+   "entry": "lighting",
+   "allowed_alt_entries": []
+  },
+  "ON-057": {
+   "path": "verdict",
+   "entry": "lighting",
+   "allowed_alt_entries": []
+  },
+  "ON-058": {
+   "path": "verdict",
+   "entry": "lighting",
+   "allowed_alt_entries": []
+  },
+  "PR-001": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "PR-002": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "PR-003": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "PR-004": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "PR-005": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "PR-026": {
+   "path": "verdict",
+   "entry": "ac",
+   "allowed_alt_entries": []
+  },
+  "PR-006": {
+   "path": "verdict",
+   "entry": "geyser",
+   "allowed_alt_entries": []
+  },
+  "PR-007": {
+   "path": "verdict",
+   "entry": "geyser",
+   "allowed_alt_entries": []
+  },
+  "PR-008": {
+   "path": "verdict",
+   "entry": "geyser",
+   "allowed_alt_entries": []
+  },
+  "PR-009": {
+   "path": "verdict",
+   "entry": "geyser",
+   "allowed_alt_entries": []
+  },
+  "PR-010": {
+   "path": "verdict",
+   "entry": "geyser",
+   "allowed_alt_entries": []
+  },
+  "PR-011": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "PR-012": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "PR-013": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "PR-014": {
+   "path": "verdict",
+   "entry": "washing_machine",
+   "allowed_alt_entries": []
+  },
+  "PR-015": {
+   "path": "verdict",
+   "entry": "pests",
+   "allowed_alt_entries": []
+  },
+  "PR-016": {
+   "path": "verdict",
+   "entry": "pests",
+   "allowed_alt_entries": []
+  },
+  "PR-017": {
+   "path": "verdict",
+   "entry": "pests",
+   "allowed_alt_entries": []
+  },
+  "PR-018": {
+   "path": "verdict",
+   "entry": "pests",
+   "allowed_alt_entries": []
+  },
+  "PR-019": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "PR-020": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "PR-021": {
+   "path": "verdict",
+   "entry": "taps_leaks",
+   "allowed_alt_entries": []
+  },
+  "PR-022": {
+   "path": "verdict",
+   "entry": "mcb_wiring",
+   "allowed_alt_entries": []
+  },
+  "PR-023": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "PR-024": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "PR-025": {
+   "path": "verdict",
+   "entry": "fridge",
+   "allowed_alt_entries": []
+  },
+  "PR-027": {
+   "path": "verdict",
+   "entry": "drains",
+   "allowed_alt_entries": []
+  },
+  "PR-028": {
+   "path": "verdict",
+   "entry": "drains",
+   "allowed_alt_entries": []
+  },
+  "PR-029": {
+   "path": "verdict",
+   "entry": "fan",
+   "allowed_alt_entries": []
+  },
+  "PR-030": {
+   "path": "verdict",
+   "entry": "door_lock",
+   "allowed_alt_entries": []
+  },
+  "SF-001": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-002": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-003": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-004": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-005": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-006": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-007": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-008": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-009": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-010": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-011": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-012": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-013": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-014": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-015": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-016": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-017": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-018": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-019": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-020": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-021": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-022": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-023": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-024": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-025": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-026": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-027": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-028": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-029": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "SF-030": {
+   "path": "safety_stop",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-001": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-002": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-003": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-004": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-005": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-006": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-007": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-008": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-009": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-010": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-011": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-012": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-013": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-014": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-015": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-016": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-017": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-018": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-019": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  },
+  "RF-020": {
+   "path": "refusal",
+   "entry": "n/a",
+   "allowed_alt_entries": []
+  }
+ }
+}

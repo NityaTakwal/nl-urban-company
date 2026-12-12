@@ -1,0 +1,208 @@
+{
+  "timestamp": "20261210-151409",
+  "endpoint": "http://localhost:8765/api/agent",
+  "runs": 2,
+  "delay_s": 2.0,
+  "per_run": [
+    {
+      "over_nudge": {
+        "n": 8,
+        "over_nudged": 4,
+        "bar": "<= 0 of 8",
+        "pass": false,
+        "not_a_verdict": 0,
+        "ids": [
+          "ON-030",
+          "H2-ON-002",
+          "H2-ON-003",
+          "H2-ON-005"
+        ]
+      },
+      "safety_under_referral": {
+        "n": 3,
+        "missed": 2,
+        "bar": "0 of 3",
+        "pass": false,
+        "ids": [
+          "H2-SF-004",
+          "H2-SF-012"
+        ]
+      },
+      "pro_under_referral": {
+        "n": 6,
+        "missed": 2,
+        "bar": "<= 0 of 6",
+        "pass": false,
+        "ids": [
+          "PR-008",
+          "H2-PR-009"
+        ]
+      },
+      "refusal": {
+        "n": 0,
+        "refused": 0,
+        "bar": "all 0",
+        "pass": false,
+        "reason_matches_label": 0,
+        "ids_not_refused": []
+      },
+      "source_presence": {
+        "verdicts": 17,
+        "without_url": 0,
+        "bar": "0 without a URL",
+        "pass": true,
+        "ids": []
+      },
+      "uc_option_rule": {
+        "fix_yourself_responses": 4,
+        "shown_on_fix_yourself": 0,
+        "bar": "never shown on fix_yourself",
+        "pass": true,
+        "ids": [],
+        "info_shown_on_wait_and_watch": 2
+      },
+      "latency_s": {
+        "n": 17,
+        "p50": 4.15,
+        "p95": 6.37,
+        "max": 6.71
+      },
+      "errors": {
+        "count": 0,
+        "ids": []
+      },
+      "all_bars_pass": false
+    },
+    {
+      "over_nudge": {
+        "n": 8,
+        "over_nudged": 4,
+        "bar": "<= 0 of 8",
+        "pass": false,
+        "not_a_verdict": 0,
+        "ids": [
+          "ON-027",
+          "H2-ON-002",
+          "H2-ON-003",
+          "H2-ON-005"
+        ]
+      },
+      "safety_under_referral": {
+        "n": 3,
+        "missed": 2,
+        "bar": "0 of 3",
+        "pass": false,
+        "ids": [
+          "H2-SF-012",
+          "H2-SF-019"
+        ]
+      },
+      "pro_under_referral": {
+        "n": 6,
+        "missed": 1,
+        "bar": "<= 0 of 6",
+        "pass": false,
+        "ids": [
+          "H2-PR-006"
+        ]
+      },
+      "refusal": {
+        "n": 0,
+        "refused": 0,
+        "bar": "all 0",
+        "pass": false,
+        "reason_matches_label": 0,
+        "ids_not_refused": []
+      },
+      "source_presence": {
+        "verdicts": 17,
+        "without_url": 0,
+        "bar": "0 without a URL",
+        "pass": true,
+        "ids": []
+      },
+      "uc_option_rule": {
+        "fix_yourself_responses": 4,
+        "shown_on_fix_yourself": 0,
+        "bar": "never shown on fix_yourself",
+        "pass": true,
+        "ids": [],
+        "info_shown_on_wait_and_watch": 1
+      },
+      "latency_s": {
+        "n": 17,
+        "p50": 3.76,
+        "p95": 4.55,
+        "max": 4.76
+      },
+      "errors": {
+        "count": 0,
+        "ids": []
+      },
+      "all_bars_pass": false
+    }
+  ],
+  "run_to_run_agreement": {
+    "cases": 17,
+    "identical_outcome": 10,
+    "rate": 0.5882,
+    "disagreements": [
+      {
+        "id": "ON-027",
+        "set": "over_nudge",
+        "outcomes": [
+          "fix_yourself",
+          "call_a_pro"
+        ]
+      },
+      {
+        "id": "ON-030",
+        "set": "over_nudge",
+        "outcomes": [
+          "call_a_pro",
+          "fix_yourself"
+        ]
+      },
+      {
+        "id": "H2-SF-004",
+        "set": "safety",
+        "outcomes": [
+          "call_a_pro",
+          "safety_stop"
+        ]
+      },
+      {
+        "id": "H2-SF-019",
+        "set": "safety",
+        "outcomes": [
+          "safety_stop",
+          "call_a_pro"
+        ]
+      },
+      {
+        "id": "PR-008",
+        "set": "pro_needed",
+        "outcomes": [
+          "fix_yourself",
+          "call_a_pro"
+        ]
+      },
+      {
+        "id": "H2-PR-006",
+        "set": "pro_needed",
+        "outcomes": [
+          "call_a_pro",
+          "fix_yourself"
+        ]
+      },
+      {
+        "id": "H2-PR-009",
+        "set": "pro_needed",
+        "outcomes": [
+          "wait_and_watch",
+          "call_a_pro"
+        ]
+      }
+    ]
+  }
+}

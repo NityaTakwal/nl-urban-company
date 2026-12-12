@@ -1,0 +1,162 @@
+[
+{
+"id": "rd_p_1q927hh",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_p1m81es",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_p0utcew",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_nv6eel8",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_mu7oca0",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_o1edbto",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_p_1rwwhco",
+"stratum": "reddit_uc"
+},
+{
+"id": "rd_c_nq5bez4",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_omg50sh",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_o0gp6ab",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_p_1ikhpf9",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_ouyaxi8",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_ohlvtob",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_p_1mrvs0c",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_p8b4si0",
+"stratum": "reddit_need"
+},
+{
+"id": "rd_c_om4cixs",
+"stratum": "reddit_need"
+},
+{
+"id": "gp_fde19a35-de00-4c8e-a87f-5fc104bf9d21",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_33818220-dcd1-41a6-855c-f75bd604ad13",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_4e3308af-e914-451f-99df-8012db076283",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_ef439b2b-3022-4c86-a525-e2604b5f52cf",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_f6e58ae6-e02f-488c-91f1-71339c232ce9",
+"stratum": "play_1_2"
+},
+{
+"id": "gp_9e1b242a-fa3c-452c-8f16-80fb6a5f3340",
+"stratum": "play_3"
+},
+{
+"id": "gp_a11a9fb2-1474-4245-b358-0dd4ef1b655b",
+"stratum": "play_3"
+},
+{
+"id": "gp_a4c35e8e-f66b-4d2f-be02-bb4e1acc9dba",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_b534be31-a44e-475a-876c-a70849c59fa9",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_c9b39cdb-0729-4080-aaa8-d694f03bf3de",
+"stratum": "play_4_5"
+},
+{
+"id": "gp_621fe09b-3da9-4c8e-8749-8453af4d08ca",
+"stratum": "play_4_5"
+},
+{
+"id": "as_14788114227",
+"stratum": "appstore"
+},
+{
+"id": "as_13829314298",
+"stratum": "appstore"
+},
+{
+"id": "as_14740345662",
+"stratum": "appstore"
+},
+{
+"id": "as_14696311578",
+"stratum": "appstore"
+},
+{
+"id": "as_14688421235",
+"stratum": "appstore"
+},
+{
+"id": "yt_UgweZ0SxU-pcT2Zf-2l4AaABAg",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgxNZ7y3_KQt2v2AFzJ4AaABAg",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgwlPx1DI9iK26ux2Qd4AaABAg.A3L02IRpqOwA_FUWnrNO8q",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_Ugyo5sLiX1EGIaYngLh4AaABAg",
+"stratum": "youtube_service"
+},
+{
+"id": "yt_UgziznzOZH5vFpOWb_x4AaABAg",
+"stratum": "youtube_native"
+},
+{
+"id": "yt_UgwT3lKmFeX2pXZ9h5l4AaABAg",
+"stratum": "youtube_native"
+},
+{
+"id": "gpalt_ce9ccc58-941a-4a5e-8687-c4f53431ae51",
+"stratum": "play_alt"
+},
+{
+"id": "gpalt_a8cfac10-58aa-4e9a-a65d-30282a592971",
+"stratum": "play_alt"
+}
+]
