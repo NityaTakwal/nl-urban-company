@@ -26,9 +26,9 @@ One Vercel site serves everything under `web/`:
    - `AGENT_DAILY_CAP`: the most Fault Check calls per day, for example `500`.
 4. Click **Deploy**.
 
-**Note on `engine.json`.** A Git import deploys only**Note on `engine.json`.** It is committed with the rest of `web/`, so a Git import serves the Explore tab's posts. Commit it before the first deploy, or the Explore tab shows only its short notice.
+**Note on `engine.json`.** It is committed with the rest of `web/`, so a Git import serves the Explore tab's posts.
 
-y `.env` out of the upload.
+`web/.vercelignore` keeps `.env`, `dev.py` and this file out of the upload.
 
 ## Check the deployed site
 
