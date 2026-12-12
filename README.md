@@ -12,7 +12,7 @@
 | Discovery engine, with a 1-slide explainer | `web/engine/` and `11_deliverables/engine_explainer.pdf` |
 | Fault Check (working tool) | `web/app/` (page) and `web/api/agent.py` (agent) |
 | 60-second walkthrough | `web/demo/` |
-| AI evidence log | `web/log/`, one page. `AI_LOG.md` is the raw record it draws on (32 entries: every AI output that was corrected, rejected or reported as is) |
+| AI evidence log | `web/log/`, one page. |
 
 ## How the work flows (folders in order)
 
@@ -28,11 +28,10 @@
 10. `10_metrics`: live-test design and power check.
 11. `11_deliverables`: the deck and its reviews.
 
-Three files tie everything together:
+Two files tie everything together:
 
 - `SPINE.md`: the problem and the solution, kept current.
 - `CLAIMS.md`: every number, with its source and confidence.
-- `PM_LOG.md`: every decision and why it was made.
 
 ## Run locally
 

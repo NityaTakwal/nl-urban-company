@@ -161,6 +161,7 @@ Confidence tags on the slides: confirmed = two independent sources; likely = one
 | 35–50% | baseline R90 the lift is set against | A008 |
 | 0.029 pp (0.001–1.31) | what Fault Check reaches, mid (low–high) | C057 |
 | about 530 of slide 5's 29k go-to-first customers a month | Fault Check lift, mid (529), from the C051 go-to-first pool | C057; C051 |
+| about INR 7 lakh booking value | NTV per cohort month, mid (529 bookings, INR 0.07 Cr) | C064 |
 | INR 2.3–2.6 lakh revenue | revenue per cohort month, mid | C064 |
 | "R90 moves too little to read" (0.029 points mid) | R90 noise about 2.2 pp at 1,000 a side | C065 |
 | metric rows and bars: ≥ 10% UC chosen; ≤ 10% needless "call a pro"; ≤ 20% wasted UC bookings; 0 safety misses, set 60 now, grows to 300 | success metrics | `10_metrics/metrics_and_risks.md` section 1; C073 |
