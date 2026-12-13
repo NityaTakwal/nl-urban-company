@@ -28,4 +28,5 @@ echo "== pdf"
   --print-to-pdf="$OUT/NL_UrbanCompany.pdf" "file://$HERE/deck.html" 2>/dev/null
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="$OUT/engine_explainer.pdf" "file://$HERE/deck.html?only=2" 2>/dev/null
+mkdir -p "$HERE/../../web/deck" && cp "$OUT/NL_UrbanCompany.pdf" "$HERE/../../web/deck/NL_UrbanCompany.pdf"
 ls -l "$OUT/NL_UrbanCompany.pdf" "$OUT/engine_explainer.pdf"

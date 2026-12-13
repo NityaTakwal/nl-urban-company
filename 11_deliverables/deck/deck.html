@@ -5,7 +5,7 @@
 <title>Why Urban Company customers do not book again, and what to test</title>
 <script>
 /* ONE place to change the links. Rebuild the PDF after changing it (build.sh). */
-var BASE = "http://localhost:8765";
+var BASE = "https://nl-1234-urban-company-web.vercel.app";
 </script>
 <style>
 @page{size:1920px 1080px;margin:0}
@@ -396,7 +396,7 @@ td.h2{background:var(--band);font-weight:800}
    <div class="card" style="border-color:var(--warn)"><b>We cannot claim</b>
     <div class="sm" style="margin-top:8px"><span class="no">✕</span> how common the “usual route” habit is<br><span class="no">✕</span> why one-time customers leave, beyond 3 people<br><span class="no">✕</span> that a good job itself causes people not to return<br><span class="no">✕</span> that 6 interviews and 4 tool tests speak for all customers; one person did all hand labels<br><span class="no">✕</span> differences by household or how people found UC: under 7% of posts say</div></div>
    <div class="card acc sm"><b>When we stop:</b> under 15 of 150 faults opened in test 1 · any missed danger pauses rollout · UC weighed in 4 in 10 needs or more: wrong problem</div>
-   <div class="card links sm" style="flex:1"><b>Open the work</b><br>Discovery engine <a data-p="/engine/"></a><br>Fault Check <a data-p="/app/"></a><br>Evidence log <a data-p="/log/"></a><br>Demo walkthrough <a data-p="/demo/"></a></div>
+   <div class="card links sm" style="flex:1"><b>Open the work:</b> <a data-p="/"></a><br><a data-p="/engine/" data-t="Discovery engine"></a> · <a data-p="/app/" data-t="Fault Check"></a> · <a data-p="/log/" data-t="Evidence log"></a> · <a data-p="/demo/" data-t="Demo walkthrough"></a></div>
   </div>
  </div>
 </div>
@@ -407,7 +407,7 @@ td.h2{background:var(--band);font-weight:800}
   var q=new URLSearchParams(location.search);
   document.querySelectorAll("a[data-p]").forEach(function(a){
     var u=BASE.replace(/\/$/,"")+a.getAttribute("data-p");
-    a.href=u; a.textContent=u.replace(/^https?:\/\//,"");
+    a.href=u; a.textContent=a.getAttribute("data-t")||u.replace(/^https?:\/\//,"").replace(/\/$/,"");
   });
   document.querySelectorAll(".rail[data-lo]").forEach(function(d){
     var lo=+d.dataset.lo,hi=+d.dataset.hi,pt=+d.dataset.pt;

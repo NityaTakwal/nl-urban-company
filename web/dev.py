@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 WEB = Path(__file__).resolve().parent
 HOST, PORT = "127.0.0.1", int(os.environ.get("PORT", "8765"))
-REDIRECTS = {"/": "/engine/", "/engine": "/engine/", "/app": "/app/", "/log": "/log/", "/demo": "/demo/"}   # mirrors vercel.json
+REDIRECTS = {"/deck": "/deck/NL_UrbanCompany.pdf", "/engine": "/engine/", "/app": "/app/", "/log": "/log/", "/demo": "/demo/"}   # mirrors vercel.json
 _modules = {}   # api name -> module, imported once so in-memory rate limits and cache persist like a warm instance
 
 

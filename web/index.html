@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winning the Next Need</title>
+<meta name="description" content="Why Urban Company customers don't come back within 90 days, and Fault Check, a tool for the moment something breaks. Start here: what each page shows and how to use it.">
+<style>
+:root{
+  --bg:#f6f6f3;--card:#fff;--ink:#1b1b19;--mute:#5a5a54;--line:#e1e0da;--soft:#f0efea;
+  --acc:#0a5aa8;--acc-soft:#e5eef8;--ok:#1d7a46;--ok-soft:#e4f3ea;--warn:#8a4600;--warn-soft:#fff4e5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141413;--card:#1d1d1b;--ink:#ecebe6;--mute:#a9a8a1;--line:#34342f;--soft:#252522;
+  --acc:#6fb6ef;--acc-soft:#1d2a38;--ok:#6fd39a;--ok-soft:#183024;--warn:#f3b765;--warn-soft:#33270f;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141413;--card:#1d1d1b;--ink:#ecebe6;--mute:#a9a8a1;--line:#34342f;--soft:#252522;
+  --acc:#6fb6ef;--acc-soft:#1d2a38;--ok:#6fd39a;--ok-soft:#183024;--warn:#f3b765;--warn-soft:#33270f;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}
+.brand{font-weight:650;font-size:15px;flex:1}
+.brand span{color:var(--mute);font-weight:400}
+.theme{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
+.hero{padding:48px 0 28px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:650;margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;max-width:820px}
+.lead{color:var(--mute);font-size:18px;max-width:720px;margin:0 0 22px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.chain b{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:550}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 8px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact .n{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.fact .t{font-size:14px;color:var(--mute)}
+h2{font-size:22px;margin:40px 0 6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.card .step{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:14px}
+.card h3{margin:0;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card ul{margin:2px 0 0;padding-left:18px;font-size:15px}
+.card li{margin:3px 0}
+.card .go{margin-top:auto;padding-top:8px;color:var(--acc);font-weight:600;font-size:15px}
+.time{font-size:13px;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 9px;align-self:flex-start}
+.note{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:28px}
+.note b{color:inherit}
+footer{color:var(--mute);font-size:14px;padding:36px 0 48px}
+@media (max-width:520px){.hero{padding:32px 0 20px}.lead{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">Winning the next need <span>· Urban Company, 90-day repeat</span></div>
+  <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Start here</p>
+    <h1>After a good job, the next home need still goes elsewhere. Fault Check meets it at the moment something breaks.</h1>
+    <p class="lead">Few home services are due again within 90 days, so a repeat booking has to be a different job. When that job comes up, households call the person they already use or search, and Urban Company rarely comes to mind.</p>
+    <div class="chain" aria-label="How the work flows">
+      <b>Business metric</b>›<b>AI discovery</b>›<b>Interviews</b>›<b>Problem</b>›<b>Fault Check</b>›<b>Evals</b>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="n">20,896</div><div class="t">public posts read by the discovery engine</div></div>
+      <div class="fact"><div class="n">0 of 20</div><div class="t">later home needs where UC was the first thought (6 interviews)</div></div>
+      <div class="fact"><div class="n">0 of 60</div><div class="t">dangerous faults missed by Fault Check in both eval runs</div></div>
+      <div class="fact"><div class="n">3 of 3</div><div class="t">testers with a live fault acted on its advice</div></div>
+    </div>
+  </section>
+
+  <h2>Where to go, in order</h2>
+  <p class="sub">Each page stands alone. About 15 minutes for all four.</p>
+  <div class="cards">
+    <a class="card" href="/engine/">
+      <span class="step">1</span>
+      <h3>Discovery engine</h3>
+      <span class="time">5 min</span>
+      <p>What 20,896 posts from the app stores, Reddit and YouTube say about why people do or don't come back.</p>
+      <ul>
+        <li>Read the findings at the top</li>
+        <li>Filter the posts by source, topic or city</li>
+        <li>Paste any post into the tagger to see the AI label it</li>
+      </ul>
+      <span class="go">Open the engine →</span>
+    </a>
+    <a class="card" href="/app/">
+      <span class="step">2</span>
+      <h3>Fault Check</h3>
+      <span class="time">3 min</span>
+      <p>The tool for the moment something breaks: what is likely wrong, and whether to fix it, wait or call a pro.</p>
+      <ul>
+        <li>Tap a device, or describe a fault in your own words</li>
+        <li>English, Hindi and Hinglish all work</li>
+        <li>Try a danger sign, such as a gas smell, to see it stop</li>
+      </ul>
+      <span class="go">Try Fault Check →</span>
+    </a>
+    <a class="card" href="/demo/">
+      <span class="step">3</span>
+      <h3>60-second walkthrough</h3>
+      <span class="time">1 min</span>
+      <p>A short guided tour of Fault Check, for a quick look without typing anything.</p>
+      <ul>
+        <li>One fault from question to answer</li>
+        <li>Shows the safety stop and the sources</li>
+      </ul>
+      <span class="go">Watch the walkthrough →</span>
+    </a>
+    <a class="card" href="/log/">
+      <span class="step">4</span>
+      <h3>AI evidence log</h3>
+      <span class="time">6 min</span>
+      <p>How every number was checked: hand-labelled samples, interviews, AI outputs that were rejected and why, and the eval results.</p>
+      <ul>
+        <li>Golden set: where the AI tagger passed and failed</li>
+        <li>Fault Check evals on cases it never saw</li>
+        <li>What this evidence cannot claim</li>
+      </ul>
+      <span class="go">Read the log →</span>
+    </a>
+  </div>
+
+  <div class="note"><b>Good to know.</b> Fault Check gives general guidance and never books, messages or quotes prices. It allows a limited number of checks a day, so try a few rather than many. The interviews and tests are small samples: read the counts as direction, not rates.</div>
+</main>
+
+<footer class="wrap">Built on public posts, six customer interviews and a week of home tests. Names and phone numbers are removed from all posts.</footer>
+
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById("theme");
+  try{var s=localStorage.getItem("theme");if(s)r.setAttribute("data-theme",s)}catch(e){}
+  b.addEventListener("click",function(){
+    var cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var nx=cur==="dark"?"light":"dark";r.setAttribute("data-theme",nx);
+    try{localStorage.setItem("theme",nx)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -2,31 +2,78 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/", "destination": "/engine/", "permanent": false },
-    { "source": "/demo", "destination": "/demo/", "permanent": false }
+    {
+      "source": "/demo",
+      "destination": "/demo/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/engine", "destination": "/engine/index.html" },
-    { "source": "/app", "destination": "/app/index.html" },
-    { "source": "/log", "destination": "/log/index.html" },
-    { "source": "/demo", "destination": "/demo/index.html" }
+    {
+      "source": "/engine",
+      "destination": "/engine/index.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/log",
+      "destination": "/log/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo/index.html"
+    },
+    {
+      "source": "/deck",
+      "destination": "/deck/NL_UrbanCompany.pdf"
+    }
   ],
   "functions": {
-    "api/tag.py": { "maxDuration": 30 },
-    "api/agent.py": { "maxDuration": 30, "includeFiles": "api/_lib/**" }
+    "api/tag.py": {
+      "maxDuration": 30
+    },
+    "api/agent.py": {
+      "maxDuration": 30,
+      "includeFiles": "api/_lib/**"
+    }
   },
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     },
     {
       "source": "/engine/(.*)\\.json",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/deck(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
